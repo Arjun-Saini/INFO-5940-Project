@@ -1,0 +1,44 @@
+[project]
+name = "coursepilot"
+version = "0.1.0"
+description = "A local AI agent that helps Cornell students plan a semester and stay on top of it."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "ollama>=0.6",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+]
+
+[dependency-groups]
+dev = ["hypothesis>=6.115", "mypy>=1.13", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8"]
+
+# Installed as a package so `streamlit run app/ui/chat.py` can import `app`.
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-m 'not live'"
+markers = [
+    "live: calls a real model through Ollama (run with -m live)",
+    "db: needs Postgres (set TEST_DATABASE_URL)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]

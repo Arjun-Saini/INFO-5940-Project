@@ -1,0 +1,66 @@
+# U3 Business Logic Model
+
+Covers README techniques 1 (multi-agent design), 2 (intent identification) and 3 (tool calling).
+
+## 1. Request flow
+
+`handle_message(session_id, text)`:
+
+1. Validate the input, start a trace, load `SessionState`.
+2. If a clarifying question is pending and this reply picks one of its options, resume the original request. No model call.
+3. Otherwise the router classifies the message.
+4. If the decision carries a clarifying question, save it as pending and return it.
+5. Otherwise dispatch by intent.
+6. Append the turn, save state, record the trace. Any error becomes a generic message.
+
+| Intent | Goes to | Tools it may call |
+|---|---|---|
+| `plan_schedule` | Planner, interpret stage | `search_courses` |
+| `refine_schedule` | Planner, refine stage | `search_courses`, `check_prereqs`, `check_requirements`, `solve_schedule` |
+| `ask_course_info`, scope `catalog` | Planner, catalog stage (new, Question 3) | `search_courses`, `check_prereqs` |
+| `ask_course_info`, scope `materials` | Materials agent | `search_materials`, `extract_deadlines`, `export_ics` |
+| `ask_deadline`, `export_calendar` | Materials agent | same |
+| `out_of_scope` | Fixed reply | none |
+
+Every message is routed afresh, so a topic switch re-routes by itself. A `refine_schedule` with no schedule yet is treated as `plan_schedule`.
+
+## 2. Intent identification
+
+**Step 1, model.** `ROUTER_MODEL` gets the labels with examples, the last 3 turns, a short state summary and the new message. It returns a flat JSON record: intent, confidence, course IDs, scope, optional question. Invalid output is retried once; a second failure asks a generic question rather than guessing.
+
+**Step 2, Python.**
+- Course codes are normalized, then dropped unless they appear in the message, recent turns or session state. A 3B model can invent them.
+- References such as "my 8am" are found by pattern, not by the model. "Before 9am" and "after 5pm" are constraints, not references.
+- Clarification is decided in this order:
+
+| Check | Result |
+|---|---|
+| "The 8am" matches two or more sections | Ask which, listing them |
+| "The 8am" matches no section | Say so and ask which class |
+| "When is it due?" after two or more assignments were mentioned | Ask which assignment |
+| Confidence below 0.6 | Ask the model's question, or a generic one |
+
+## 3. Agent loop
+
+`run_agent(spec, messages, context, trace)`, shared by both agents:
+
+1. Call the model with only this spec's tools, temperature 0, thinking off.
+2. No tool calls: stop with a final answer.
+3. For each requested call, in order: check the allowlist, validate arguments, run the tool with the server-built context, check the output type, add the result or a structured error to the conversation.
+4. Every requested call uses budget, including rejected ones. After 8, remaining requests are refused and the model gets one last turn with no tools, to report what it verified and what is unresolved.
+5. The spec's finalizer turns the loop result into the agent's output.
+
+## 4. Planner agent
+
+- **Interpret.** Loop, then one structured call that extracts a flat draft. Python builds the `Interpretation`: default credit range, vocabulary mapping, topic sets (trusted pre-selected, uncertain listed), inclusions and exclusions checked against the catalog. The reply is written by Python.
+- **Refine.** Loop. The model receives the current interpretation, the working schedule and any section the router already resolved. The reply is accepted as a change only if `solve_schedule` succeeded.
+- **Explain.** One model call with no tools. On failure, Python writes a plain summary.
+- **Catalog.** Loop. If no tool returned data, the answer is replaced by "I couldn't find that in the catalog", so the model cannot answer from memory.
+
+## 5. Materials agent
+
+Receives the active courses and up to 6 recent turns, never the planner's solver output. Passages are relabeled `[C1]`, `[C2]` across all searches in a request. The draft goes to the citation validator with one retry. If validation fails or is not built yet, the answer is marked unverified. With no active schedule, it replies without calling a model.
+
+## 6. Handoff
+
+`keep_schedule(session_id, label)` sets the active schedule. Its course IDs become `active_course_ids` in the next request's context, which is all the materials agent sees of planning.

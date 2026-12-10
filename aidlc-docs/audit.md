@@ -330,3 +330,59 @@ We updated technical-environment.md §1 to add app/config.py, app/errors.py, app
 **Context**: INCEPTION phase complete; workflow paused before CONSTRUCTION
 
 ---
+
+## Construction - Workflow Resumed
+**Timestamp**: 2026-12-10T07:09:00Z
+**User Input**: "/Users/sophieliao/Desktop/info5940/INFO-5940-Project
+
+can you read the repo and implemented 1. Multi-agent design and 2. Intent identification3. Tool calling. based on the design in readme and follow the instructions in the doc provided in the repo(i.e aidlc, rules)"
+**AI Response**: "Resumed the workflow that was paused on 2026-11-24. Read CLAUDE.md, the rule details, README.md, technical-environment.md, the requirements, stories, application design and unit artifacts. The remote has only main, with no application code. The request maps to U3 (PLAN) plus the U0 pieces it depends on, and README section 3 also names tools owned by U2 and U4. Created construction/plans/u3-planner-router-memory-functional-design-plan.md with 3 questions (tool scope, approval gates, catalog questions). Also shown to the user as a question dialog. Awaiting answers."
+**Context**: CONSTRUCTION - Functional Design, questions gate
+
+---
+
+## Construction - Answers Received, Design and Code Plan Issued
+**Timestamp**: 2026-12-10T07:18:14Z
+**User Input (question dialog, verbatim selections)**:
+- Tool scope: "My unit, plus contracts"
+- Approvals: "Combine the gates (Recommended)"
+- Catalog Qs: "Send those to the planner (Recommended)"
+**AI Response**: "Recorded the answers in u3-planner-router-memory-functional-design-plan.md. Change to the execution plan: U3's functional design, light NFR design and code plan are approved at one gate, and the U0 pieces U3 needs are built with it. Created the functional design (business-logic-model, business-rules, domain-entities), nfr-design-patterns and u3-planner-router-memory-code-generation-plan.md (16 steps, 7 design changes listed). Approval prompt: approve the plan, or request changes."
+**Context**: CONSTRUCTION - U3 combined design and code plan gate
+
+---
+
+## Construction - U3 Combined Design and Code Plan Approval
+**Timestamp**: 2026-12-10T07:31:43Z
+**AI Prompt**: "Do you approve the plan? I'd build the router, the shared agent loop (8-call limit), the planner and materials agents, and a working search_courses, with the other six tools as contracts that say "not available yet" until Arjun and Sai fill them in. It includes tests and a small terminal chat to try it with Ollama. No Streamlit or Docker."
+**User Response**: "Yes, but when you build, please read the remaning steps to make sure your implementation is consistent with the later steps"
+**AI Prompt**: "One setting in your docs has a bug: every terminal already sets a variable called TERM, which would overwrite TERM=FA26. OK to rename it to COURSE_TERM?"
+**User Response**: "Yes, rename (Recommended)"
+**Status**: Approved, with the condition that the implementation is consistent with the later steps
+**Context**: CONSTRUCTION - U3 Code Generation Part 1 complete; starting Part 2 (Generation)
+
+---
+
+## Construction - U3 Code Generation Complete and Approval Prompt
+**Timestamp**: 2026-12-10T07:49:36Z
+**User Input**: (none; Part 2 executed after plan approval)
+**AI Response**: "Checked the design against README techniques 4 to 12 and units U1, U2, U4 and U5 (later-step-consistency.md), then executed all 16 steps of u3-planner-router-memory-code-generation-plan.md. Generated app/ and tests/. Offline: 222 tests pass, ruff and mypy clean. With Postgres: the 14 database tests also pass. Property tests cover PBT-02 and PBT-03, with shared generators (PBT-07), a fixed seed with shrinking on (PBT-08), and Hypothesis (PBT-09). Security: 03, 05, 09, 10 (lock file), 11, 13 and 15 compliant for this slice; 01 and 04 belong to the Docker and UI work; the scanner and SBOM remain with U0. Not done: the 18 live model tests were not run, because the build environment cannot reach Ollama. Approval prompt: Request Changes / Continue to Next Stage."
+**Context**: CONSTRUCTION - U3 Code Generation, Step 15 approval gate
+
+---
+
+## Construction - U3 Live Test Results
+**Timestamp**: 2026-12-10T08:10:43Z
+**User Input**: (pasted terminal output of `uv run pytest -m live` and `tests.live.chat`) "2 failed, 16 passed, 236 deselected in 63.63s": FAILED test_a_catalog_question_is_answered_from_the_catalog (reply was "I couldn't find that in this term's course catalog."); FAILED test_swapping_the_8am_calls_the_solver (the solver was never called). Terminal chat: one reply with intent plan_schedule, confidence 0.8, showing only the default credit range.
+**AI Response**: "All 13 routing, both scope and the demo interpretation tests pass on real models. Both failures are in tool calling by the agent model. Cause not confirmed; a known Ollama issue that discards tool calls is suspected. Added tests/live/diagnose.py, which records raw model replies to live-report.txt (git-ignored), and asked the user to run it."
+**Context**: CONSTRUCTION - U3 Code Generation, approval gate still open; defects under investigation
+
+---
+
+## Construction - U3 Live Test Defects Fixed
+**Timestamp**: 2026-12-10T08:18:24Z
+**User Input**: (pasted terminal output of `tests.live.diagnose`) "prerequisites question: tools that worked: none; that failed: ['check_prereqs (unavailable)']"; "swap the 8am: tools that worked: none; that failed: ['solve_schedule (invalid_args)']"; "the demo plan: tools that worked: none; that failed: none"; single calls returned check_prereqs and solve_schedule tool calls.
+**AI Response**: "The suspected Ollama issue was not the cause. Three defects in U3 found from the raw replies, reproduced as failing tests, and fixed: catalog lookup before asking the model (BR-18), limits shown in words and rejected calls sent back (BR-17), and limits checked against the student's message (BR-08, app/tools/grounding.py). 252 offline tests pass (266 with Postgres); ruff and mypy clean. Live rerun requested."
+**Context**: CONSTRUCTION - U3 Code Generation, approval gate still open
+
+---

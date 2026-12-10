@@ -1,0 +1,210 @@
+"""The only module the UI calls (AD-02): chat, plus one function per button.
+
+Each call is traced and runs inside the top-level error handler. `handle_message` reports an error
+in its response. The button actions raise UserFacingError, whose message is safe to show.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+
+from pydantic import TypeAdapter, ValidationError
+
+from app.agents import materials, planner
+from app.errors import UserFacingError, top_level
+from app.models.agent import ToolFailure
+from app.models.chat import MAX_MESSAGE_CHARS, ChatInput, ChatResponse, RouteDecision, SessionId
+from app.models.chat import SessionSnapshot as SessionSnapshot
+from app.models.courses import CourseId
+from app.models.planning import ConstraintChanges, Interpretation, PlanResponse
+from app.router import route_message
+from app.state import SessionState, load_state, save_state
+from app.tools import ownership, planning
+from app.tracing import Trace, record_trace
+
+OUT_OF_SCOPE = (
+    "I can help you plan a Cornell CS schedule, answer questions about your courses and their "
+    "syllabi, and put deadlines in your calendar."
+)
+
+_SESSION_ID = TypeAdapter(SessionId)
+_COURSE_IDS: TypeAdapter[list[str]] = TypeAdapter(list[CourseId])
+MAX_EQUIVALENT_CHARS = 200
+MAX_EQUIVALENTS = 30
+
+
+@contextmanager
+def _request(action: str, session_id: str) -> Iterator[tuple[Trace, SessionState]]:
+    """Trace the call, load the state, and save it if nothing went wrong."""
+    trace = Trace(session_id=session_id, action=action)
+    try:
+        with top_level(trace):
+            try:
+                _SESSION_ID.validate_python(session_id)
+            except ValidationError as exc:
+                raise UserFacingError("This session isn't valid. Reload the page.") from exc
+            state = load_state(session_id)
+            yield trace, state
+            save_state(state)
+    finally:
+        record_trace(trace)
+
+
+# --- Chat --------------------------------------------------------------------------------------
+
+
+def handle_message(session_id: str, text: str) -> ChatResponse:
+    """Route one chat message to the right agent."""
+    try:
+        text = ChatInput(session_id=session_id, text=text).text
+    except ValidationError:
+        return _error(f"Please send a message of 1 to {MAX_MESSAGE_CHARS} characters.")
+
+    trace_id = ""
+    try:
+        with _request("handle_message", session_id) as (trace, state):
+            trace_id = trace.trace_id
+            decision = route_message(text, state, trace=trace)
+            trace.intent = decision.intent
+            state.pending = decision.pending
+            response = _dispatch(decision, state, trace)
+            _remember_topic(decision, state)
+            state.append_turn(user=text, assistant=response.reply)
+    except UserFacingError as exc:
+        return _error(str(exc), trace_id)
+    return response
+
+
+def _error(message: str, trace_id: str = "") -> ChatResponse:
+    return ChatResponse(trace_id=trace_id, intent="out_of_scope", reply=message, error=True)
+
+
+def _remember_topic(decision: RouteDecision, state: SessionState) -> None:
+    """So that a later "when is it due?" has something to refer to."""
+    if len(decision.details.course_ids) == 1:
+        state.current_course = decision.details.course_ids[0]
+    if decision.details.assignment:
+        state.current_assignment = decision.details.assignment
+
+
+def _dispatch(decision: RouteDecision, state: SessionState, trace: Trace) -> ChatResponse:
+    response = ChatResponse(trace_id=trace.trace_id, intent=decision.intent, reply="")
+    if question := decision.clarifying_question:
+        return response.model_copy(update={"reply": question, "clarifying_question": question})
+
+    match decision.intent:
+        case "plan_schedule":
+            trace.agent = "planner"
+            state.interpretation = planner.interpret(decision.message, state, trace=trace)
+            return response.model_copy(
+                update={
+                    "reply": planner.describe(state.interpretation),
+                    "interpretation": state.interpretation,
+                }
+            )
+        case "refine_schedule":
+            trace.agent = "planner"
+            refinement = planner.refine(decision, state, trace=trace)
+            # A change that found no schedule leaves the student's limits and options as they were.
+            if refinement.changed and refinement.result:
+                state.interpretation = refinement.interpretation
+                state.candidates = refinement.result.schedules
+            return response.model_copy(
+                update={
+                    "reply": refinement.reply,
+                    "interpretation": state.interpretation,
+                    "schedules": state.candidates if refinement.changed else [],
+                }
+            )
+        case "ask_course_info" if decision.details.scope == "catalog":
+            trace.agent = "planner"
+            reply = planner.answer_catalog(decision, state, trace=trace)
+            return response.model_copy(update={"reply": reply})
+        case "ask_course_info" | "ask_deadline" | "export_calendar":
+            return materials.run(decision, state, trace=trace)
+        case "out_of_scope":
+            return response.model_copy(update={"reply": OUT_OF_SCOPE})
+
+
+# --- Buttons -----------------------------------------------------------------------------------
+
+
+def get_session(session_id: str) -> SessionSnapshot:
+    """What the sidebar shows when a page loads."""
+    with _request("get_session", session_id) as (_, state):
+        return state.snapshot()
+
+
+def set_completed_courses(
+    session_id: str, completed: list[str], reported_equivalents: list[str]
+) -> SessionSnapshot:
+    """The sidebar's completed courses, and free-text equivalents that are never verified."""
+    with _request("set_completed_courses", session_id) as (_, state):
+        try:
+            courses = _COURSE_IDS.validate_python(completed)
+        except ValidationError as exc:
+            raise UserFacingError("One of those course codes isn't valid.") from exc
+        if len(courses) > 100 or len(reported_equivalents) > MAX_EQUIVALENTS:
+            raise UserFacingError("That's too many courses.")
+        if any(len(entry) > MAX_EQUIVALENT_CHARS for entry in reported_equivalents):
+            raise UserFacingError(f"Keep each entry under {MAX_EQUIVALENT_CHARS} characters.")
+        state.completed_courses = list(dict.fromkeys(courses))
+        state.reported_equivalents = [e.strip() for e in reported_equivalents if e.strip()]
+        return state.snapshot()
+
+
+def _solve(
+    state: SessionState, interpretation: Interpretation, changes: ConstraintChanges, trace: Trace
+) -> PlanResponse:
+    trace.agent = "planner"
+    context = state.context().model_copy(update={"interpretation": interpretation})
+    result = planning.solve_with_checks(interpretation, changes, context)
+    if result.schedules:
+        state.candidates = result.schedules
+    return PlanResponse(
+        trace_id=trace.trace_id,
+        reply=planner.explain(result, trace=trace),
+        result=result,
+        interpretation=interpretation,
+    )
+
+
+def _require_courses(*groups: list[str]) -> None:
+    for course_id in dict.fromkeys(c for group in groups for c in group):
+        ownership.require_catalog_course(course_id)
+
+
+def solve_confirmed(session_id: str, interpretation: Interpretation) -> PlanResponse:
+    """The "Find schedules" button, with the student's edited interpretation."""
+    with _request("solve_confirmed", session_id) as (trace, state):
+        _require_courses(
+            interpretation.inclusions,
+            [c.course_id for s in interpretation.topic_sets for c in s.courses],
+        )
+        response = _solve(state, interpretation, ConstraintChanges(), trace)
+        state.interpretation = interpretation
+        return response
+
+
+def apply_changes(session_id: str, changes: ConstraintChanges) -> PlanResponse:
+    """The pin, exclude and credit-range controls."""
+    with _request("apply_changes", session_id) as (trace, state):
+        if state.interpretation is None:
+            raise ToolFailure("missing_info", "Describe the schedule you want first.")
+        _require_courses(changes.pin, changes.exclude)
+        updated = planning.apply_changes(state.interpretation, changes)
+        response = _solve(state, updated, changes, trace)
+        if response.result.schedules:
+            state.interpretation = updated
+        return response
+
+
+def keep_schedule(session_id: str, label: str) -> SessionSnapshot:
+    """Make a proposed schedule the active one. Its courses become the materials agent's."""
+    with _request("keep_schedule", session_id) as (_, state):
+        chosen = next((s for s in state.candidates if s.label == label), None)
+        if chosen is None:
+            raise UserFacingError("That schedule is no longer available. Find schedules again.")
+        state.active_schedule = chosen
+        return state.snapshot()

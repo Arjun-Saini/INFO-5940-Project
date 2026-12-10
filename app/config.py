@@ -1,0 +1,58 @@
+"""Settings, read from the environment or .env. Unit code calls get_settings()."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from typing import Annotated
+
+from pydantic import Field, SecretStr, field_validator, model_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+PLACEHOLDER_PASSWORD = "change-me"
+
+
+class Settings(BaseSettings):
+    # Variables other units own (SUBJECTS, TODAY_OVERRIDE, ...) are ignored until they add them.
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
+
+    ollama_host: str = "http://localhost:11434"
+    agent_model: str = "qwen3:8b"
+    router_model: str = "llama3.2:3b"
+    ollama_num_ctx: int = Field(8192, ge=2048)
+    model_timeout_s: float = Field(120.0, gt=0)
+
+    course_term: str = Field("FA26", pattern=r"^(FA|WI|SP|SU)\d{2}$")
+    topic_tags: Annotated[tuple[str, ...], NoDecode] = (
+        "ml", "ai", "systems", "theory", "security", "graphics", "hci", "pl", "data",
+    )  # fmt: skip
+    router_confidence_threshold: float = Field(0.6, ge=0, le=1)
+    default_credit_range: str = Field("12-18", pattern=r"^\d{1,2}-\d{1,2}$")
+    rewrite_enabled: bool = True
+
+    postgres_password: SecretStr = SecretStr("")
+    database_url: SecretStr = SecretStr("")
+
+    @field_validator("topic_tags", mode="before")
+    @classmethod
+    def _split_tags(cls, value: object) -> object:
+        if isinstance(value, str):
+            return tuple(tag.strip().lower() for tag in value.split(",") if tag.strip())
+        return value
+
+    @model_validator(mode="after")
+    def _refuse_placeholder_password(self) -> Settings:
+        password = self.postgres_password.get_secret_value()
+        in_url = f":{PLACEHOLDER_PASSWORD}@" in self.database_url.get_secret_value()
+        if password in ("", PLACEHOLDER_PASSWORD) or in_url:
+            raise ValueError("Set your own POSTGRES_PASSWORD in .env before starting CoursePilot.")
+        return self
+
+    @property
+    def credit_bounds(self) -> tuple[int, int]:
+        low, high = self.default_credit_range.split("-")
+        return int(low), int(high)
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
