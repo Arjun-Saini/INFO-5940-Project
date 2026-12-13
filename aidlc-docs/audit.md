@@ -494,3 +494,20 @@ Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the 
 **Context**: CONSTRUCTION - U1 gate 1 approved. Next: U1 code generation plan
 
 ---
+
+## Construction - U1 Code Generation Plan and Approval Prompt
+**Timestamp**: 2026-12-13T20:26:23Z
+**User Input**: (none; continuing after the U1 design approval)
+**AI Response**: "Committed and pushed the U1 design documents to u1/ingestion (9b51d91). Created u1-course-ingestion-code-generation-plan.md with 14 steps, covering US-17, US-18 and part of MS-01. Requirements impact check: no change. The demo script update was already approved (Impact Q4:A), and its exact schedules wait for the real solver. Approval prompt: Request Changes / Continue to Next Stage."
+**Context**: CONSTRUCTION - U1 gate 2 (code plan)
+
+---
+
+## Construction - U1 Code Generation Plan Approval
+**Timestamp**: 2026-12-13T20:27:28Z
+**User Input**: "Continue to Next Stage: the U1 code generation plan is approved by the team. Yes, commit and push it to u1/ingestion, then start coding. One condition for Step 11: if the manual comparison finds a trusted rule that is wrong, never edit data/ by hand. Fix it through the prompt or the structure parser (without loosening the trust gate), or leave it uncertain, and record each case in the plan's "Decisions made during generation" table and in the code summary."
+**Status**: Approved by the team, with one condition. Individual reviewers were not named
+**AI Response**: "Added the condition to the plan's rules. Committing and pushing the plan, then starting Step 1. Requirements impact check: no change."
+**Context**: CONSTRUCTION - U1 gate 2 approved
+
+---

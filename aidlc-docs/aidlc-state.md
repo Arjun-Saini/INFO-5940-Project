@@ -4,7 +4,7 @@
 - **Project Name**: CoursePilot
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-24T11:35:03Z
-- **Current Stage**: CONSTRUCTION, U1 Course Ingestion, Tier 1 code generation plan
+- **Current Stage**: CONSTRUCTION, U1 Course Ingestion, Tier 1 code generation
 
 ## Workspace State
 - **Existing Code**: Yes, since 2026-12-10 (`app/`, `tests/`): U3 and the U0 pieces it needs
@@ -64,7 +64,7 @@ Each coding-agent session reads this table first. Updates follow the one-at-a-ti
 | Unit | Owner | Pass | Functional Design | NFR Requirements | NFR Design | Code Generation | Status |
 |---|---|---|---|---|---|---|---|
 | U0 Foundation | All (one integrator) | Tier 1 | Minimal (approved) | Project-wide (approved) | Yes (approved) | Approved | Complete |
-| U1 Course Ingestion | DATA (+UX wk 1) | Tier 1 | Yes (approved) | — | Yes (approved) | Yes | Code generation plan next. Branch `u1/ingestion` |
+| U1 Course Ingestion | DATA (+UX wk 1) | Tier 1 | Yes (approved) | — | Yes (approved) | Yes | Code generation plan approved, code in progress. Branch `u1/ingestion` |
 | U1 Course Ingestion | DATA | Tier 2 | Update | — | Update | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
 | U2 Eligibility and Solver | DATA | Tier 1 | Yes | — | Skip | Yes | Not started |
 | U2 Eligibility and Solver | DATA | Tier 2 | Update | — | Skip | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
