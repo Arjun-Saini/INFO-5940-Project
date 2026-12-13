@@ -54,7 +54,7 @@ These need a look from the units that use them, as the contract change rule requ
 
 | # | Step | Decision | Why | Requirements impact |
 |---|---|---|---|---|
-| G1 | 1 | Use PyPI's PyTorch build in the image, not the CPU-only one | The CPU-only build is only on PyTorch's own index, and NFR-SEC-10 says packages come only from PyPI | Question 6 in `requirements-impact-questions.md`. Measured: the image is 10.3 GB |
+| G1 | 1 | Use PyPI's PyTorch build in the image, not the CPU-only one | The CPU-only build is only on PyTorch's own index, and NFR-SEC-10 says packages come only from PyPI | Question 6 in `requirements-impact-questions.md`. Measured: the image is 10.3 GB. **Replaced after code review by Question 6:A (DEC-32):** CPU-only build on Linux, 2.33 GB |
 | G2 | 7 | Set Streamlit's `browser.serverAddress` to `localhost` | By default Streamlit contacts an outside service at startup to find the public IP address, which breaks TC-07. Found in the Step 14 container run | None. It makes the code meet TC-07 |
 
 ## Rules during generation

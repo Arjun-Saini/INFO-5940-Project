@@ -175,7 +175,7 @@ uv run python -m app.ingest   # not built yet; once per term, needs internet and
 docker compose up --build
 ```
 
-If you created `.env` before December 13, copy the new `OLLAMA_HOST` from `.env.example` and delete the `DATABASE_URL` line. Docker Compose now builds it from the password. The first build currently needs about 20 GB of free disk space, because the image includes NVIDIA libraries that PyTorch brings in.
+If you created `.env` before December 13, copy the new `OLLAMA_HOST` from `.env.example` and delete the `DATABASE_URL` line. Docker Compose now builds it from the password. The app image is 2.3 GB. Allow about 8 GB of free disk space for the first build, plus about 7 GB for the two models.
 
 For development:
 

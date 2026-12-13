@@ -34,7 +34,7 @@
 | Live model tests | 19 of 19 pass |
 | `ruff`, `mypy` | Clean |
 | `pip-audit` | No known vulnerabilities |
-| SBOM | CycloneDX 1.5, 99 components |
+| SBOM | CycloneDX 1.5 (99 components before the PyTorch change) |
 | `gitleaks` | No leaks in the history or the new files. The commit hook runs |
 | Placeholder password | The app exits with code 1 and a clear message |
 | Ports | App on `127.0.0.1:8501` only. Database not published |
@@ -44,6 +44,6 @@
 
 ## Known issues
 
-- The image is 10.3 GB, because PyPI's PyTorch includes NVIDIA libraries. See impact Question 6.
+- Fixed after review (Question 6:A, DEC-32): the image is 2.33 GB, down from 10.3 GB, now that Linux uses PyTorch's CPU-only build. Rebuilt and rechecked: it starts, embeds text and routes messages. `pip-audit` is still clean.
 - No course data is loaded until U1, so course searches find nothing in the running app.
 - Linux and Windows hosts have not been tested.

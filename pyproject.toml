@@ -11,10 +11,21 @@ dependencies = [
     "pydantic-settings>=2.6",
     "sentence-transformers>=5.0",
     "streamlit>=1.40",
+    "torch>=2.9",  # listed only so that tool.uv.sources applies to it
 ]
 
 [dependency-groups]
 dev = ["hypothesis>=6.115", "mypy>=1.13", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8"]
+
+# PyPI's Linux build of torch brings gigabytes of NVIDIA libraries. This is the only package that
+# may come from outside PyPI (NFR-SEC-10, DEC-32). uv.lock pins and hashes it.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 # Installed as a package so `streamlit run app/ui/chat.py` can import `app`.
 [build-system]

@@ -470,3 +470,10 @@ Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the 
 **Context**: CONSTRUCTION - U0 gate 3 approved; U0 complete
 
 ---
+
+## Construction - U0 Follow-up: Question 6 Applied
+**Timestamp**: 2026-12-13T20:11:10Z
+**AI Response**: "Applied Question 6:A. Added DEC-32 and amended NFR-SEC-10. torch on Linux now comes from PyTorch's official CPU index, pinned and hash-checked, and is the only package from outside PyPI. The rebuilt image is 2.33 GB (was 10.3 GB) and passes the container checks. 279 offline tests pass and pip-audit is clean. Requirements impact check: no user story is affected."
+**Context**: CONSTRUCTION - U0 follow-up
+
+---

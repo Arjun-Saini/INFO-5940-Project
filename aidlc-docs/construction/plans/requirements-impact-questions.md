@@ -79,3 +79,5 @@ B) Keep PyPI only. No requirement change, but a much larger image
 X) Other (please describe after [Answer]: tag below)
 
 [Answer]: A — Allow PyTorch's official CPU index (`download.pytorch.org/whl/cpu`) for the `torch` package only, pinned and hash-checked in `uv.lock`, and amend NFR-SEC-10 with that single exception and its reason. A 10 GB image that nearly fills a laptop disk would stop teammates from running the product, which the assignment requires each of us to do. The official PyTorch index is the publisher's own source, and every other package still comes only from PyPI.
+
+**Applied 2026-12-13:** DEC-32, NFR-SEC-10, tech-stack-decisions.md, `pyproject.toml`, `uv.lock`, README. No user story is affected. The image is now 2.33 GB.
