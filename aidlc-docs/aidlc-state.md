@@ -4,7 +4,7 @@
 - **Project Name**: CoursePilot
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-24T11:35:03Z
-- **Current Stage**: CONSTRUCTION, U3 Planner, Router, Memory: connect the real solver and finish Tier 1
+- **Current Stage**: CONSTRUCTION, U3 Planner, Router, Memory: connect the real solver and finish Tier 1 (code in progress)
 
 ## Workspace State
 - **Existing Code**: Yes, since 2026-12-10 (`app/`, `tests/`): U3 and the U0 pieces it needs
@@ -34,7 +34,7 @@
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
 - **Last Completed**: U2 Tier 1 code approved by the team (2026-12-13), including connecting the real solver. U0, U1 and U2 are merged into `main`
-- **Next Stage**: U1, U2, the rest of U3, then U4, Tier 1 only, with three gates per unit. U5 and Build and Test come after. The U3 code review gate is still open (Saifei)
+- **Next Stage**: The rest of U3, then U4, Tier 1 only, with three gates per unit. U5 and Build and Test come after. The U3 code review gate is still open (Saifei)
 - **Status**: Resumed 2026-12-13 by the DATA owner to complete Tier 1 of U0 to U3. Three gates per unit: design, code plan, code review. Every approval is a team decision, and U0 needs at least one other reviewer. Requirement categories are deferred (DEC-28). The 5 requirements impact prompts are answered and applied (DEC-29 to DEC-31). Questions 7 to 13 are answered and applied (DEC-33 to DEC-39). The demo script uses checked FA26 data, except the exact schedules, which wait for the real solver
 
 ## Stage Progress
@@ -68,7 +68,7 @@ Each coding-agent session reads this table first. Updates follow the one-at-a-ti
 | U1 Course Ingestion | DATA | Tier 2 | Update | — | Update | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
 | U2 Eligibility and Solver | DATA | Tier 1 | Yes (approved) | — | Skip | Approved | Complete. The real solver is connected |
 | U2 Eligibility and Solver | DATA | Tier 2 | Update | — | Skip | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
-| U3 Planner, Router, Memory | PLAN | Tier 1 and refinement | Yes (approved) | — | Yes (approved, light) | Generated | Awaiting code review by Saifei. Live rerun 2026-12-13: 19 of 19 pass |
+| U3 Planner, Router, Memory | PLAN | Tier 1 and refinement | Yes (approved) | — | Yes (approved, light) | Generated | Real solver connected, 19 of 19 live tests pass with it. Plan for the remaining work (`u3-real-solver-code-generation-plan.md`) approved 2026-12-13, code in progress. Branch `u3/real-solver` |
 | U3 Planner, Router, Memory | PLAN | Tier 2 (+3) | Update | — | Light | Yes | Refinement and topic switching built. Remaining: summarizer, routing and memory evaluation suites (on hold until all Tier 1 work and Build and Test are done) |
 | U4 Materials and Deadlines | MAT | Tier 1 | Yes | — | Yes | Yes | Not started. Adds the `DocumentMeta` and `EventAudit` models for the tables U0 creates |
 | U4 Materials and Deadlines | MAT | Tier 2 | Update | — | Update | Yes | Not started |

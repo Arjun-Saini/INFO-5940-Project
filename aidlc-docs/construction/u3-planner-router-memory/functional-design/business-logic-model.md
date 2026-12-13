@@ -52,10 +52,10 @@ Every message is routed afresh, so a topic switch re-routes by itself. A `refine
 
 ## 4. Planner agent
 
-- **Interpret.** Loop, then one structured call that extracts a flat draft. Python builds the `Interpretation`: default credit range, vocabulary mapping, topic sets (trusted pre-selected, uncertain listed), inclusions and exclusions checked against the catalog. The reply is written by Python.
-- **Refine.** Loop. The model receives the current interpretation, the working schedule and any section the router already resolved. The reply is accepted as a change only if `solve_schedule` succeeded.
-- **Explain.** One model call with no tools. On failure, Python writes a plain summary.
-- **Catalog.** Loop. If no tool returned data, the answer is replaced by "I couldn't find that in the catalog", so the model cannot answer from memory.
+- **Interpret.** Loop, then one structured call that extracts a flat draft. Python builds the `Interpretation`: default credit range, vocabulary mapping, topic sets (trusted tags at levels 1000 to 4000 pre-selected, the rest listed), inclusions and exclusions checked against the catalog. The reply is written by Python. If there already is a plan, the new one is merged into it (BR-19).
+- **Refine.** Loop. The model receives the current interpretation, the working schedule and any section the router already resolved. The reply is accepted as a change only if `solve_schedule` succeeded. "Replace CS 2850 with something else" drops the course and fills the gap. A section ID followed by its type ("CS 4820-202 DIS") and a time such as "9:00 AM" are accepted. Any other malformed or unknown argument is refused.
+- **Explain.** Python writes it, with no model call: the courses all schedules share, what each one adds or changes, which courses the solver chose, the preferences met, what to confirm, and enrollment notes.
+- **Catalog.** Loop. If no tool returned data, the answer is replaced by "I couldn't find that in the catalog", so the model cannot answer from memory. For a course named in the question, Python first looks up its entry and runs the prerequisite check for this student (BR-18). "Can I take CS 4320?" is a catalog question, not a new plan.
 
 ## 5. Materials agent
 

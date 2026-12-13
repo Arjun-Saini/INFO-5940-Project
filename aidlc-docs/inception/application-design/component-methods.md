@@ -61,7 +61,7 @@ Every function creates a `Trace`, runs inside `errors.top_level(trace)`, validat
 |---|---|---|---|
 | `interpret(text, state, *, trace)` | | `Interpretation` | Phase 1, run with `INTERPRET_SPEC`, so it **cannot call `solve_schedule`**. Applies `DEFAULT_CREDIT_RANGE` when no range is given and maps topic phrases to `TOPIC_TAGS` |
 | `refine(text, decision, state, *, trace)` | | `PlanResponse` | Refinement loop, run with `REFINE_SPEC`, that resolves the reference into `ConstraintChanges` and calls the `solve_schedule` tool (Follow-up 1:A) |
-| `explain(result: SolveResult, interpretation, *, trace)` | | `str` | The single explanation call after phase 2, with **no tools**. It describes the structured results and never changes them |
+| `explain(result: SolveResult)` | | `str` | Compares the schedules after phase 2. Written by Python, so it is always true (U3 BR-21) |
 | `INTERPRET_SPEC` | | `AgentSpec` | Allowlist: `search_courses` **only** (AD-11) |
 | `REFINE_SPEC` | | `AgentSpec` | Allowlist: `search_courses`, `check_prereqs`, `check_requirements`, `solve_schedule` |
 

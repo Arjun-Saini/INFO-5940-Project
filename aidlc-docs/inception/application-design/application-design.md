@@ -221,7 +221,7 @@ Every function creates a `Trace`, runs inside `errors.top_level(trace)`, validat
 |---|---|---|---|
 | `interpret(text, state, *, trace)` | | `Interpretation` | Phase 1, run with `INTERPRET_SPEC`, so it **cannot call `solve_schedule`**. Applies `DEFAULT_CREDIT_RANGE` when no range is given and maps topic phrases to `TOPIC_TAGS` |
 | `refine(text, decision, state, *, trace)` | | `PlanResponse` | Refinement loop, run with `REFINE_SPEC`, that resolves the reference into `ConstraintChanges` and calls the `solve_schedule` tool (Follow-up 1:A) |
-| `explain(result: SolveResult, interpretation, *, trace)` | | `str` | The single explanation call after phase 2, with **no tools**. It describes the structured results and never changes them |
+| `explain(result: SolveResult)` | | `str` | Compares the schedules after phase 2. Written by Python, so it is always true (U3 BR-21) |
 | `INTERPRET_SPEC` | | `AgentSpec` | Allowlist: `search_courses` **only** (AD-11) |
 | `REFINE_SPEC` | | `AgentSpec` | Allowlist: `search_courses`, `check_prereqs`, `check_requirements`, `solve_schedule` |
 
@@ -346,7 +346,7 @@ Each flow below is listed as numbered steps, which is also the text alternative 
 `solve_confirmed(session_id, interpretation)` →
 1. Validate the edited `Interpretation`.
 2. `planning.solve_with_checks` (see F2a).
-3. **[model]** `planner.explain(result)` writes text from the structured results. The schedules shown come from `SolveResult`, never from the generated text.
+3. `planner.explain(result)` writes the comparison in Python from the structured results. No model is used (U3 BR-21).
 4. Save the candidate schedules in state and return `PlanResponse`.
 
 #### F2a: `planning.solve_with_checks` (SV-2), shared by F2, F3 and F4
@@ -365,7 +365,7 @@ Each flow below is listed as numbered steps, which is also the text alternative 
 4. **[model]** The finalizer writes the reply. The loop allows at most 8 calls in total.
 
 #### F4: Pin or exclude a solver-chosen course
-`apply_changes(session_id, ConstraintChanges(pin=[…]) or (exclude=[…]))` → F2a → **[model]** `explain` → `PlanResponse`.
+`apply_changes(session_id, ConstraintChanges(pin=[…]) or (exclude=[…]))` → F2a → `explain` → `PlanResponse`.
 
 #### F5: Keep a schedule, demo step 6
 `keep_schedule(session_id, "A")` → set `active_schedule` (course and section IDs) → `save_state`. No model call, and no call to any external system.

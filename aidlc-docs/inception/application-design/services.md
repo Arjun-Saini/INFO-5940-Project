@@ -34,7 +34,7 @@ Each flow below is listed as numbered steps, which is also the text alternative 
 `solve_confirmed(session_id, interpretation)` →
 1. Validate the edited `Interpretation`.
 2. `planning.solve_with_checks` (see F2a).
-3. **[model]** `planner.explain(result)` writes text from the structured results. The schedules shown come from `SolveResult`, never from the generated text.
+3. `planner.explain(result)` writes the comparison in Python from the structured results. No model is used (U3 BR-21).
 4. Save the candidate schedules in state and return `PlanResponse`.
 
 ### F2a: `planning.solve_with_checks` (SV-2), shared by F2, F3 and F4
@@ -53,7 +53,7 @@ Each flow below is listed as numbered steps, which is also the text alternative 
 4. **[model]** The finalizer writes the reply. The loop allows at most 8 calls in total.
 
 ### F4: Pin or exclude a solver-chosen course
-`apply_changes(session_id, ConstraintChanges(pin=[…]) or (exclude=[…]))` → F2a → **[model]** `explain` → `PlanResponse`.
+`apply_changes(session_id, ConstraintChanges(pin=[…]) or (exclude=[…]))` → F2a → `explain` → `PlanResponse`.
 
 ### F5: Keep a schedule, demo step 6
 `keep_schedule(session_id, "A")` → set `active_schedule` (course and section IDs) → `save_state`. No model call, and no call to any external system.

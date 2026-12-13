@@ -13,7 +13,7 @@
 - [x] Carry Questions 4, 5 and 7 back to the requirements and user stories (DEC-26 to DEC-28)
 - [x] **U0 remaining**: project-wide NFR requirements, NFR design, missing tables, `derived` models, embeddings, Docker and Compose, dependency scanner, SBOM and `gitleaks` setup
 - [x] **U1**: functional design, NFR design, code plan, code and tests, real FA26 ingestion run
-- [ ] **U2**: functional design, code plan, code and tests, against the fixture catalog and then U1's data (IP-1)
+- [x] **U2**: functional design, code plan, code and tests, against the fixture catalog and then U1's data (IP-1)
 - [ ] **U3 remaining**: connect the real solver (IP-2), rerun the live tests, then close the open code review gate
 - [ ] Tier 2 for U1 to U3: on hold until every unit's Tier 1 and Build and Test are done (Question 1)
 

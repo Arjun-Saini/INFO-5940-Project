@@ -9,7 +9,7 @@
 | BR-05 | The interpret stage can call only `search_courses` | AD-11, R12 |
 | BR-06 | Course and section IDs from the model must exist in the catalog. Course filters must be in the active schedule | R11 |
 | BR-07 | Tool results distinguish invalid arguments, missing information, no match, forbidden, unknown ID, unavailable and failed | FR-ELG-10 |
-| BR-08 | A limit from the model (day, time, credits, or dropping an earlier limit) is kept only if the student's message supports it, when planning and when refining. Course inclusions are checked when planning only, because a refinement may name a course loosely ("drop the NLP class"). The models fill in limits nobody mentioned | NFR-COR-03, live testing |
+| BR-08 | A limit from the model (day, time, credits, or dropping an earlier limit) is kept only if the student's message supports it, when planning and when refining. When refining, a course is added or dropped only if the message names its code, or uses a word such as "add" or "drop" without naming any other code, because a student may name a course loosely ("drop the NLP class"). The models fill in limits nobody mentioned | NFR-COR-03, live testing |
 | BR-09 | No credit range in the message means `DEFAULT_CREDIT_RANGE`, labeled default | DEC-21 |
 | BR-10 | A topic outside `TOPIC_TAGS` is reported, never mapped to an invented tag | US-02 |
 | BR-11 | A refinement keeps every earlier constraint it does not mention | FR-REF-01, 02 |
@@ -19,4 +19,9 @@
 | BR-15 | Traces hold tool names, arguments, result kinds, timings and tokens. Never document text or tool results | FR-TRC-03 |
 | BR-16 | A tool whose owner has not built it returns `unavailable`, and the agent says so. It never returns made-up results | NFR-SEC-15 |
 | BR-17 | A reply after a rejected tool call is sent back to the model, at most twice. Saying "let me try again" is not an answer | FR-AGT-02, live testing |
-| BR-18 | Catalog questions that name a course are looked up by Python before the model is asked | Live testing |
+| BR-18 | Catalog questions that name a course are looked up by Python before the model is asked, together with this student's prerequisite result. The model answers from both | Live testing, US-04 |
+| BR-19 | If the student already has a plan, a new planning message adds to it. A new limit on the same thing replaces the old one, and the latest mention of a course wins. "Start over" or "new schedule" clears the plan first. The panel shows the whole plan before anything is solved | FR-REF-02, live testing |
+| BR-20 | Topic courses start selected only if their tag is trusted and their level is 1000 to 4000 | DEC-38 |
+| BR-21 | Python writes the comparison of the schedules from the results. No model is used | Live testing |
+| BR-22 | A change is made to the schedule the message names, else the kept one, else schedule A. This holds for chat and for buttons | US-03, FR-REF-01 |
+| BR-23 | Schedules that the separate checker rejected are recorded in the trace, also when it rejected all of them | FR-ELG-08 |

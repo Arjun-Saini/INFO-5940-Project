@@ -603,3 +603,29 @@ Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the 
 **Context**: CONSTRUCTION - U2 gate 3 approved. U2 Tier 1 complete
 
 ---
+
+## Construction - U2 Merged, U3 Live Run and Plan Approval Prompt
+**Timestamp**: 2026-12-13T22:06:12Z
+**User Input**: (none, approval prompt. Continues the request logged under "U2 Code Review Approval")
+**AI Response**: "495 offline and database tests and 19 live tests pass after the two U3 test changes. Committed U2 (7cf5ec2), pushed u2/solver, merged it into main and pushed. Created u3/real-solver from main. Reran the live tests with the real solver: 19 of 19 pass. Ran whole conversations with real models, solver and FA26 data, and found 8 problems (F1 to F8), most of them repeated 3 of 3 times. Wrote u3-real-solver-code-generation-plan.md with 8 design changes and 9 steps. No U3 code changed. Requirements impact check: no impact expected."
+**Context**: CONSTRUCTION - U3 remaining work, design and code plan gate
+
+---
+
+## Construction - U3 Design Changes Approval (1 of 2)
+**Timestamp**: 2026-12-13T22:08:13Z
+**User Input**: "Continue to Next Stage: the team approves the 8 U3 design changes, including having Python write the schedule comparison instead of the model. Record this as two approvals in audit.md: first the design changes, which should be written into the U3 functional design documents before any code, and then the code generation plan, which is also approved. Yes, commit the plan and push it to a new branch, u3/real-solver, then start coding. If any change turns out to need a requirements or story update after all, stop and ask us first."
+**Status**: Design changes C1 to C8 approved by the team. Individual reviewers were not named
+**AI Response**: "Writing C1 to C8 into the U3 functional design documents before any code. Requirements impact check, each change compared with requirements.md and stories.md: no update needed. C1 is DEC-38 and US-02. C2 carries out FR-REF-02. C3, C6 and C7 carry out FR-REF-01 and MS-02. C4: FR-PLN-06 and FR-ELG-05 say what is shown, not who writes it. C5 carries out US-04. C8 carries out US-03. The application design says the model writes the explanation, so it is updated too. If that changes during coding, work stops and the team is asked."
+**Context**: CONSTRUCTION - U3 functional design, approved changes
+
+---
+
+## Construction - U3 Code Generation Plan Approval (2 of 2)
+**Timestamp**: 2026-12-13T22:08:13Z
+**User Input**: "Continue to Next Stage: the team approves the 8 U3 design changes, including having Python write the schedule comparison instead of the model. Record this as two approvals in audit.md: first the design changes, which should be written into the U3 functional design documents before any code, and then the code generation plan, which is also approved. Yes, commit the plan and push it to a new branch, u3/real-solver, then start coding. If any change turns out to need a requirements or story update after all, stop and ask us first."
+**Status**: Code generation plan (u3-real-solver-code-generation-plan.md) approved by the team. Individual reviewers were not named
+**AI Response**: "The approved design changes are in business-rules.md, business-logic-model.md, domain-entities.md and the application design (Step 1). Committing the plan and the design, pushing to the new branch u3/real-solver, then coding from Step 2."
+**Context**: CONSTRUCTION - U3 code plan approved
+
+---
