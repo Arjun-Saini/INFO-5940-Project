@@ -257,6 +257,10 @@ def resolve_pending(text: str, pending: PendingClarification) -> RouteDecision |
         return None  # a new request, not a short answer
     options = pending.options
     chosen: list[ClarifyOption] = []
+    if pending.yes_no:  # BR-28: only a short yes resumes; anything else is routed as usual
+        if _YES & set(words) and not _NO & set(words):
+            return _resume(pending, options[0])
+        return None
 
     number = next((_ORDINALS[w] for w in words if w in _ORDINALS), None)
     if number is None and len(words) == 1 and words[0].isdigit():
@@ -273,7 +277,15 @@ def resolve_pending(text: str, pending: PendingClarification) -> RouteDecision |
     if len(chosen) != 1:
         return None
 
-    option = chosen[0]
+    return _resume(pending, chosen[0])
+
+
+_YES = {"yes", "yeah", "yep", "sure", "ok", "okay", "please", "replace"}
+_NO = {"no", "nope", "not", "don", "dont", "keep", "stop"}
+
+
+def _resume(pending: PendingClarification, option: ClarifyOption) -> RouteDecision:
+    """The original request with the chosen option filled in, or the option's own request."""
     details = pending.details.model_copy(
         update={
             "section_ids": [option.section_id] if option.section_id else [],
@@ -284,7 +296,7 @@ def resolve_pending(text: str, pending: PendingClarification) -> RouteDecision |
         intent=pending.intent,
         details=details,
         confidence=1.0,
-        message=f"{pending.original_text} ({option.label})",
+        message=option.request or f"{pending.original_text} ({option.label})",
     )
 
 

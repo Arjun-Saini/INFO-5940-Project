@@ -39,6 +39,9 @@ class Settings(BaseSettings):
         "ml", "ai", "systems", "theory", "security", "graphics", "hci", "pl", "data",
     )  # fmt: skip
     router_confidence_threshold: float = Field(0.6, ge=0, le=1)
+    # FR-PLN-04: the weight of the workload penalty for "nothing too heavy". Used by the solver
+    # once the workload signal exists (U1 and U2 Tier 2); until then it has no effect.
+    workload_penalty_weight: int = Field(20, ge=0, le=1000)
     solver_time_limit_s: float = Field(5.0, gt=0, le=60)
     default_credit_range: str = Field("12-18", pattern=r"^\d{1,2}-\d{1,2}$")
     rewrite_enabled: bool = True

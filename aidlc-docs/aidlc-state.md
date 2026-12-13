@@ -90,7 +90,7 @@ Each coding-agent session reads this table first. Updates follow the one-at-a-ti
 | U2 Eligibility and Solver | DATA | Tier 1 | Yes (approved) | — | Skip | Approved | Complete. The real solver is connected |
 | U2 Eligibility and Solver | DATA | Tier 2 | Update | — | Skip | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
 | U3 Planner, Router, Memory | PLAN | Tier 1 and refinement | Yes (approved) | — | Yes (approved, light) | Approved | Complete. Runs on the real solver and FA26 data, 29 of 29 live tests pass |
-| U3 Planner, Router, Memory | PLAN | Tier 2 (+3) | Update | — | Light | Yes | Refinement and topic switching built. Remaining: summarizer, routing and memory evaluation suites (on hold until all Tier 1 work and Build and Test are done) |
+| U3 Planner, Router, Memory | PLAN | Tier 2 (+3) | Update (approved 2026-12-13 with the code plan) | — | Light (approved) | Generated 2026-12-13 | Awaiting code review. Started early at Saifei's request. Summarizer, US-07 offer, US-05 planner side, evaluation runner and both suites built; 590 tests pass. Live tests and the evaluation run need Ollama. Workload ranking waits for U1 and U2 Tier 2. Cases need team review |
 | U4 Materials and Deadlines | MAT | Tier 1 | Yes | — | Yes | Yes | Not started. Adds the `DocumentMeta` and `EventAudit` models for the tables U0 creates |
 | U4 Materials and Deadlines | MAT | Tier 2 | Update | — | Update | Yes | Not started |
 | U5 UI and Evaluation | UX | Tier 1 | Skip | — | Skip | Yes | Not started |

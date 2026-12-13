@@ -82,3 +82,40 @@ F9 and F10 were found during coding and go beyond the approved changes C4 and C5
 - Finding the plan took 7 seconds and refining 5 in the container run, on one Mac.
 
 **Checks on the final code:** 529 offline and database tests pass. All 29 live tests pass in 3 of 3 runs. `ruff`, `mypy`, `pip-audit` and `gitleaks` are clean. Steps 1 to 6 of the demo script ran in the containers through `app/service.py`, with the schedules now written in `stories.md`. The UI does not exist yet (U5), so no buttons were clicked.
+
+## Tier 2, 2026-12-13
+
+Design and plan: `plans/u3-tier2-design-plan.md` and `plans/u3-tier2-code-generation-plan.md`, approved together by Saifei. Started before U4, U5 and Build and Test at Saifei's request (audit.md).
+
+| Item | Rule | Code |
+|---|---|---|
+| Running summary: past 20 turns, the router model folds the older ones into a summary of at most 1,200 characters and keeps 6. Agents get it quoted as data; the router does not. A failed summary never fails a request and is retried; past 40 turns the oldest are dropped with a note. Never traced | FR-MEM-02, BR-25 to 27 | `app/memory.py`, `app/state.py`, `service.handle_message` |
+| When a section swap fails because no other section fits, the reply offers to replace the course, and a short yes does it | US-07, BR-28 | `planner._offer_replacement`, `router.resolve_pending`, `PendingClarification.yes_no`, `ClarifyOption.request` |
+| "Nothing too heavy" also shows its lower credit target. `WORKLOAD_PENALTY_WEIGHT` (default 20) is the configurable weight | US-05, FR-PLN-04, BR-29 | `planner._limits`, `config.py`, `.env.example` |
+| Evaluation runner, first version: `uv run python -m eval.run [--suite NAME] [--final] [--limit N]`, reports in `eval/reports/` | FR-EVAL-01 to 03, 05 | `eval/run.py`, `eval/harness/` |
+| Routing suite: 10 development and 50 final messages. Intent accuracy (target 90%), confusion matrix, scope, clarifying questions, and whether the 0.6 threshold helps | Requirements section 7, FR-RTE-03 | `eval/suites/routing.py`, `eval/cases/*/routing/` |
+| Session-memory suite: 2 development and 5 final conversations, state checked after every step, including the handoff and a 25-step conversation that exercises the summary | Requirements section 7 | `eval/suites/session_memory.py`, `eval/cases/*/session_memory/` |
+
+**Waiting for others.** Ranking by workload (US-05) needs the workload signal (U1 Tier 2) and a solver penalty (U2), both Arjun's. The judge model and coverage report are U5's additions to the runner.
+
+**The cases need the team's review.** Every case file has `"reviewed": false`, and reports count unreviewed cases.
+
+### Tests
+
+| File | Checks |
+|---|---|
+| `tests/planner/test_memory.py` | When the summary is written and what it receives; quoting and escaping; never traced; four kinds of failure; the 40-turn limit; a property test that no turn is lost (500 random examples pass) |
+| `tests/planner/test_tier2_refine.py` | On the real FA26 data: swapping CS 3780's only lecture offers to replace the course, and "yes please" does it without asking the router; what counts as yes; the credit target in the panel; the new setting |
+| `tests/eval/test_case_files.py` | Every case is valid, uses real intents and FA26 courses, and the final sets have 50 messages and 5 conversations, separate from the development ones |
+| `tests/eval/test_suites.py` | Both suites with a scripted model. Every drafted conversation (53 final steps, 140 expectations) holds with an ideal model, so the expectations are consistent with the real router, planner, solver and checker. The report, the command, and the message when Ollama is down |
+| `tests/live/test_live_memory.py` | The summary from the real router model |
+| `tests/foundation/test_foundation.py` | One existing test changed: the 40-turn limit is now applied by `app/memory.py` (BR-27), not by `SessionState` |
+
+### Results (2026-12-13, Linux workspace)
+
+| Check | Result |
+|---|---|
+| Offline and database tests | 590 pass (529 before, 61 new) |
+| Breaking the new code on purpose, 20 ways | 15 caught at first; tests were added for the other 5, and all 20 are now caught |
+| `ruff`, `mypy` on `app` and `eval` | Clean |
+| Live tests and the evaluation run | **Not run yet: they need Ollama.** `uv run pytest -m live` (30 tests) and `uv run python -m eval.run` |

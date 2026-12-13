@@ -1,0 +1,155 @@
+{
+ "reviewed": false,
+ "note": "Drafted by Claude on 2026-12-13 on the FA26 catalog; needs team review. Expectations were checked against the real solver for the button steps and limits (2026-12-13). The chat steps depend on the models, which is what the suite measures. Set reviewed to true after checking.",
+ "cases": [
+  {
+   "id": "dev-plan-keep-ask",
+   "title": "Plan with one ML course, keep, ask about materials",
+   "steps": [
+    {
+     "do": "completed",
+     "courses": [
+      "CS 1110",
+      "CS 2110",
+      "CS 2800",
+      "CS 3110",
+      "CS 3410",
+      "MATH 1910",
+      "MATH 1920",
+      "MATH 2940"
+     ],
+     "expect": {
+      "completed": [
+       "CS 1110",
+       "CS 2110",
+       "CS 2800",
+       "CS 3110",
+       "CS 3410",
+       "MATH 1910",
+       "MATH 1920",
+       "MATH 2940"
+      ]
+     }
+    },
+    {
+     "do": "say",
+     "text": "I want CS 3700 and an ML course, and no Friday classes",
+     "expect": {
+      "intent": "plan_schedule",
+      "inclusions": [
+       "CS 3700"
+      ],
+      "topic": [
+       [
+        "ml",
+        1
+       ]
+      ],
+      "no_days": [
+       "Fri"
+      ]
+     }
+    },
+    {
+     "do": "find",
+     "expect": {
+      "has_schedules": true,
+      "schedules_include": "CS 3700"
+     }
+    },
+    {
+     "do": "keep",
+     "label": "A",
+     "expect": {
+      "active_includes": "CS 3700"
+     }
+    },
+    {
+     "do": "say",
+     "text": "What's the late policy for CS 3700?",
+     "expect": {
+      "intent": "ask_course_info",
+      "agent": "materials",
+      "active_unchanged": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev-refine",
+   "title": "A refinement adds a limit and keeps the others",
+   "steps": [
+    {
+     "do": "completed",
+     "courses": [
+      "CS 1110",
+      "CS 2110",
+      "CS 2800",
+      "CS 3110",
+      "CS 3410",
+      "MATH 1910",
+      "MATH 1920",
+      "MATH 2940"
+     ],
+     "expect": {
+      "completed": [
+       "CS 1110",
+       "CS 2110",
+       "CS 2800",
+       "CS 3110",
+       "CS 3410",
+       "MATH 1910",
+       "MATH 1920",
+       "MATH 2940"
+      ]
+     }
+    },
+    {
+     "do": "say",
+     "text": "I need 2 ML electives and no Friday classes, and I also want to take CS 3700.",
+     "expect": {
+      "intent": "plan_schedule",
+      "no_days": [
+       "Fri"
+      ],
+      "inclusions": [
+       "CS 3700"
+      ],
+      "topic": [
+       [
+        "ml",
+        2
+       ]
+      ],
+      "credit_range": [
+       12,
+       18
+      ],
+      "has_schedules": false
+     }
+    },
+    {
+     "do": "find",
+     "expect": {
+      "has_schedules": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "no classes before 1pm",
+     "expect": {
+      "intent": "refine_schedule",
+      "earliest_start": "13:00",
+      "no_days": [
+       "Fri"
+      ],
+      "inclusions": [
+       "CS 3700"
+      ],
+      "schedules_exclude": "CS 2024"
+     }
+    }
+   ]
+  }
+ ]
+}

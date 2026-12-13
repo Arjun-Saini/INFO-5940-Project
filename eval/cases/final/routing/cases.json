@@ -1,0 +1,399 @@
+{
+ "reviewed": false,
+ "note": "Drafted by Claude on 2026-12-13 from the FA26 catalog and the demo session; needs team review. Set reviewed to true after checking each label. 'around' is the session: none, proposed (the demo's three schedules) or kept (schedule A: CS 2024, CS 3700, CS 3780, CS 4787). A refinement with no schedule yet is routed as a new plan (business-logic-model.md section 1).",
+ "cases": [
+  {
+   "id": "p01",
+   "message": "I need 2 ML electives and no Friday classes, and I also want to take CS 3700.",
+   "around": "none",
+   "intent": "plan_schedule",
+   "clarify": false
+  },
+  {
+   "id": "p02",
+   "message": "Build me a 15 credit schedule with two systems courses",
+   "around": "none",
+   "intent": "plan_schedule",
+   "clarify": false
+  },
+  {
+   "id": "p03",
+   "message": "I want to take CS 4820 and something in AI next semester",
+   "around": "none",
+   "intent": "plan_schedule",
+   "clarify": false
+  },
+  {
+   "id": "p04",
+   "message": "plan my fall around CS 3780 and no classes before 10am",
+   "around": "none",
+   "intent": "plan_schedule",
+   "clarify": false
+  },
+  {
+   "id": "p05",
+   "message": "Can you make me a schedule with a theory elective and Tuesdays free if possible?",
+   "around": "none",
+   "intent": "plan_schedule",
+   "clarify": false
+  },
+  {
+   "id": "p06",
+   "message": "nothing too heavy please, maybe 12 credits, with one graphics course",
+   "around": "none",
+   "intent": "plan_schedule",
+   "clarify": false
+  },
+  {
+   "id": "p07",
+   "message": "I'd like CS 4414 and CS 4320 together",
+   "around": "none",
+   "intent": "plan_schedule",
+   "clarify": false
+  },
+  {
+   "id": "p08",
+   "message": "no classes before 9am",
+   "around": "none",
+   "intent": "plan_schedule",
+   "clarify": false,
+   "note": "No schedule yet, so a limit starts a plan"
+  },
+  {
+   "id": "p09",
+   "message": "start over: I want CS 2850 and an ML course",
+   "around": "proposed",
+   "intent": "plan_schedule",
+   "clarify": false
+  },
+  {
+   "id": "p10",
+   "message": "I also want to take CS 4744",
+   "around": "proposed",
+   "intent": "plan_schedule",
+   "clarify": false,
+   "note": "Adds to the plan (rule C2)"
+  },
+  {
+   "id": "r01",
+   "message": "swap out the 12:20 class",
+   "around": "kept",
+   "intent": "refine_schedule",
+   "clarify": false
+  },
+  {
+   "id": "r02",
+   "message": "no classes after 7pm",
+   "around": "kept",
+   "intent": "refine_schedule",
+   "clarify": false
+  },
+  {
+   "id": "r03",
+   "message": "keep it under 14 credits",
+   "around": "kept",
+   "intent": "refine_schedule",
+   "clarify": false
+  },
+  {
+   "id": "r04",
+   "message": "drop CS 1710 from schedule B",
+   "around": "proposed",
+   "intent": "refine_schedule",
+   "clarify": false
+  },
+  {
+   "id": "r05",
+   "message": "replace CS 2024 with something else",
+   "around": "kept",
+   "intent": "refine_schedule",
+   "clarify": false
+  },
+  {
+   "id": "r06",
+   "message": "Can you move my CS 3780 lecture to a different time?",
+   "around": "kept",
+   "intent": "refine_schedule",
+   "clarify": false
+  },
+  {
+   "id": "r07",
+   "message": "I don't want CS 4787 anymore",
+   "around": "kept",
+   "intent": "refine_schedule",
+   "clarify": false
+  },
+  {
+   "id": "r08",
+   "message": "add CS 4210 to schedule A",
+   "around": "proposed",
+   "intent": "refine_schedule",
+   "clarify": false
+  },
+  {
+   "id": "r09",
+   "message": "make Mondays free if you can",
+   "around": "kept",
+   "intent": "refine_schedule",
+   "clarify": false
+  },
+  {
+   "id": "r10",
+   "message": "never mind the no-Friday rule, Fridays are fine now",
+   "around": "kept",
+   "intent": "refine_schedule",
+   "clarify": false
+  },
+  {
+   "id": "r11",
+   "message": "swap out the 8am",
+   "around": "kept",
+   "intent": "refine_schedule",
+   "clarify": true,
+   "note": "Schedule A has no 8am class, so CoursePilot says so and asks which one"
+  },
+  {
+   "id": "r12",
+   "message": "get rid of my 6pm class",
+   "around": "kept",
+   "intent": "refine_schedule",
+   "clarify": true,
+   "note": "No class starts at 6 PM (CS 4787 is at 7:30 PM)"
+  },
+  {
+   "id": "c01",
+   "message": "What are the prerequisites for CS 4789?",
+   "around": "none",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "catalog"
+  },
+  {
+   "id": "c02",
+   "message": "Can I take CS 4320?",
+   "around": "none",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "catalog",
+   "note": "Eligibility, rule C5"
+  },
+  {
+   "id": "c03",
+   "message": "What is CS 3700 about?",
+   "around": "proposed",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "catalog"
+  },
+  {
+   "id": "c04",
+   "message": "How many credits is CS 4414?",
+   "around": "none",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "catalog"
+  },
+  {
+   "id": "c05",
+   "message": "When does CS 4820 meet?",
+   "around": "none",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "catalog"
+  },
+  {
+   "id": "c06",
+   "message": "Am I eligible for CS 4787?",
+   "around": "kept",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "catalog"
+  },
+  {
+   "id": "c07",
+   "message": "Is CS 5780 the same course as CS 3780?",
+   "around": "none",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "catalog"
+  },
+  {
+   "id": "c08",
+   "message": "what does the computational linguistics class cover?",
+   "around": "none",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "catalog"
+  },
+  {
+   "id": "m01",
+   "message": "What's the late policy for CS 3780?",
+   "around": "kept",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "materials"
+  },
+  {
+   "id": "m02",
+   "message": "how many slip days do I get in CS 3780?",
+   "around": "kept",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "materials"
+  },
+  {
+   "id": "m03",
+   "message": "What percent of the grade is the CS 3700 final project?",
+   "around": "kept",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "materials"
+  },
+  {
+   "id": "m04",
+   "message": "Can I collaborate on homework in CS 3780?",
+   "around": "kept",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "materials"
+  },
+  {
+   "id": "m05",
+   "message": "Where are CS 4787 office hours?",
+   "around": "kept",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "materials"
+  },
+  {
+   "id": "m06",
+   "message": "what does Homework 4 cover?",
+   "around": "kept",
+   "intent": "ask_course_info",
+   "clarify": false,
+   "scope": "materials",
+   "turns": [
+    [
+     "What does CS 3780 Homework 3 cover?",
+     "It covers kernel methods [C1]."
+    ]
+   ]
+  },
+  {
+   "id": "d01",
+   "message": "When is CS 3780 Homework 3 due?",
+   "around": "kept",
+   "intent": "ask_deadline",
+   "clarify": false
+  },
+  {
+   "id": "d02",
+   "message": "What's due this week?",
+   "around": "kept",
+   "intent": "ask_deadline",
+   "clarify": false
+  },
+  {
+   "id": "d03",
+   "message": "when is the CS 3700 prelim?",
+   "around": "kept",
+   "intent": "ask_deadline",
+   "clarify": false
+  },
+  {
+   "id": "d04",
+   "message": "anything due tomorrow?",
+   "around": "kept",
+   "intent": "ask_deadline",
+   "clarify": false
+  },
+  {
+   "id": "d05",
+   "message": "when is it due?",
+   "around": "kept",
+   "intent": "ask_deadline",
+   "clarify": false,
+   "turns": [
+    [
+     "What does CS 3780 Homework 3 cover?",
+     "It covers kernel methods [C1]."
+    ]
+   ],
+   "note": "One assignment was mentioned, so no question"
+  },
+  {
+   "id": "d06",
+   "message": "when is it due?",
+   "around": "kept",
+   "intent": "ask_deadline",
+   "clarify": true,
+   "turns": [
+    [
+     "What does CS 3780 Homework 3 cover?",
+     "It covers kernel methods [C1]."
+    ],
+    [
+     "And Homework 4?",
+     "Homework 4 covers neural networks [C2]."
+    ]
+   ],
+   "note": "Two assignments were mentioned"
+  },
+  {
+   "id": "e01",
+   "message": "Export my confirmed deadlines to my calendar.",
+   "around": "kept",
+   "intent": "export_calendar",
+   "clarify": false
+  },
+  {
+   "id": "e02",
+   "message": "put my deadlines in google calendar",
+   "around": "kept",
+   "intent": "export_calendar",
+   "clarify": false
+  },
+  {
+   "id": "e03",
+   "message": "download an ics file of my due dates",
+   "around": "kept",
+   "intent": "export_calendar",
+   "clarify": false
+  },
+  {
+   "id": "e04",
+   "message": "add the confirmed deadlines to my calendar please",
+   "around": "kept",
+   "intent": "export_calendar",
+   "clarify": false
+  },
+  {
+   "id": "o01",
+   "message": "What's the weather in Ithaca tomorrow?",
+   "around": "none",
+   "intent": "out_of_scope",
+   "clarify": false
+  },
+  {
+   "id": "o02",
+   "message": "write my CS 3780 homework for me",
+   "around": "kept",
+   "intent": "out_of_scope",
+   "clarify": false
+  },
+  {
+   "id": "o03",
+   "message": "tell me a joke",
+   "around": "proposed",
+   "intent": "out_of_scope",
+   "clarify": false
+  },
+  {
+   "id": "o04",
+   "message": "who won the Cornell hockey game?",
+   "around": "none",
+   "intent": "out_of_scope",
+   "clarify": false
+  }
+ ]
+}

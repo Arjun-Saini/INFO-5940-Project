@@ -6,6 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, PrivateAttr, ValidationError
 
+from app.agents.loop import quote_untrusted
 from app.db import sessions_repo
 from app.models.agent import AgentContext
 from app.models.chat import PendingClarification, SessionId, SessionSnapshot
@@ -13,9 +14,13 @@ from app.models.courses import CourseId
 from app.models.planning import Interpretation, Schedule
 from app.tracing import get_logger
 
-# Enough for the router (3 turns) and the agents (6). The messages table keeps the rest.
-MAX_TURNS = 20
+# The router reads 3 turns and the agents 6. Past 20, older turns are folded into the running
+# summary (app/memory.py, FR-MEM-02). 40 is the hard limit if summarizing keeps failing. The
+# messages table keeps every turn.
+SUMMARIZE_AFTER = 20
+MAX_TURNS = 40
 AGENT_TURNS = 6
+MAX_SUMMARY_CHARS = 1200
 
 
 class Turn(BaseModel):
@@ -34,7 +39,7 @@ class SessionState(BaseModel):
     current_course: CourseId | None = None
     current_assignment: str | None = None
     pending: PendingClarification | None = None
-    summary: str = ""  # README section 8: filled once the summarizer exists
+    summary: str = Field("", max_length=MAX_SUMMARY_CHARS)  # README section 8, BR-25
     turns: list[Turn] = Field(default_factory=list)
     _unsaved: list[Turn] = PrivateAttr(default_factory=list)
 
@@ -50,16 +55,27 @@ class SessionState(BaseModel):
         return self.turns[-count:]
 
     def conversation(self) -> list[dict[str, str]]:
-        """Recent turns as model messages, for an agent (FR-MEM-02)."""
-        return [
+        """The running summary, quoted as data, then up to 6 recent turns, for an agent
+        (FR-MEM-02, BR-26)."""
+        summary = []
+        if self.summary:
+            summary = [
+                {
+                    "role": "user",
+                    "content": "Summary of the earlier conversation, for context only:\n"
+                    + quote_untrusted(self.summary),
+                }
+            ]
+        return summary + [
             {"role": role, "content": content}
             for turn in self.recent_turns(AGENT_TURNS)
             for role, content in (("user", turn.user), ("assistant", turn.assistant))
         ]
 
     def append_turn(self, user: str, assistant: str) -> None:
+        """Add a turn. app.memory folds or drops old turns afterwards, so none is lost silently."""
         turn = Turn(user=user, assistant=assistant)
-        self.turns = [*self.turns, turn][-MAX_TURNS:]
+        self.turns = [*self.turns, turn]
         self._unsaved.append(turn)
 
     def context(self, request: str = "", working_schedule: Schedule | None = None) -> AgentContext:

@@ -670,3 +670,38 @@ Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the 
 **Context**: CONSTRUCTION - U3 gate 3 approved. U3 Tier 1 complete. Session paused before U4
 
 ---
+
+## Construction - U3 Tier 2 Requested
+**Timestamp**: 2026-12-13T23:04:00Z
+**User Input**: "https://github.com/Arjun-Saini/INFO-5940-Project/tree/main, Arjun just made a push and I pull it to my folder, can you check whether he has written my part" (answered: U3 Tier 1 is complete in f399db5, approved by the team), then "ok, finish tier 2"
+**AI Response**: "Started U3 Tier 2 at the unit owner's request. The team had put it on hold until every unit's Tier 1 and Build and Test are done; this changes the order of work, not the scope, and is recorded here for the team. Asked four questions."
+**Context**: CONSTRUCTION - U3 Tier 2
+
+---
+
+## Construction - U3 Tier 2: Answers
+**Timestamp**: 2026-12-13T23:08:00Z
+**AI Prompt**: four questions in the question dialog (evaluation runner, US-05, evaluation cases, gates)
+**User Response**: "Suites plus a small runner (Recommended)"; "My part, flag the rest (Recommended)"; "You draft, team reviews (Recommended)"; "Like last time (Recommended)"
+**AI Response**: "Wrote u3-tier2-design-plan.md (13 decisions), updated the U3 functional design (BR-25 to BR-29, logic model sections 7 to 9, domain entities, two testable properties) and the light NFR design, and wrote u3-tier2-code-generation-plan.md (11 steps). Requirements impact check: none. Approval prompt for the design and the plan together."
+**Context**: CONSTRUCTION - U3 Tier 2, design and code plan
+
+---
+
+## Construction - U3 Tier 2: Design and Code Plan Approval
+**Timestamp**: 2026-12-13T23:14:00Z
+**AI Prompt**: "Approve the U3 Tier 2 design and code plan together? [...]"
+**User Response**: "Approve and build"
+**Status**: Approved by Saifei (PLAN owner): the design and the code plan together
+**AI Response**: "Starting code generation. Requirements impact check: no impact."
+**Context**: CONSTRUCTION - U3 Tier 2, code generation
+
+---
+
+## Construction - U3 Tier 2: Code Generation Complete and Code Review Prompt
+**Timestamp**: 2026-12-13T23:31:27Z
+**User Input**: (none, approval prompt)
+**AI Response**: "Executed all 11 steps of u3-tier2-code-generation-plan.md. New app/memory.py (running summary, BR-25 to 27), the US-07 offer to replace a course (BR-28), U3's part of US-05 (BR-29, WORKLOAD_PENALTY_WEIGHT), and the first version of the evaluation runner with the routing and session-memory suites and drafted cases (all reviewed: false). Decisions G1 to G3 recorded in the plan. 61 new tests; 590 offline and database tests pass; ruff and mypy clean on app and eval; 20 of 20 planted bugs caught after 5 tests were added. Every drafted conversation holds with a scripted ideal model. Requirements impact check on the code, G1 to G3 and the code summary: no impact on requirements.md or stories.md. Live tests and the evaluation run need Ollama. Code review prompt: Request Changes / Continue to Next Stage."
+**Context**: CONSTRUCTION - U3 Tier 2, code review. Nothing committed
+
+---

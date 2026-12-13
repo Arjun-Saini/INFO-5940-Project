@@ -226,7 +226,7 @@ The AI-DLC default for a multi-unit monolith is `src/{unit-name}/`. **This proje
     ingest/                                                                # U1
     ui/chat.py, deadlines.py, traces.py                                    # U5
   data/                    # U1 output (committed)
-  eval/run.py, eval/harness/                                               # U5
+  eval/run.py, eval/harness/            # U5 (first version built with U3's suites, 2026-12-13)
   eval/suites/{prereq_parsing,tagging}.py        # U1
   eval/suites/planning.py                        # U2
   eval/suites/{routing,session_memory}.py        # U3

@@ -64,3 +64,21 @@ Receives the active courses and up to 6 recent turns, never the planner's solver
 ## 6. Handoff
 
 `keep_schedule(session_id, label)` sets the active schedule. Its course IDs become `active_course_ids` in the next request's context, which is all the materials agent sees of planning.
+
+## 7. Running summary (Tier 2)
+
+`service.handle_message`, after appending the turn (BR-25 to BR-27):
+
+1. If the session holds 20 turns or fewer, stop.
+2. Otherwise call the router model once, thinking off, with the current summary and the turns to fold (all but the 6 most recent), each quoted as data. It returns the new summary, at most 1,200 characters.
+3. On success, replace the summary and drop the folded turns. On failure, keep everything and try again next turn. If more than 40 turns are held, drop the oldest and add a note to the summary.
+
+`SessionState.conversation()` returns the summary (if any) as one quoted message, then up to 6 recent turns. The router still reads its 3 recent turns only.
+
+## 8. No other section fits (Tier 2)
+
+When `solve_schedule` was asked to replace a section and the result is infeasible with "<course> has no other section that fits", the refine reply names the course and asks whether to replace it instead (BR-28). The question is saved as a yes-or-no pending clarification whose first option is the request "replace <course> with a different course". A short yes resumes that request through the refine stage; anything else is routed normally.
+
+## 9. Evaluation suites (Tier 2)
+
+`uv run python -m eval.run` runs the routing and session-memory suites (U3) with the real models and solver on the FA26 catalog in memory, and writes `eval/reports/<time>.md` and `.json`. The routing suite calls only the router. The session-memory suite runs scripted conversations through `app.service` and compares the state after every step. Cases live in `eval/cases/{dev,final}/<suite>/` and are never read by the app (FR-EVAL-05).

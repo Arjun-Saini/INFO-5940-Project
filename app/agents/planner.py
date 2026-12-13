@@ -22,7 +22,7 @@ from app.config import get_settings
 from app.db import courses_repo
 from app.errors import student_message
 from app.models.agent import ToolFailure
-from app.models.chat import RouteDecision
+from app.models.chat import ClarifyOption, PendingClarification, RouteDecision, RouteDetails
 from app.models.courses import Course, find_course_ids, format_time
 from app.models.planning import (
     CreditRange,
@@ -353,6 +353,8 @@ def _limits(interpretation: Interpretation) -> tuple[list[str], list[str]]:
         f"{credit.min:g} to {credit.max:g} credits{' (default)' if credit.is_default else ''}"
     )
     prefer = [f"{day} free" for day in soft.free_days]
+    if soft.credit_target is not None:
+        prefer.append(f"aim for {soft.credit_target:g} credits")  # BR-29
     if soft.low_workload:
         prefer.append("a lighter workload")
     return must, prefer
@@ -395,6 +397,7 @@ class Refinement(BaseModel):
     reply: str
     result: SolveResult | None = None
     interpretation: Interpretation | None = None  # set only if new schedules were found
+    offer: PendingClarification | None = None  # a yes-or-no question to save (BR-28)
 
     @property
     def changed(self) -> bool:
@@ -467,7 +470,41 @@ def refine(decision: RouteDecision, state: SessionState, *, trace: Trace) -> Ref
     )
     if refinement.changed and refinement.result:
         return refinement.model_copy(update={"reply": explain(refinement.result, schedule)})
+    if refinement.result and (course_id := _no_other_section(refinement.result)):
+        return _offer_replacement(refinement, refinement.result, course_id)
     return refinement
+
+
+_NO_OTHER_SECTION = re.compile(r"^([A-Z]{2,6} \d{4}) has no other section that fits\.$")
+
+
+def _no_other_section(result: SolveResult) -> str | None:
+    """The course a failed swap was about, from the solver's proven cause (US-07)."""
+    for conflict in result.conflicts:
+        if match := _NO_OTHER_SECTION.match(conflict):
+            return match[1]
+    return None
+
+
+def _offer_replacement(refinement: Refinement, result: SolveResult, course_id: str) -> Refinement:
+    """BR-28: say that no other section fits, and offer to replace the course instead."""
+    request = f"replace {course_id} with a different course"
+    question = f"Should I replace {course_id} with a different course instead?"
+    others = [c for c in result.conflicts if not _NO_OTHER_SECTION.match(c)]
+    reply = f"No other section of {course_id} fits with the rest of your schedule."
+    if others:
+        reply += "\n" + "\n".join(f"- {conflict}" for conflict in others)
+    offer = PendingClarification(
+        original_text=request,
+        intent="refine_schedule",
+        details=RouteDetails(course_ids=[course_id]),
+        options=[
+            ClarifyOption(label=f"Replace {course_id} with a different course", request=request),
+            ClarifyOption(label=f"Keep {course_id}"),
+        ],
+        yes_no=True,
+    )
+    return refinement.model_copy(update={"reply": f"{reply}\n\n{question}", "offer": offer})
 
 
 # --- Explain -----------------------------------------------------------------------------------

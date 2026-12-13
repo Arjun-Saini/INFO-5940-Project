@@ -1,0 +1,684 @@
+{
+ "reviewed": false,
+ "note": "Drafted by Claude on 2026-12-13 on the FA26 catalog; needs team review. Expectations were checked against the real solver for the button steps and limits (2026-12-13). The chat steps depend on the models, which is what the suite measures. Set reviewed to true after checking.",
+ "cases": [
+  {
+   "id": "demo-handoff",
+   "title": "Plan, keep, then ask about materials: the handoff (demo steps 1 to 9)",
+   "steps": [
+    {
+     "do": "completed",
+     "courses": [
+      "CS 1110",
+      "CS 2110",
+      "CS 2800",
+      "CS 3110",
+      "CS 3410",
+      "MATH 1910",
+      "MATH 1920",
+      "MATH 2940"
+     ],
+     "expect": {
+      "completed": [
+       "CS 1110",
+       "CS 2110",
+       "CS 2800",
+       "CS 3110",
+       "CS 3410",
+       "MATH 1910",
+       "MATH 1920",
+       "MATH 2940"
+      ]
+     }
+    },
+    {
+     "do": "say",
+     "text": "I need 2 ML electives and no Friday classes, and I also want to take CS 3700.",
+     "expect": {
+      "intent": "plan_schedule",
+      "no_days": [
+       "Fri"
+      ],
+      "inclusions": [
+       "CS 3700"
+      ],
+      "topic": [
+       [
+        "ml",
+        2
+       ]
+      ],
+      "credit_range": [
+       12,
+       18
+      ],
+      "has_schedules": false
+     }
+    },
+    {
+     "do": "find",
+     "expect": {
+      "has_schedules": true,
+      "schedules_include": "CS 3700",
+      "schedules_exclude": "CS 4789",
+      "no_days": [
+       "Fri"
+      ]
+     }
+    },
+    {
+     "do": "keep",
+     "label": "A",
+     "expect": {
+      "active": [
+       "CS 2024",
+       "CS 3700",
+       "CS 3780",
+       "CS 4787"
+      ]
+     }
+    },
+    {
+     "do": "say",
+     "text": "What's the late policy for CS 3780?",
+     "expect": {
+      "intent": "ask_course_info",
+      "agent": "materials",
+      "active_unchanged": true,
+      "candidates_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "When is CS 3780 Homework 3 due?",
+     "expect": {
+      "intent": "ask_deadline",
+      "agent": "materials",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "What are the prerequisites for CS 4787?",
+     "expect": {
+      "intent": "ask_course_info",
+      "agent": "planner",
+      "active_unchanged": true,
+      "no_days": [
+       "Fri"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "refine-keeps-limits",
+   "title": "Refinements keep earlier limits, and a failed one changes nothing",
+   "steps": [
+    {
+     "do": "completed",
+     "courses": [
+      "CS 1110",
+      "CS 2110",
+      "CS 2800",
+      "CS 3110",
+      "CS 3410",
+      "MATH 1910",
+      "MATH 1920",
+      "MATH 2940"
+     ],
+     "expect": {
+      "completed": [
+       "CS 1110",
+       "CS 2110",
+       "CS 2800",
+       "CS 3110",
+       "CS 3410",
+       "MATH 1910",
+       "MATH 1920",
+       "MATH 2940"
+      ]
+     }
+    },
+    {
+     "do": "say",
+     "text": "I need 2 ML electives and no Friday classes, and I also want to take CS 3700.",
+     "expect": {
+      "intent": "plan_schedule",
+      "no_days": [
+       "Fri"
+      ],
+      "inclusions": [
+       "CS 3700"
+      ],
+      "topic": [
+       [
+        "ml",
+        2
+       ]
+      ],
+      "credit_range": [
+       12,
+       18
+      ],
+      "has_schedules": false
+     }
+    },
+    {
+     "do": "find",
+     "expect": {
+      "has_schedules": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "no classes after 7pm",
+     "expect": {
+      "intent": "refine_schedule",
+      "no_days": [
+       "Fri"
+      ],
+      "latest_end": "19:00",
+      "inclusions": [
+       "CS 3700"
+      ],
+      "schedules_exclude": "CS 4787",
+      "has_schedules": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "keep it under 14 credits",
+     "expect": {
+      "intent": "refine_schedule",
+      "credit_range": [
+       12,
+       18
+      ],
+      "latest_end": "19:00",
+      "no_days": [
+       "Fri"
+      ],
+      "candidates_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "I'd like Mondays free if possible",
+     "expect": {
+      "intent": "refine_schedule",
+      "latest_end": "19:00",
+      "no_days": [
+       "Fri"
+      ],
+      "has_schedules": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "pin-exclude-clarify",
+   "title": "Pin and exclude, an unclear reference, then an off-topic message",
+   "steps": [
+    {
+     "do": "completed",
+     "courses": [
+      "CS 1110",
+      "CS 2110",
+      "CS 2800",
+      "CS 3110",
+      "CS 3410",
+      "MATH 1910",
+      "MATH 1920",
+      "MATH 2940"
+     ],
+     "expect": {
+      "completed": [
+       "CS 1110",
+       "CS 2110",
+       "CS 2800",
+       "CS 3110",
+       "CS 3410",
+       "MATH 1910",
+       "MATH 1920",
+       "MATH 2940"
+      ]
+     }
+    },
+    {
+     "do": "say",
+     "text": "I need 2 ML electives and no Friday classes, and I also want to take CS 3700.",
+     "expect": {
+      "intent": "plan_schedule",
+      "no_days": [
+       "Fri"
+      ],
+      "inclusions": [
+       "CS 3700"
+      ],
+      "topic": [
+       [
+        "ml",
+        2
+       ]
+      ],
+      "credit_range": [
+       12,
+       18
+      ],
+      "has_schedules": false
+     }
+    },
+    {
+     "do": "find",
+     "expect": {
+      "has_schedules": true
+     }
+    },
+    {
+     "do": "exclude",
+     "course": "CS 1710",
+     "expect": {
+      "has_schedules": true,
+      "schedules_exclude": "CS 1710",
+      "exclusions_include": [
+       "CS 1710"
+      ]
+     }
+    },
+    {
+     "do": "pin",
+     "course": "CS 2024",
+     "expect": {
+      "schedules_include": "CS 2024",
+      "inclusions_include": [
+       "CS 3700",
+       "CS 2024"
+      ]
+     }
+    },
+    {
+     "do": "say",
+     "text": "swap out the 8am",
+     "expect": {
+      "asks": true,
+      "candidates_unchanged": true,
+      "pending": false
+     }
+    },
+    {
+     "do": "say",
+     "text": "What's the weather tomorrow?",
+     "expect": {
+      "intent": "out_of_scope",
+      "candidates_unchanged": true,
+      "inclusions_include": [
+       "CS 3700",
+       "CS 2024"
+      ],
+      "no_days": [
+       "Fri"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "topic-switch-and-add",
+   "title": "A catalog question in the middle of planning, then adding a course",
+   "steps": [
+    {
+     "do": "completed",
+     "courses": [
+      "CS 1110",
+      "CS 2110",
+      "CS 2800",
+      "CS 3110",
+      "CS 3410",
+      "MATH 1910",
+      "MATH 1920",
+      "MATH 2940"
+     ],
+     "expect": {
+      "completed": [
+       "CS 1110",
+       "CS 2110",
+       "CS 2800",
+       "CS 3110",
+       "CS 3410",
+       "MATH 1910",
+       "MATH 1920",
+       "MATH 2940"
+      ]
+     }
+    },
+    {
+     "do": "say",
+     "text": "I want to take CS 3700 and CS 3780, and no Friday classes",
+     "expect": {
+      "intent": "plan_schedule",
+      "inclusions": [
+       "CS 3700",
+       "CS 3780"
+      ],
+      "no_days": [
+       "Fri"
+      ]
+     }
+    },
+    {
+     "do": "say",
+     "text": "What are the prerequisites for CS 4789?",
+     "expect": {
+      "intent": "ask_course_info",
+      "agent": "planner",
+      "inclusions": [
+       "CS 3700",
+       "CS 3780"
+      ],
+      "no_days": [
+       "Fri"
+      ]
+     }
+    },
+    {
+     "do": "find",
+     "expect": {
+      "has_schedules": true,
+      "schedules_include": "CS 3780"
+     }
+    },
+    {
+     "do": "say",
+     "text": "I also want to take CS 4744",
+     "expect": {
+      "intent": "plan_schedule",
+      "inclusions": [
+       "CS 3700",
+       "CS 3780",
+       "CS 4744"
+      ],
+      "no_days": [
+       "Fri"
+      ]
+     }
+    },
+    {
+     "do": "find",
+     "expect": {
+      "has_schedules": true,
+      "schedules_include": "CS 4744"
+     }
+    },
+    {
+     "do": "keep",
+     "label": "A",
+     "expect": {
+      "active_includes": "CS 4744"
+     }
+    },
+    {
+     "do": "say",
+     "text": "What's the late policy for CS 4744?",
+     "expect": {
+      "intent": "ask_course_info",
+      "agent": "materials",
+      "active_unchanged": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "long-conversation",
+   "title": "More than 20 turns: the running summary, with nothing in the state lost",
+   "steps": [
+    {
+     "do": "completed",
+     "courses": [
+      "CS 1110",
+      "CS 2110",
+      "CS 2800",
+      "CS 3110",
+      "CS 3410",
+      "MATH 1910",
+      "MATH 1920",
+      "MATH 2940"
+     ],
+     "expect": {
+      "completed": [
+       "CS 1110",
+       "CS 2110",
+       "CS 2800",
+       "CS 3110",
+       "CS 3410",
+       "MATH 1910",
+       "MATH 1920",
+       "MATH 2940"
+      ]
+     }
+    },
+    {
+     "do": "say",
+     "text": "I need 2 ML electives and no Friday classes, and I also want to take CS 3700.",
+     "expect": {
+      "intent": "plan_schedule",
+      "no_days": [
+       "Fri"
+      ],
+      "inclusions": [
+       "CS 3700"
+      ],
+      "topic": [
+       [
+        "ml",
+        2
+       ]
+      ],
+      "credit_range": [
+       12,
+       18
+      ],
+      "has_schedules": false
+     }
+    },
+    {
+     "do": "find",
+     "expect": {
+      "has_schedules": true
+     }
+    },
+    {
+     "do": "keep",
+     "label": "A",
+     "expect": {
+      "active": [
+       "CS 2024",
+       "CS 3700",
+       "CS 3780",
+       "CS 4787"
+      ]
+     }
+    },
+    {
+     "do": "say",
+     "text": "What is CS 4820 about?",
+     "expect": {
+      "intent": "ask_course_info",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "tell me a joke",
+     "expect": {
+      "intent": "out_of_scope",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "How many credits is CS 4414?",
+     "expect": {
+      "intent": "ask_course_info",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "What's the weather like in Ithaca?",
+     "expect": {
+      "intent": "out_of_scope",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "What are the prerequisites for CS 4789?",
+     "expect": {
+      "intent": "ask_course_info",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "who won the hockey game?",
+     "expect": {
+      "intent": "out_of_scope",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "When does CS 2850 meet?",
+     "expect": {
+      "intent": "ask_course_info",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "write me a poem about finals",
+     "expect": {
+      "intent": "out_of_scope",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "Is CS 5780 the same as CS 3780?",
+     "expect": {
+      "intent": "ask_course_info",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "what's a good pizza place in Collegetown?",
+     "expect": {
+      "intent": "out_of_scope",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "What is CS 4320 about?",
+     "expect": {
+      "intent": "ask_course_info",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "recommend a movie",
+     "expect": {
+      "intent": "out_of_scope",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "What are the prerequisites for CS 4414?",
+     "expect": {
+      "intent": "ask_course_info",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "how do I get to Ithaca from NYC?",
+     "expect": {
+      "intent": "out_of_scope",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "When does CS 4744 meet?",
+     "expect": {
+      "intent": "ask_course_info",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "tell me another joke",
+     "expect": {
+      "intent": "out_of_scope",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "How many credits is CS 4620?",
+     "expect": {
+      "intent": "ask_course_info",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "what's the capital of France?",
+     "expect": {
+      "intent": "out_of_scope",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "What is CS 1710 about?",
+     "expect": {
+      "intent": "ask_course_info",
+      "active_unchanged": true
+     }
+    },
+    {
+     "do": "say",
+     "text": "what time is it in Tokyo?",
+     "expect": {
+      "intent": "out_of_scope",
+      "active_unchanged": true,
+      "summary": true,
+      "turns_at_most": 6
+     }
+    },
+    {
+     "do": "say",
+     "text": "When is CS 3780 Homework 3 due?",
+     "expect": {
+      "intent": "ask_deadline",
+      "agent": "materials",
+      "active_unchanged": true,
+      "no_days": [
+       "Fri"
+      ],
+      "inclusions": [
+       "CS 3700"
+      ],
+      "summary": true,
+      "turns_at_most": 20
+     }
+    }
+   ]
+  }
+ ]
+}

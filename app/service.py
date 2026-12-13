@@ -11,6 +11,7 @@ from contextlib import contextmanager
 
 from pydantic import TypeAdapter, ValidationError
 
+from app import memory
 from app.agents import materials, planner
 from app.errors import UserFacingError, top_level
 from app.models.agent import ToolFailure
@@ -71,6 +72,7 @@ def handle_message(session_id: str, text: str) -> ChatResponse:
             response = _dispatch(decision, state, trace)
             _remember_topic(decision, state)
             state.append_turn(user=text, assistant=response.reply)
+            memory.summarize_if_needed(state, trace=trace)
     except UserFacingError as exc:
         return _error(str(exc), trace_id)
     return response
@@ -106,6 +108,8 @@ def _dispatch(decision: RouteDecision, state: SessionState, trace: Trace) -> Cha
         case "refine_schedule":
             trace.agent = "planner"
             refinement = planner.refine(decision, state, trace=trace)
+            if refinement.offer:  # BR-28: a short yes to this question runs the replacement
+                state.pending = refinement.offer
             # A change that found no schedule leaves the student's limits and options as they were.
             if refinement.changed and refinement.result:
                 state.interpretation = refinement.interpretation

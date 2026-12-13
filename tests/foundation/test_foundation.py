@@ -195,9 +195,15 @@ def test_saving_then_loading_returns_the_same_state(state):
 
 
 def test_only_recent_turns_are_kept_but_every_message_is_stored_once(storage):
+    """The limit is applied by app.memory after each turn (BR-27). Here the summarizer cannot
+    reach a model, so the oldest turns are dropped instead of folded."""
+    from app import memory
+    from app.tracing import Trace
+
     state = session.new()
     for number in range(MAX_TURNS + 5):
         state.append_turn(f"q{number}", f"a{number}")
+        memory.summarize_if_needed(state, trace=Trace(session_id=state.session_id, action="t"))
         save_state(state)
     assert len(state.turns) == MAX_TURNS
     assert state.turns[-1].user == f"q{MAX_TURNS + 4}"

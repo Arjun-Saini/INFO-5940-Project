@@ -44,6 +44,8 @@ class ClarifyOption(BaseModel):
     label: str = Field(max_length=200)
     section_id: SectionId | None = None
     assignment: str | None = Field(None, max_length=60)
+    # The request to run when this option is chosen, instead of the original one (BR-28).
+    request: str | None = Field(None, max_length=MAX_MESSAGE_CHARS)
 
 
 class PendingClarification(BaseModel):
@@ -53,6 +55,8 @@ class PendingClarification(BaseModel):
     intent: Intent
     details: RouteDetails
     options: list[ClarifyOption] = Field(min_length=2, max_length=10)
+    # A yes-or-no question: a short yes picks the first option (BR-28).
+    yes_no: bool = False
 
 
 class RouteDecision(BaseModel):
