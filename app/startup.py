@@ -4,24 +4,33 @@ from __future__ import annotations
 
 import os
 import sys
+from pathlib import Path
 
 from pydantic import ValidationError
 
 from app.config import get_settings
 from app.db import migrate
 from app.db.connection import DatabaseUnavailableError, wait_until_ready
+from app.ingest import seed
 from app.tracing import get_logger
 
+DATA_DIR = Path("data")
 DATABASE_WAIT_S = 30.0
 
 
 def load_courses() -> None:
-    """Load the ingested catalog. U1 replaces this body with the seed.
+    """Load the ingested catalog.
 
     Missing data is only a warning, so the rest of the app can still be used. Data that is there
-    but invalid must raise, which stops startup.
+    but invalid raises, which stops startup.
     """
-    get_logger("startup").warning("No course data is loaded. Ingestion is not built yet.")
+    log = get_logger("startup")
+    if report := seed.load(DATA_DIR):
+        log.info("course data loaded: %s", report)
+    else:
+        log.warning(
+            "No course data for %s. Run: uv run python -m app.ingest", get_settings().course_term
+        )
 
 
 def prepare() -> int:

@@ -1,0 +1,2822 @@
+{
+ "term": "FA26",
+ "courses": {
+  "CS 1110": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "8307076e58a4027a8325fd6dd23cab120fb3dd4077c6ac959b8dc44f4b1a7279",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:34:33.746196Z",
+    "payload": {
+     "source_text": "Introduction to Computing: A Design and Development Perspective\nProgramming and problem solving using Python. Emphasizes principles of software development, style, and testing. Topics include procedures and functions, iteration, recursion, arrays and vectors, strings, an operational model of procedure and function calls, algorithms, exceptions, object-oriented programming. Weekly labs provide guided practice on the computer, with staff present to help.",
+     "tags": []
+    }
+   }
+  },
+  "CS 1112": {
+   "prereq": {
+    "input_hash": "e6f20f39a947b784570bd894166c544a061a67f8f0105f547b69069f0e361a38",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:12.795904Z",
+    "payload": {
+     "source_text": "MATH 1110 or equivalent.",
+     "rule": {
+      "op": "course_or_equiv",
+      "course": "MATH 1110",
+      "children": []
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "c741f4819a05294e4924c33c8456c55bfc5a499e9e69c9f4a57d5806a54ac446",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:34:38.791884Z",
+    "payload": {
+     "source_text": "Introduction to Computing: An Engineering and Science Perspective\nProgramming and problem solving using Python. Emphasizes the systematic development of algorithms and programs. Topics include iteration, functions, arrays, strings, recursion, object-oriented programming, algorithms, and data handling and visualization. Assignments are designed to build an appreciation for complexity, dimension, randomness, simulation, and the role of approximation in engineering and science. Weekly discussion section provides guided practice on the computer, with staff present to help.",
+     "tags": []
+    }
+   }
+  },
+  "CS 1132": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "9f4ddc2f24e3266becf7a1da52a2b1f870ef12afb3f2af87827e214ede543334",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:34:39.361181Z",
+    "payload": {
+     "source_text": "Short Course in MATLAB\nIntroduction to the MATLAB programming language. Covers the basic programming constructs of MATLAB, including assignment, conditionals, iteration, functions, arrays, vectorized computation, scientific graphics, and file input/output. Designed for students who need MATLAB for research or other courses. Does not assume any previous programming experience.",
+     "tags": []
+    }
+   }
+  },
+  "CS 1133": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "7b524722432951c9cca3e5eaf8529f854db8039010ad0fdb2a0ff42b4081ca03",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:34:39.927092Z",
+    "payload": {
+     "source_text": "Short Course in Python\nIntroduction to the Python programming language. Covers the basic programming constructs of Python, including assignment, conditionals, iteration, functions, object-oriented design, arrays, and vectorized computation. Designed for students who need Python for research or other courses. Does not assume any previous programming experience.",
+     "tags": []
+    }
+   }
+  },
+  "CS 1710": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "c86f82b46005ac5fe439a63ea74f4ffbf5e42b28fc58b9f0cd8de8ccd687597a",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:34:40.609698Z",
+    "payload": {
+     "source_text": "Introduction to Cognitive Science\nThis course provides an introduction to the science of the mind. Everyone knows what it's like to think and perceive, but this subjective experience provides little insight into how minds emerge from physical entities like brains. To address this issue, cognitive science integrates work from at least five disciplines: Psychology, Neuroscience, Computer Science, Linguistics, and Philosophy. This course introduces students to the insights these disciplines offer into the workings of the mind by exploring visual perception, attention, memory, learning, problem solving, language, and consciousness.",
+     "tags": []
+    }
+   }
+  },
+  "CS 1998": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "35b824a7bb72cca4f26574bd5261456d5ed1aff5b2c8e941b60e9c865e176801",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:34:41.063493Z",
+    "payload": {
+     "source_text": "First-year and Nontechnical Team Projects\nFirst-year and Nontechnical Team Projects.",
+     "tags": []
+    }
+   }
+  },
+  "CS 2024": {
+   "prereq": {
+    "input_hash": "7efe7df271b73c33b12e3e01f32780671a0683a920a678e92e25356ce3c5aff8",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:15.139997Z",
+    "payload": {
+     "source_text": "CS 1110 or CS 1112 or equivalent.",
+     "rule": {
+      "op": "or",
+      "course": null,
+      "children": [
+       {
+        "op": "course_or_equiv",
+        "course": "CS 1110",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 1112",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "6faf788cd3ab9bb88309ea65354eaed6376199ff6d3f395b1dfde5a1f50a8f87",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:34:43.995204Z",
+    "payload": {
+     "source_text": "C++ Programming\nAn intermediate introduction to the C++ programming language and the C/C++ standard libraries. Topics include basic statements, declarations, and types; stream I/O; user-defined classes and types; derived classes, inheritance, and object-oriented programming; exceptions and templates. Recommended for students who plan to take advanced courses in computer science that require familiarity with C++ or C.",
+     "tags": []
+    }
+   }
+  },
+  "CS 2110": {
+   "prereq": {
+    "input_hash": "7efe7df271b73c33b12e3e01f32780671a0683a920a678e92e25356ce3c5aff8",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:17.260062Z",
+    "payload": {
+     "source_text": "CS 1110 or CS 1112 or equivalent.",
+     "rule": {
+      "op": "or",
+      "course": null,
+      "children": [
+       {
+        "op": "course_or_equiv",
+        "course": "CS 1110",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 1112",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "47512da301ee4ebc6fd4ad1d63d1c0913bfbd3ff13d110dd2511e116624dc685",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:34:50.511023Z",
+    "payload": {
+     "source_text": "Object-Oriented Programming and Data Structures\nIntermediate programming in a high-level language and introduction to software engineering. Topics include object-oriented programming (objects, classes, subtypes, encapsulation, polymorphism), program correctness (specifications, invariants, testing), algorithm analysis (asymptotic complexity, big O notation), recursion, data structures (lists, trees, stacks, queues, heaps, hash tables, graphs), iteration and searching/sorting, graph algorithms, and concurrent and event-driven programming (graphical user interfaces, synchronization). Java is the principal programming language.",
+     "tags": [
+      {
+       "tag": "pl",
+       "score": 0.9,
+       "justification": "The course focuses on object-oriented programming, which is a core topic in programming languages."
+      },
+      {
+       "tag": "theory",
+       "score": 0.7,
+       "justification": "The course covers algorithm analysis and program correctness, which are theoretical concepts."
+      },
+      {
+       "tag": "data",
+       "score": 0.6,
+       "justification": "The course includes data structures, which are a key component of data science and databases."
+      }
+     ]
+    }
+   }
+  },
+  "CS 2112": {
+   "prereq": {
+    "input_hash": "9641431317c873b1e2a0834a0cb8b2e6b0fdcd7b9ca118c2a9cdd4ee38a19dfc",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:21.095922Z",
+    "payload": {
+     "source_text": "excellent performance in CS 1110 or CS 1112 or equivalent or permission of instructor.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course",
+          "course": "CS 1110",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "CS 1112",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 1110",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 1112",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.6
+    }
+   },
+   "tags": {
+    "input_hash": "e5d464ea8b9818cc8e0abb81c6e9d9f61f97ea513898c5d82e920c38204300bb",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:35:01.755970Z",
+    "payload": {
+     "source_text": "Object-Oriented Design and Data Structures - Honors\nIntermediate software design and introduction to key computer science ideas. Topics are similar to those in CS 2110 but are covered in greater depth, with more challenging assignments. Topics include object-oriented programming, program structure and organization, program reasoning using specifications and invariants, recursion, design patterns, concurrent programming, graphical user interfaces, data structures as in CS 2110, sorting and graph algorithms, asymptotic complexity, and simple algorithm analysis. Java is the principal programming language.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 0.9,
+       "justification": "The course covers program structure, organization, and concurrency, which are key aspects of software systems design."
+      },
+      {
+       "tag": "theory",
+       "score": 0.8,
+       "justification": "Topics like asymptotic complexity and algorithm analysis are central to theoretical computer science."
+      },
+      {
+       "tag": "data",
+       "score": 0.7,
+       "justification": "The course includes data structures and algorithm analysis, which are fundamental to data science and computer science."
+      }
+     ]
+    }
+   }
+  },
+  "CS 2800": {
+   "prereq": {
+    "input_hash": "a0e2e9f375edb758db0941d1693e001b9a3b815c6d585d0fef93e49a202c002f",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:24.483022Z",
+    "payload": {
+     "source_text": "MATH 1110; CS 1110 or CS 1112; or equivalents.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "course_or_equiv",
+        "course": "MATH 1110",
+        "children": []
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "CS 1110",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "CS 1112",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "7dcbc67fae52e568ab0c42f15647c892a5b7682a8a078100bf4a5b5b89f3f218",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:35:06.982902Z",
+    "payload": {
+     "source_text": "Mathematical Foundations of Computing\nCovers the mathematics that underlies most of computer science. Topics include mathematical induction; logical reasoning and proof techniques; propositional and predicate logic; sets, functions, and relations; graphs; combinatorics and discrete mathematics; basic probability theory; and finite-state machines. These topics are discussed in the context of applications to many areas of computer science.",
+     "tags": [
+      {
+       "tag": "theory",
+       "score": 1.0,
+       "justification": "The course focuses on mathematical concepts and logical reasoning that form the theoretical foundation of computer science."
+      }
+     ]
+    }
+   }
+  },
+  "CS 2850": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "86879feba4f162888e920f673b068180e0df0287546deee2d0796c889658f3d4",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:35:09.221081Z",
+    "payload": {
+     "source_text": "Networks\nThis interdisciplinary course examines network structures and how they matter in everyday life. The course examines how each of the computing, economic, sociological and natural worlds are connected and how the structure of these connections affects each of these worlds. Tools of graph theory and game theory are taught and then used to analyze networks. Topics covered include the web, the small world phenomenon, markets, neural networks, contagion, search and the evolution of networks.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 0.9,
+       "justification": "The course discusses network structures, which is a key topic in systems, particularly in the context of networks and their analysis using graph theory."
+      }
+     ]
+    }
+   }
+  },
+  "CS 3110": {
+   "prereq": {
+    "input_hash": "03584de6311cc875d0385979ec3c47bf648c45f993c13a5de747ad5aef7e6556",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:25.829832Z",
+    "payload": {
+     "source_text": "CS 2110 or equivalent.\nCorequisites: or prerequisites: CS 2800.",
+     "rule": {
+      "op": "course_or_equiv",
+      "course": "CS 2110",
+      "children": []
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "d0fd10904d473689ce992d781900e8a8fb04d6cddb78aa8c6dc7654d0f6560c3",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:35:12.508233Z",
+    "payload": {
+     "source_text": "Functional Programming and Data Structures\nAdvanced programming course emphasizing functional programming, data structures, and software design. Topics include recursive and higher-order programming, algebraic data types and pattern matching, modularity and abstraction mechanisms, models of program evaluation, and type systems. Covers techniques for specifying, testing, and reasoning about program correctness, and for analyzing the performance and design tradeoffs of data structures and programs.",
+     "tags": [
+      {
+       "tag": "pl",
+       "score": 0.9,
+       "justification": "The course focuses on functional programming, type systems, and software design, which are core topics in programming languages."
+      }
+     ]
+    }
+   }
+  },
+  "CS 3410": {
+   "prereq": {
+    "input_hash": "66e6f92069ccb057aac5b8217599731e65a9cda5400daccb582b60334cdb613a",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:27.070493Z",
+    "payload": {
+     "source_text": "CS 2110 or equivalent.",
+     "rule": {
+      "op": "course_or_equiv",
+      "course": "CS 2110",
+      "children": []
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "e27d521b83703861d5540de5412e2152afe5ec77930d793fc9eb44222d20e83a",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:35:15.689739Z",
+    "payload": {
+     "source_text": "Computer System Organization and Programming\nIntroduction to computer organization, systems programming and the hardware/ software interface. Topics include systems programming, instruction sets, computer arithmetic, data formats, memory hierarchies including caches and virtual memory, operating systems, and parallel programming. Students learn assembly language programming and the C programming language.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 1.0,
+       "justification": "The course focuses on computer organization, systems programming, and hardware/software interface, which are core topics in systems."
+      }
+     ]
+    }
+   }
+  },
+  "CS 3420": {
+   "prereq": {
+    "input_hash": "5d53c190d0068ffb0385f081ffc394a2606b42927e1d11dcb568f1fd9ab960bc",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:29.384232Z",
+    "payload": {
+     "source_text": "ECE 2300 or ENGRD 2300.",
+     "rule": {
+      "op": "or",
+      "course": null,
+      "children": [
+       {
+        "op": "course",
+        "course": "ECE 2300",
+        "children": []
+       },
+       {
+        "op": "course",
+        "course": "ENGRD 2300",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "2b67335bbdd387f6893f877e45f7d78822f212bde7c47d25e963aefb58239978",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:35:19.896046Z",
+    "payload": {
+     "source_text": "Embedded Systems\nAn introduction to the design of embedded systems, with an emphasis on understanding the interaction between hardware, software, and the physical world. Topics covered include assembly language programming, interrupts, I/O, concurrency management, scheduling, resource management, and real-time constraints.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 1.0,
+       "justification": "The course focuses on the design of embedded systems, which is a core topic in the 'systems' category."
+      }
+     ]
+    }
+   }
+  },
+  "CS 3700": {
+   "prereq": {
+    "input_hash": "8e3d8dab6aebb16de2f9fd0c9d85f865b0236b5bfab6d0910fdfc512e74220a2",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:32.571060Z",
+    "payload": {
+     "source_text": "CS 2110 or ENGRD 2110; CS 2800; or permission of instructor.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course",
+          "course": "CS 2110",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "ENGRD 2110",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "course",
+        "course": "CS 2800",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.1
+    }
+   },
+   "tags": {
+    "input_hash": "3589f4b0debbfb9ce19a671fd894856bd52ae4efae367b2f53b4fd488ae8f8c4",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:35:29.619069Z",
+    "payload": {
+     "source_text": "Foundations of AI Reasoning and Decision-Making\nIntroduction to major topics in artificial intelligence, including heuristic search, game-playing, knowledge representation and reasoning, planning, probabilistic inference, sequential decision-making and reinforcement learning.",
+     "tags": [
+      {
+       "tag": "ai",
+       "score": 1.0,
+       "justification": "The course focuses on artificial intelligence topics such as reasoning, decision-making, and reinforcement learning."
+      }
+     ]
+    }
+   }
+  },
+  "CS 3780": {
+   "prereq": {
+    "input_hash": "446919e486a7811e4a116840567e40f3357545172e224ca48a1a26bfc1a37117",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:41.749037Z",
+    "payload": {
+     "source_text": "STSCI 3080 or CS 2800 or ECON 3130 or ENGRD 2700 or MATH 4710; MATH 2210 or MATH 2310 or MATH 2940; MATH 1110 or MATH 1920; CS 2110.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course",
+          "course": "STSCI 3080",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "CS 2800",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "ECON 3130",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "ENGRD 2700",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "MATH 4710",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course",
+          "course": "MATH 2210",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "MATH 2310",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "MATH 2940",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course",
+          "course": "MATH 1110",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "MATH 1920",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "course",
+        "course": "CS 2110",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "233337407cdedf6688a23abbf074acdb06fde167a9e3cb5e1751cb50204ca8d5",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:35:41.402551Z",
+    "payload": {
+     "source_text": "Introduction to Machine Learning\nThe course provides an introduction to machine learning, focusing on supervised learning and its theoretical foundations. Topics include regularized linear models, boosting, kernels, deep networks, generative models, online learning, and ethical questions arising in ML applications.",
+     "tags": [
+      {
+       "tag": "ml",
+       "score": 1.0,
+       "justification": "The course title and description clearly focus on machine learning topics such as supervised learning, regularized linear models, boosting, kernels, deep networks, and generative models."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4090": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "4f0727d5706b050e610760050e39e992fe4788fb6305f01598b5bbb48b500de4",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:35:41.864511Z",
+    "payload": {
+     "source_text": "Teaching Experience in Computer Science\nEarn course credit for working as a consultant or ugrad TA in a computer science course.",
+     "tags": []
+    }
+   }
+  },
+  "CS 4210": {
+   "prereq": {
+    "input_hash": "6969254bc73042e414ba02ae1667b4718c0367012c762795f1d13e6cbedb2d06",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:47.095223Z",
+    "payload": {
+     "source_text": "MATH 2210 or MATH 2230-MATH 2240 or MATH 2310 or MATH 2940 or equivalent; a 3000 level or above MATH course.",
+     "rule": {
+      "op": "or",
+      "course": null,
+      "children": [
+       {
+        "op": "course_or_equiv",
+        "course": "MATH 2210",
+        "children": []
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 2230",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 2240",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "MATH 2310",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "MATH 2940",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.85
+    }
+   },
+   "tags": {
+    "input_hash": "b47efbb5097af0b1c73e7683affccd8f832fc507c80f621206c861dbac12fd80",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:35:48.079471Z",
+    "payload": {
+     "source_text": "Numerical Analysis and Differential Equations\nIntroduction to the fundamentals of numerical analysis: error analysis, approximation, interpolation, and numerical integration. In the second half of the course, we use these to build approximate solvers for ordinary and partial differential equations. Strong emphasis is placed on understanding the advantages, disadvantages, and limits of applicability for all the covered techniques. Computer programming is used to test the theoretical concepts throughout the course. Students will be expected to be comfortable writing proofs and have knowledge of programming. MATH 4250/CS 4210 and MATH 4260/CS 4220 can be taken independently from each other and in either order. Together they provide a comprehensive introduction to numerical analysis.",
+     "tags": []
+    }
+   }
+  },
+  "CS 4320": {
+   "prereq": {
+    "input_hash": "0c89a3ddcb73d87ed1f8c2f84ead675fc0afcb8cd0f7b4778440b05cecfc92ef",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:49.165500Z",
+    "payload": {
+     "source_text": "CS 2110 and CS 2800.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "course",
+        "course": "CS 2110",
+        "children": []
+       },
+       {
+        "op": "course",
+        "course": "CS 2800",
+        "children": []
+       }
+      ]
+     },
+     "score": 1.0
+    }
+   },
+   "tags": {
+    "input_hash": "8a8dc47f4b487935a037502511e039a3af15468407bf3e8e5246667f4e42916b",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:35:51.979637Z",
+    "payload": {
+     "source_text": "Introduction to Database Systems\nIntroduction to modern database and data storage systems. Concepts covered include data models, query languages, database designs, storage structures, access methods, query processing and optimization, transaction management, and recovery in both relational and nonrelation data storage systems.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 1.0,
+       "justification": "The course focuses on database systems, which is a core topic in the 'systems' category."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4321": {
+   "prereq": {
+    "input_hash": "1fb384bfe1a219558ee38bc080c98d6ec0dfc7c00ce5090161e970c04c73a9a2",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:51.381094Z",
+    "payload": {
+     "source_text": "or corequisites: CS 4320 or CS 5320.",
+     "rule": {
+      "op": "or",
+      "course": null,
+      "children": [
+       {
+        "op": "course",
+        "course": "CS 4320",
+        "children": []
+       },
+       {
+        "op": "course",
+        "course": "CS 5320",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "f447ec8b5a670063780a79cf670d0e109c385209637dc4fe81e0f2daa66f9824",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:35:55.869757Z",
+    "payload": {
+     "source_text": "Practicum in Database Systems\nStudents build part of a database system in Java.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 0.9,
+       "justification": "The course focuses on building a database system, which is a core component of systems engineering."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4414": {
+   "prereq": {
+    "input_hash": "4003e494eb655eeb98f92bc674362593da3bcebc4ba4cab9849f9f806db4b9c5",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:53.766064Z",
+    "payload": {
+     "source_text": "CS 2110; CS 3410; or equivalents.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "course_or_equiv",
+        "course": "CS 2110",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 3410",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "a26d9f059309aeb59ab66d86b1c43ffcb7c961097dcf0dac96aad5949706c414",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:36:00.418364Z",
+    "payload": {
+     "source_text": "Systems Programming\nCS 4414 exposes students to programming applications at the systems level and to the operating systems abstractions that these applications depend on. It then builds on this foundation to look at systems issues that shape the performance and reliability of modern ML and AI applications, such as “chat bots” and question-answering AIs. We do not expect students to understand how these ML and AI tools work, in a mathematical sense. Instead our focus is on how the execute, where components run and how they talk one another, how they interact with big-data storage, and how they leverage accelerators such as GPU.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 0.95,
+       "justification": "The course focuses on systems-level programming, operating systems abstractions, and systems issues affecting ML and AI applications."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4420": {
+   "prereq": {
+    "input_hash": "976f3e21a898281f4385f0c84b4ceab0824a8e813c7d852533ff4594ebc96007",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:48:56.737486Z",
+    "payload": {
+     "source_text": "ECE 3140 or CS 3420 or CS 3410.",
+     "rule": {
+      "op": "or",
+      "course": null,
+      "children": [
+       {
+        "op": "course",
+        "course": "ECE 3140",
+        "children": []
+       },
+       {
+        "op": "course",
+        "course": "CS 3420",
+        "children": []
+       },
+       {
+        "op": "course",
+        "course": "CS 3410",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "da74b5e3b98966bce01dd5121380c334c0cca54d0759ff373ac2f74f1ddf9df8",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:36:05.776346Z",
+    "payload": {
+     "source_text": "Computer Architecture\nThis course aims to provide a strong foundation for students to understand modern computer system architecture and to apply these insights and principles to future computer designs. The course is structured around the three primary building blocks of general-purpose computing systems: processors, memories, and networks. The first half of the course focuses on the fundamentals of each building block. Topics include processor microcoding and pipelining; cache microarchitecture and optimization; and network topology, routing, and flow control. The second half of the course delves into more advanced techniques and will enable students to understand how these three building blocks can be integrated to build a modern shared-memory multicore system. Topics include superscalar execution, branch prediction, out-of-order execution, register renaming and memory disambiguation; VLIW, vector, and multithreaded processors; memory protection, translation, and virtualization; and memory synchronization, consistency, and coherence. This course includes a significant project decomposed into five lab assignments. Throughout the semester, students will gradually design, implement, test, and evaluate a complete multicore system capable of running real parallel applications at the register-transfer level.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 1.0,
+       "justification": "The course focuses on computer system architecture, including processors, memories, and networks, which are core topics in systems."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4620": {
+   "prereq": {
+    "input_hash": "8c08d209db54ad0f6c6052b5c119d923abaf3174e64d14c3ffb654bddc0209ff",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:03.904930Z",
+    "payload": {
+     "source_text": "CS 2110 or ENGRD 2110; MATH 1910 or MATH 1120; MATH 2940 or MATH 2210 or MATH 2310; or equivalents.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "CS 2110",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "ENGRD 2110",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 1910",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 1120",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 2940",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 2210",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 2310",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "b240f8207ce78ea88ae46aee82ff890cb3990d4aa0c77d968bebea6751646d7e",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:36:15.193055Z",
+    "payload": {
+     "source_text": "Introduction to Computer Graphics\nIntroduction to the principles of computer graphics in two and three dimensions. Topics include digital images, filtering and antialiasing, 2-D and 3-D affine geometry, ray tracing, perspective and 3-D viewing, the graphics pipeline, curves and surfaces, and human visual perception. This course emphasizes fundamental techniques in graphics, with both written and practical assignments. May be taken with or without concurrent enrollment in CS 4621.",
+     "tags": [
+      {
+       "tag": "graphics",
+       "score": 1.0,
+       "justification": "The course title and description focus on computer graphics principles, techniques, and related topics such as ray tracing, the graphics pipeline, and 3D viewing."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4621": {
+   "prereq": {
+    "input_hash": "6dfee7ccb0a7c1fec259e8b509f4831165f82b5f7d953f3b24e91b82b7b091fc",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:05.736242Z",
+    "payload": {
+     "source_text": "or corequisites: CS 4620.",
+     "rule": {
+      "op": "course",
+      "course": "CS 4620",
+      "children": []
+     },
+     "score": 0.1
+    }
+   },
+   "tags": {
+    "input_hash": "4239cb960f484da5723c925b7b2e9f505b6b6c3c1c3ddcf892d1e26c31b5235e",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:36:18.100130Z",
+    "payload": {
+     "source_text": "Computer Graphics Practicum\nProvides CS 4620 students with hands-on experience in computer graphics programming on modern graphics hardware. This course emphasizes effective use of graphics APIs and the architecture of graphics applications. A final project involves building a substantial interactive graphics system. The course uses Javascript and WebGL for code development.",
+     "tags": [
+      {
+       "tag": "graphics",
+       "score": 1.0,
+       "justification": "The course focuses on computer graphics programming, graphics APIs, and building interactive graphics systems."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4701": {
+   "prereq": {
+    "input_hash": "832ff4505ee55f593bca1c338ec452e5fc68cccc7f09f425bdbad0265c7fd366",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:07.206071Z",
+    "payload": {
+     "source_text": "CS 3700 or CS 3780 or CS 4670 or CS 4740 or ECE 4200 or ORIE 3741 or STSCI 3740 or equivalent.",
+     "rule": {
+      "op": "course_or_equiv",
+      "course": "CS 3700",
+      "children": []
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "1f5dd509dcb3e5beb4e4310573f4e3f55add63d505a26d2043f2c520d7430c7d",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:36:25.991227Z",
+    "payload": {
+     "source_text": "Practicum in Artificial Intelligence\nArtificial Intelligence project class. Topic choice is student driven and (small) teams are encouraged, but each individual team member must do substantial implementation with significant average weekly time commitment. Possible projects topics include knowledge representation systems, search procedures, game-playing, automated reasoning, machine learning, genetic algorithms, planning, natural language processing, computer vision.",
+     "tags": [
+      {
+       "tag": "ai",
+       "score": 1.0,
+       "justification": "The course focuses on various aspects of artificial intelligence beyond just learning, including reasoning, language, vision, and project-based implementation."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4744": {
+   "prereq": {
+    "input_hash": "bf7ebda2228bd45b050a1826460a86f7d44bb2f00e23d7e39d3ead2e53577e3d",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:12.727967Z",
+    "payload": {
+     "source_text": "for Computer Science majors: CS 1133 and CS 2800. Prerequisites for others: CS 1133 or equivalent; LING 1101 or CS 2800 or PHIL 2310.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "and",
+        "course": null,
+        "children": [
+         {
+          "op": "course",
+          "course": "CS 1133",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "CS 2800",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "CS 1133",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "LING 1101",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "CS 2800",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "PHIL 2310",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "1848c701f87478107ad991ea0f1c689b99e639dc04a86560b8bb34cc5d5a110f",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:36:30.231080Z",
+    "payload": {
+     "source_text": "Computational Linguistics I\nComputational models of natural languages. Topics are drawn from: tree syntax and context free grammar, finite state generative morpho-phonology, feature structure grammars, logical semantics, tabular parsing, Hidden Markov models, categorial and minimalist grammars, text corpora, information-theoretic sentence processing, discourse relations, and pronominal coreference.",
+     "tags": [
+      {
+       "tag": "ml",
+       "score": 0.9,
+       "justification": "The course covers Hidden Markov models and other statistical and computational methods for natural language processing."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4750": {
+   "prereq": {
+    "input_hash": "8c54d57537ec15951e7b7070e87c430ecd0717d1a515b63d954f96ebc1f0f429",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:17.209630Z",
+    "payload": {
+     "source_text": "CS 1112; CS 2110; CS 2800; MATH 1920; MATH 2940; or equivalents.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "course_or_equiv",
+        "course": "CS 1112",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 2110",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 2800",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "MATH 1920",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "MATH 2940",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "ce5f92e339e15d768b4e93a93395bea5d7de054d29386d5bb548138519cfedd2",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:36:39.683709Z",
+    "payload": {
+     "source_text": "Foundations of Robotics\nRobotics is interdisciplinary and draws inspiration from many different fields towards solving a variety of tasks in real-world environments using physical systems. This course is a challenging introduction to basic computational concepts used broadly in robotics. By the end of this course, students should have a fundamental understanding of how the different sub-fields of robotics such as kinematics, state-estimation, motion planning, and controls come together to develop intelligent behaviors in physical robotic systems. The mathematical basis of each area will be emphasized, and concepts will be motivated using common robotics applications. Students will be evaluated using a mixture of theoretical and programming exercises throughout the semester.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 0.9,
+       "justification": "The course covers robotics, which involves physical systems, control systems, and computational concepts relevant to engineering systems."
+      },
+      {
+       "tag": "ai",
+       "score": 0.7,
+       "justification": "Robotics involves intelligent behaviors and control, which are related to artificial intelligence concepts beyond just learning."
+      },
+      {
+       "tag": "theory",
+       "score": 0.6,
+       "justification": "The course emphasizes the mathematical basis of robotics concepts, which relates to theoretical foundations."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4787": {
+   "prereq": {
+    "input_hash": "acfef62f252a30101b2c1e34cf3a76b07064a7a19ff89ce721a9569306a95af5",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:20.945750Z",
+    "payload": {
+     "source_text": "CS 3780 or CS 5780 and CS 2110 or equivalent.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "CS 3780",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "CS 5780",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 2110",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "019e0190e1e956845b0926f9d39739eed793977f7c1b544a9a0411b3a21e8910",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:36:45.366188Z",
+    "payload": {
+     "source_text": "Principles of Large-Scale Machine Learning Systems\nAn introduction to the mathematical and algorithms design principles and tradeoffs that underlie large-scale machine learning on big training sets. Topics include: stochastic gradient descent and other scalable optimization methods, mini-batch training, accelerated methods, adaptive learning rates, parallel and distributed training, and quantization and model compression.",
+     "tags": [
+      {
+       "tag": "ml",
+       "score": 1.0,
+       "justification": "The course focuses on machine learning systems, optimization methods, and scalable training techniques which are core topics in machine learning."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4789": {
+   "prereq": {
+    "input_hash": "eaef1e8827ad287d135df61570d7f175fa6476f0ca9a176a6663532757e05aa3",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:22.188071Z",
+    "payload": {
+     "source_text": "CS 3780 or equivalent.",
+     "rule": {
+      "op": "course_or_equiv",
+      "course": "CS 3780",
+      "children": []
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "28752dc00b5ab689395cd64a3fbe22552275aa6251ffbe0dd553af03b036a1b8",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:36:48.460254Z",
+    "payload": {
+     "source_text": "Introduction to Reinforcement Learning\nReinforcement Learning is one of the most popular paradigms for modelling interactive learning and sequential decision making in dynamical environments. This course introduces the basics of Reinforcement Learning and the Markov Decision Process. The course will cover algorithms for planning and learning in Markov Decision Processes. We will discuss potential applications of Reinforcement Learning and their implications. We will study and implement classic Reinforcement Learning algorithms.",
+     "tags": [
+      {
+       "tag": "ml",
+       "score": 1.0,
+       "justification": "The course focuses on reinforcement learning, which is a core area within machine learning."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4814": {
+   "prereq": {
+    "input_hash": "1d105885564abb5d335f41a685c3078b9801e4b82177ef8dab7e58f5e31d9a6a",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:23.311692Z",
+    "payload": {
+     "source_text": "CS 4820.",
+     "rule": {
+      "op": "course",
+      "course": "CS 4820",
+      "children": []
+     },
+     "score": 1.0
+    }
+   },
+   "tags": {
+    "input_hash": "11c169412e4ad5dc4b8885d0049cbc39f7bc7454d09122d4ae7c54a422e765fb",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:36:51.467817Z",
+    "payload": {
+     "source_text": "Introduction to Computational Complexity\nExplores the power and limitations of efficient computation. Understanding how the notion of efficient computation changes with respect to resources such as time, space, randomness, advice, and interaction. Concrete computational models that we will study will include Turing machines, Boolean circuits, Decision trees, and Branching Programs. Advanced topics may include error-correcting codes, probabilistic checkable proofs, and circuit lower bounds.",
+     "tags": [
+      {
+       "tag": "theory",
+       "score": 1.0,
+       "justification": "The course focuses on computational complexity, which is a core topic in theoretical computer science."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4820": {
+   "prereq": {
+    "input_hash": "165dd8d29791d5b4552ad4a82e6a79b41c4d28f40769a715a48ad77d5893637f",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:27.965300Z",
+    "payload": {
+     "source_text": "CS 2800 and CS 3110; or a minimum grade of A- in CS 2110 or CS 2112 and CS 2800.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "and",
+        "course": null,
+        "children": [
+         {
+          "op": "course",
+          "course": "CS 2800",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "CS 3110",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "course": null,
+        "children": [
+         {
+          "op": "course",
+          "course": "CS 2110",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "CS 2112",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "CS 2800",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     "score": 0.6
+    }
+   },
+   "tags": {
+    "input_hash": "83e8702fc1a13ad83c11bb4a7551d8f383a3c346ad1554b81e14a1cea4c21b41",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:02.514576Z",
+    "payload": {
+     "source_text": "Introduction to Analysis of Algorithms\nThe course develops techniques used in the design and analysis of algorithms, with an emphasis on problems arising in computing applications. Example applications are drawn from systems and networks, artificial intelligence, computer vision, data mining, and computational biology. This course covers four major algorithm design techniques (greedy algorithms, divide-and-conquer, dynamic programming, and network flow), undecidability and NP-completeness and its application for cryptography, and algorithmic techniques for intractable problems (such as identification of structured special cases, approximation algorithms, local search heuristics, and online algorithms).",
+     "tags": [
+      {
+       "tag": "theory",
+       "score": 0.9,
+       "justification": "The course focuses on algorithm design and analysis, which is a core topic in theoretical computer science."
+      },
+      {
+       "tag": "systems",
+       "score": 0.6,
+       "justification": "Applications are mentioned in systems and networks, which is a relevant area for algorithms."
+      },
+      {
+       "tag": "ai",
+       "score": 0.5,
+       "justification": "Applications in artificial intelligence are mentioned, though the course is more focused on algorithmic techniques than AI itself."
+      },
+      {
+       "tag": "data",
+       "score": 0.4,
+       "justification": "Data mining is mentioned as an application area, but the course is not primarily about data science."
+      }
+     ]
+    }
+   }
+  },
+  "CS 4997": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "1139f38dc65e3f831cbff1f1daf538f390513fa933d1675c683cf2f80e2bdc1b",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:03.105172Z",
+    "payload": {
+     "source_text": "Practical Training in Computer Science\nThis independent study course offers CS majors (i.e., undergraduates whose applications to affiliate with the CS major have been approved) an opportunity to reflect on concepts from computer science as they were encountered and applied in a recent internship. Students write a short paper describing their work experience and how it connects to the educational objectives of the computer science major.",
+     "tags": []
+    }
+   }
+  },
+  "CS 4998": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "1aea161af226f7f3e40e0aea1eae0263f16b4f863b752d94f58da6344d0a1993",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:03.562250Z",
+    "payload": {
+     "source_text": "Team Projects\nAdvanced independent work in computer science as part of a student-led team project.",
+     "tags": []
+    }
+   }
+  },
+  "CS 4999": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "281fb1cfd8a5b281cdfaf623047549186b473d4251a171f2d2e402021a025c62",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:03.908926Z",
+    "payload": {
+     "source_text": "Independent Reading and Research\nIndependent reading and research for undergraduates.",
+     "tags": []
+    }
+   }
+  },
+  "CS 5154": {
+   "prereq": {
+    "input_hash": "7f3ad010d1ac16724766e6b6a5b6eb6117339aee5e6fe15401518ae437de136d",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:30.178682Z",
+    "payload": {
+     "source_text": "for Computer Science majors: CS 3110 or CS 4120.",
+     "rule": {
+      "op": "or",
+      "course": null,
+      "children": [
+       {
+        "op": "course",
+        "course": "CS 3110",
+        "children": []
+       },
+       {
+        "op": "course",
+        "course": "CS 4120",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "a4801ae9ddcfb047ef50ed85b851cfdb3f8e5a312dae7dcbc0b8f79f94211387",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:06.696657Z",
+    "payload": {
+     "source_text": "Software Testing\nSoftware testing is a widely used approach for detecting flaws in software. Systematic and organized approaches to software testing will be covered, including test adequacy criteria, manual and automatic generation of test inputs, regression testing, debugging, and dynamic analyses for detecting known classes of software errors.",
+     "tags": []
+    }
+   }
+  },
+  "CS 5306": {
+   "prereq": {
+    "input_hash": "208cbb0aa298766a23db965c82c8226a4f63bb05bf12b23015280016ff46ce39",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:32.245073Z",
+    "payload": {
+     "source_text": "advanced coursework in Computer Science.",
+     "rule": null,
+     "score": null
+    }
+   },
+   "tags": {
+    "input_hash": "aa574fa6c49697f36ec75163f51fd9fd0f3a4e2a89727f5379e8a604990bc864",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:13.994479Z",
+    "payload": {
+     "source_text": "Crowdsourcing and Human Computation\nCrowdsourcing and human computation refer to various ways that computing has brought together human labor to achieve outcomes that were previously beyond our individual capabilities or expectations. Wikipedia's millions of articles, the success of Linux and other open source software projects, citizen science, and the generation of large datasets for machine learning and artificial intelligence using microlabor are all examples of ways in which technology and people together have exceeded the capabilities of people or machines in isolation. This course will survey the state of the art in this area and give practical knowledge of the area, grounded in numerous examples in diverse settings.",
+     "tags": [
+      {
+       "tag": "ml",
+       "score": 0.8,
+       "justification": "The course mentions the generation of large datasets for machine learning and artificial intelligence, indicating a focus on machine learning applications."
+      },
+      {
+       "tag": "ai",
+       "score": 0.7,
+       "justification": "The course references artificial intelligence as one of the applications of crowdsourcing and human computation."
+      },
+      {
+       "tag": "data",
+       "score": 0.6,
+       "justification": "The course discusses the generation of large datasets, which is a key aspect of data science and data mining."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5320": {
+   "prereq": {
+    "input_hash": "8d12363982fc2fe3a30d2563672a47fab3ca4b36539118e5d72efb5add65d90b",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:33.590892Z",
+    "payload": {
+     "source_text": "background equivalent to: CS 2110 or CS 2800.",
+     "rule": {
+      "op": "course_or_equiv",
+      "course": "CS 2110",
+      "children": []
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "cf7c8f74ff907c3b3f3e53c179522f526a1f084bbbeb8d7b06e1bbc479ed4dfc",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:17.188402Z",
+    "payload": {
+     "source_text": "Introduction to Database Systems\nIntroduction to modern database and data storage systems. Concepts covered include data models, query languages, database design, storage structures, access methods, query processing and optimization, transaction management, and recovery in both relational and nonrelational data storage systems.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 1.0,
+       "justification": "The course focuses on database systems, which is a core topic in the 'systems' category."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5321": {
+   "prereq": {
+    "input_hash": "7b4fe2dc3985ab86eebac77f4806ce7168a40a267bcec056af6d439107fdb330",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:35.412588Z",
+    "payload": {
+     "source_text": "or corequisites: CS 5320.",
+     "rule": {
+      "op": "course",
+      "course": "CS 5320",
+      "children": []
+     },
+     "score": 0.1
+    }
+   },
+   "tags": {
+    "input_hash": "55fce5e4d881d48eaf3be417d5e73792a8a8fe06f2624c36da48b10bc7d0575e",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:20.240381Z",
+    "payload": {
+     "source_text": "Practicum in Database Systems\nStudents build part of a real database system in C++ Java.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 0.9,
+       "justification": "The course focuses on building a real database system, which is a core component of database systems and falls under the systems category."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5414": {
+   "prereq": {
+    "input_hash": "e3bc78b6bc33bf9642bc30d9f74ccd286fd24a281e1639b11dc518e4f82638c0",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:36.992821Z",
+    "payload": {
+     "source_text": "background equivalent to: CS 4410 or permission of instructor.",
+     "rule": {
+      "op": "course_or_equiv",
+      "course": "CS 4410",
+      "children": []
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "84c8d95f937ec0f41b8b67c532c00ce2e0ae339cd9902729f4586c78089f0ae6",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:26.854299Z",
+    "payload": {
+     "source_text": "Distributed Computing Principles\nStudies the abstractions and algorithms that constitute the foundations for implementing concurrent and distributed computing, with emphasis on supporting fault-tolerance. Topics vary to reflect advances in the field but typically include global state snapshots, causality and clocks (logical and physical), agreement and consensus, primary-backup and state-machine replication, quorums, and gossip. Students undertake a substantial software project to put these ideas into practice. Many students obtain additional project credit by co-registering in CS 4999 or CS 5999.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 1.0,
+       "justification": "The course focuses on distributed systems, including consensus, replication, and fault tolerance, which are core topics in distributed computing systems."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5416": {
+   "prereq": {
+    "input_hash": "15e76e662f66c3237c517b6980c805e6b8d45786db9aa2bdf62501c155514f30",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:39.236631Z",
+    "payload": {
+     "source_text": "background equivalent to: CS 2110 and CS 3410.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "course_or_equiv",
+        "course": "CS 2110",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 3410",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "86551e73b09386af5c910c2306402b36f579457bb6f8b9d4f5582e17fcf9ef61",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:32.768160Z",
+    "payload": {
+     "source_text": "Cloud Computing and ML Hosting\nCS 5416 is a course focused on the systems aspects of performance for cloud-hosted AI and ML applications such as LLMs, as well as complex systems in which AI or ML is just one element. The T/R lectures are shared with an undergraduate class, CS 4414 but the (required) recitation sections cover content that the CS 4414 students will not see and the last of the multi-stage projects will focus on cloud AI and ML scenarios, while the last of the CS 4414 projects focuses on a single-computer scenario. Thus even though you will overlap with Cornell seniors (and some juniors) in the lecture hall, you will also gain additional perspective and knowledge in recitation and will be doing a more ambitious style of project that comes very close to what companies are undertaking to integrate AI into their cloud solutions. The CS 4414 students will have a separate discussion board than you, and although you do take the same prelim exams, your grading is more focused on projects (25% exams, 75% projects, in contrast to the 50-50 balance for CS 4414). CS 5416 starts by exposing students to programming applications at the systems level and to the operating systems abstractions that these applications depend on. It then builds on this foundation to look at systems issues that shape the performance and reliability of modern ML and AI applications, such as “chat bots” and question-answering AIs. We do not expect students to learn how these ML and AI tools work, in a mathematical sense. Instead our focus is on how they execute, where components run and how they talk one another, how they interact with big-data storage, and how they leverage accelerators such as GPU. CS 4414 students who attend these cloud-computing and ML lectures won’t be using the material in their projects, whereas CS 5416 students will gain hands-on experience working with and optimizing ML and AI applications that have this form. The required recitation is where you will learn about the additional tools and techniques that are needed to perform those tasks",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 1.0,
+       "justification": "The course focuses on systems aspects of performance for cloud-hosted AI and ML applications, including operating systems abstractions, execution, component interaction, and accelerator usage."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5470": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "4cc18a15405f142ed59f7cdc73051aa5c94f935963566190efc460bfd5bcda62",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:36.183065Z",
+    "payload": {
+     "source_text": "Systems for Large-Scale ML\nSystems for Large-scale ML is a new advanced course at Cornell University designed to equip students with hands-on expertise in designing and operating scalable machine learning systems. With the rise in popularity of large ML models like GPT, LLaMA, and DeepSeek, tackling systems-level challenges of distributing training and inference workloads on multi-accelerator hardware while ensuring fault tolerance has become a crucial skill for both graduate and undergraduate students in computer science. The course will teach students to tackle systems challenges in both training and inferring from large-scale ML models. We will combine theory and hands-on teaching through lectures, assignments, and projects.",
+     "tags": [
+      {
+       "tag": "ml",
+       "score": 1.0,
+       "justification": "The course focuses on systems for large-scale machine learning, which is a core part of machine learning."
+      },
+      {
+       "tag": "systems",
+       "score": 1.0,
+       "justification": "The course is about designing and operating scalable machine learning systems, which is a systems topic."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5620": {
+   "prereq": {
+    "input_hash": "49653af6143b4f35e85c812974f1e94455fc892aca4e89af91e0a0e90c9a8055",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:46.300975Z",
+    "payload": {
+     "source_text": "background equivalent to: CS 2110 or ENGRD 2110; MATH 1910 or MATH 1120; MATH 2940 or MATH 2210 or MATH 2310.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "CS 2110",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "ENGRD 2110",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 1910",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 1120",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 2940",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 2210",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 2310",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "6a14512b8560a75e4e6ac6650aa904bf415d9553fc953ee3f5c9daebd52d3624",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:45.597862Z",
+    "payload": {
+     "source_text": "Introduction to Computer Graphics\nIntroduction to the principles of computer graphics in two and three dimensions. Topics include digital images, filtering and antialiasing, 2-D and 3-D affine geometry, ray tracing, perspective and 3-D viewing, the graphics pipeline, curves and surfaces, and human visual perception. Homework assignments require some Java programming.",
+     "tags": [
+      {
+       "tag": "graphics",
+       "score": 1.0,
+       "justification": "The course focuses on computer graphics principles, including 2D and 3D geometry, ray tracing, and the graphics pipeline, which are core topics in computer graphics."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5621": {
+   "prereq": {
+    "input_hash": "b3c5584502117534c89c0818a34b3a9fc4a178080cb6c06396fe326b398ac2f3",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:48.124272Z",
+    "payload": {
+     "source_text": "or corequisites: CS 5620.",
+     "rule": {
+      "op": "course",
+      "course": "CS 5620",
+      "children": []
+     },
+     "score": 0.1
+    }
+   },
+   "tags": {
+    "input_hash": "4239cb960f484da5723c925b7b2e9f505b6b6c3c1c3ddcf892d1e26c31b5235e",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:48.515420Z",
+    "payload": {
+     "source_text": "Computer Graphics Practicum\nProvides CS 4620 students with hands-on experience in computer graphics programming on modern graphics hardware. This course emphasizes effective use of graphics APIs and the architecture of graphics applications. A final project involves building a substantial interactive graphics system. The course uses Javascript and WebGL for code development.",
+     "tags": [
+      {
+       "tag": "graphics",
+       "score": 1.0,
+       "justification": "The course focuses on computer graphics programming, graphics APIs, and building interactive graphics systems."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5672": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "dc3122c47eecf4e73b5ea688041b18a5ca44453f13f6e40dda39435133d9669e",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:50.770246Z",
+    "payload": {
+     "source_text": "Frontiers of Computer Vision\nThis course will cover contemporary advances in computer vision. We will cover quick background on classical computer vision before delving into neural networks, modern methods for 3D reconstruction such as neural radiance fields, modern recognition systems based on vision-language models and multimodal language models, and recent trends in synthesis or image generation.",
+     "tags": [
+      {
+       "tag": "ai",
+       "score": 1.0,
+       "justification": "The course focuses on advanced topics in computer vision, which is a key area within artificial intelligence, including neural networks, vision-language models, and image generation."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5700": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "3589f4b0debbfb9ce19a671fd894856bd52ae4efae367b2f53b4fd488ae8f8c4",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:37:52.473995Z",
+    "payload": {
+     "source_text": "Foundations of AI Reasoning and Decision-Making\nIntroduction to major topics in artificial intelligence, including heuristic search, game-playing, knowledge representation and reasoning, planning, probabilistic inference, sequential decision-making and reinforcement learning.",
+     "tags": [
+      {
+       "tag": "ai",
+       "score": 1.0,
+       "justification": "The course focuses on artificial intelligence topics such as reasoning, decision-making, and reinforcement learning."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5750": {
+   "prereq": {
+    "input_hash": "11988ccf52ea215c4090b268bcb58f59c6f8b9bc26a5b15f24316d9157369dbd",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:52.538165Z",
+    "payload": {
+     "source_text": "background equivalent to: CS 1112; CS 2110; CS 2800; MATH 1920; MATH 2940.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "course_or_equiv",
+        "course": "CS 1112",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 2110",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 2800",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "MATH 1920",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "MATH 2940",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "ce5f92e339e15d768b4e93a93395bea5d7de054d29386d5bb548138519cfedd2",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:01.560364Z",
+    "payload": {
+     "source_text": "Foundations of Robotics\nRobotics is interdisciplinary and draws inspiration from many different fields towards solving a variety of tasks in real-world environments using physical systems. This course is a challenging introduction to basic computational concepts used broadly in robotics. By the end of this course, students should have a fundamental understanding of how the different sub-fields of robotics such as kinematics, state-estimation, motion planning, and controls come together to develop intelligent behaviors in physical robotic systems. The mathematical basis of each area will be emphasized, and concepts will be motivated using common robotics applications. Students will be evaluated using a mixture of theoretical and programming exercises throughout the semester.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 0.9,
+       "justification": "The course covers robotics, which involves physical systems, control systems, and computational concepts relevant to engineering systems."
+      },
+      {
+       "tag": "ai",
+       "score": 0.7,
+       "justification": "Robotics involves intelligent behaviors and control, which are related to artificial intelligence concepts beyond just learning."
+      },
+      {
+       "tag": "theory",
+       "score": 0.6,
+       "justification": "The course emphasizes the mathematical basis of robotics concepts, which relates to theoretical foundations."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5777": {
+   "prereq": {
+    "input_hash": "6a6b60597a975040db2b73927e3ff752016ba3a55df514da1187af86696e3eea",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:49:55.900325Z",
+    "payload": {
+     "source_text": "CS 3780 or CS 5780; CS 2110; or equivalents.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "CS 3780",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "CS 5780",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 2110",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "019e0190e1e956845b0926f9d39739eed793977f7c1b544a9a0411b3a21e8910",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:06.908410Z",
+    "payload": {
+     "source_text": "Principles of Large-Scale Machine Learning Systems\nAn introduction to the mathematical and algorithms design principles and tradeoffs that underlie large-scale machine learning on big training sets. Topics include: stochastic gradient descent and other scalable optimization methods, mini-batch training, accelerated methods, adaptive learning rates, parallel and distributed training, and quantization and model compression.",
+     "tags": [
+      {
+       "tag": "ml",
+       "score": 1.0,
+       "justification": "The course focuses on machine learning systems, optimization methods, and scalable training techniques which are core topics in machine learning."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5780": {
+   "prereq": {
+    "input_hash": "636a6b6bee9a6eaffd75a5a58aab1e2fd71f2af4c558313d953fae2e951c7ac3",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:50:02.733415Z",
+    "payload": {
+     "source_text": "background equivalent to: CS 2800; STSCI 3080 or ECON 3130 or MATH 4710 or ENGRD 2700; MATH 2940; MATH 1920; CS 2110.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "course_or_equiv",
+        "course": "CS 2800",
+        "children": []
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "STSCI 3080",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "ECON 3130",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "MATH 4710",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "ENGRD 2700",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "course",
+        "course": "MATH 2940",
+        "children": []
+       },
+       {
+        "op": "course",
+        "course": "MATH 1920",
+        "children": []
+       },
+       {
+        "op": "course",
+        "course": "CS 2110",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "9a7bd03929b72245174b7e73531c3378a8165891fb11b3cb3a5e182e55ea9dab",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:16.219021Z",
+    "payload": {
+     "source_text": "Introduction to Machine Learning\nThe course provides an introduction to machine learning, focusing on supervised learning and its theoretical foundations. Topics include: regularized linear models, boosting, kernels, deep networks, generative models, online learning, and ethical questions arising in ML applications.",
+     "tags": [
+      {
+       "tag": "ml",
+       "score": 1.0,
+       "justification": "The course title and description clearly focus on machine learning topics such as supervised learning, regularized linear models, boosting, kernels, deep networks, and generative models."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5789": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "3119dd2c0490ac4aa413c15461ad6839d6be1d023b839e53e94d6c4e0f12e6a1",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:18.086133Z",
+    "payload": {
+     "source_text": "Introduction to Reinforcement Learning\nReinforcement Learning is one of the most popular paradigms for modelling interactive learning and sequential decision making in dynamical environments. This course introduces the basics of Reinforcement Learning and Markov Decision Process. The course will cover algorithms for planning and learning in Markov Decision Processes. We will discuss potential applications of Reinforcement Learning and their implications. We will study and implement classic Reinforcement Learning algorithms.",
+     "tags": [
+      {
+       "tag": "ml",
+       "score": 1.0,
+       "justification": "The course focuses on reinforcement learning, which is a core area within machine learning."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5814": {
+   "prereq": {
+    "input_hash": "8d7a7c0e15e0dcb5811f74a5a3b109a52a353d8c198cc1f8358b4703f546c435",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:50:03.969927Z",
+    "payload": {
+     "source_text": "background equivalent to: CS 4820.",
+     "rule": {
+      "op": "course_or_equiv",
+      "course": "CS 4820",
+      "children": []
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "11c169412e4ad5dc4b8885d0049cbc39f7bc7454d09122d4ae7c54a422e765fb",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:21.195878Z",
+    "payload": {
+     "source_text": "Introduction to Computational Complexity\nExplores the power and limitations of efficient computation. Understanding how the notion of efficient computation changes with respect to resources such as time, space, randomness, advice, and interaction. Concrete computational models that we will study will include Turing machines, Boolean circuits, Decision trees, and Branching Programs. Advanced topics may include error-correcting codes, probabilistic checkable proofs, and circuit lower bounds.",
+     "tags": [
+      {
+       "tag": "theory",
+       "score": 1.0,
+       "justification": "The course focuses on computational complexity, which is a core topic in theoretical computer science."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5820": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "7d9a003c3f87fb199c7cb93981e0da4910817b5fdfc56c270b0270ffa0408a9b",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:23.269801Z",
+    "payload": {
+     "source_text": "Analysis of Algorithms\nThe course develops techniques used in the design and analysis of algorithms, with an emphasis on problems arising in computing applications. Example applications are drawn from systems and networks, artificial intelligence, computer vision, data mining, and computational biology. This course covers four major algorithm design techniques (greedy algorithms, divide-and-conquer, dynamic programming, and network flow), undecidability and NP-completeness and its application for cryptography, and algorithmic techniques for intractable problems (such as identification of structured special cases, approximation algorithms, local search heuristics, and online algorithms).",
+     "tags": [
+      {
+       "tag": "theory",
+       "score": 0.9,
+       "justification": "The course focuses on algorithm design and analysis, which is a core topic in theoretical computer science."
+      }
+     ]
+    }
+   }
+  },
+  "CS 5998": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "4f64f2ae7f6781d9ff30c8c4cf6aca91562152b044428b2eff6e328bc5fe2e75",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:23.732590Z",
+    "payload": {
+     "source_text": "Master of Engineering Internship\nOff-campus internship with industry in which a student gains knowledge and experience in the field of computer science.",
+     "tags": []
+    }
+   }
+  },
+  "CS 5999": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "e6335ba188862aeb4011180f53610c82b81644b3e61128497de843c541f4ec99",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:24.197094Z",
+    "payload": {
+     "source_text": "Master of Engineering Project\nIndependent or group project under the direction of a CS field member or researcher. Projects involve the development of a computer science application (software or hardware) useful in exploring and/or solving an engineering problem with a computer science focus.",
+     "tags": []
+    }
+   }
+  },
+  "CS 6006": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "07638917800ace9161300619ae37997a8b0fd68276e3f620e5b5adaa8b44aa18",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:24.881899Z",
+    "payload": {
+     "source_text": "Succeeding in the Graduate Environment\nThis is an onboarding course that first-year PhD students in Computer Science are required to attend during their first semester at Cornell. This course seeks to more formally present some of the hidden curriculum that is so often the marker of success in graduate school. Topics will include: your health, wellness, and finances; selecting an advisor and research direction; applying for grants and fellowships; giving a professional talk; setting and managing expectations; choices and consequences in computing.",
+     "tags": []
+    }
+   }
+  },
+  "CS 6117": {
+   "prereq": {
+    "input_hash": "42131cd674d68c74773370cf6bfff48e0fe838a104dd24111cb75bd68b96fbb7",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:50:05.201136Z",
+    "payload": {
+     "source_text": "background equivalent to: CS 3110.",
+     "rule": {
+      "op": "course_or_equiv",
+      "course": "CS 3110",
+      "children": []
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "d1ea7a72522e988ee2798e3be1c94cdad69438ef440ff6868f226e4266109791",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:26.563402Z",
+    "payload": {
+     "source_text": "Category Theory for Computer Scientists\nAn introduction to category theory, with a focus on material with established applications to computer science and programming languages, in particular. The course emphasizes developing comfort with abstraction and instantiation.",
+     "tags": []
+    }
+   }
+  },
+  "CS 6158": {
+   "prereq": {
+    "input_hash": "91c3bc1f1a49d9be96d337160c7a38a2705c0459453edfb3881484b94629c6f5",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:50:10.921692Z",
+    "payload": {
+     "source_text": "CS 3110 or CS 4120 or CS 5154; CS 3780 or CS 4740 or CS 4782; or equivalents.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "CS 3110",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "CS 4120",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "CS 5154",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "CS 3780",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "CS 4740",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "CS 4782",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "58475334b48cfe2092e9209e424eeb9121c634b3f5a9a15d0825780cdde51baf",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:34.729263Z",
+    "payload": {
+     "source_text": "Software Engineering in the Era of Machine Learning\nRecent advances in Machine Learning have led to remarkable results in natural language processing, video generation, code generation, etc. On one hand, Machine Learning enables solving challenging software engineering problems through data-driven techniques. On the other hand, Machine Learning systems present novel software engineering challenges that traditional methods cannot handle. This course will explore research in this important intersection of software engineering and machine learning. Topics that will be covered include 1) foundational software engineering concepts, such as testing, debugging, and program analysis, 2) software engineering techniques for improving the quality of machine learning systems, and 3) the use of machine-learning techniques (including Large Language Models) to improve software engineering.",
+     "tags": [
+      {
+       "tag": "ml",
+       "score": 1.0,
+       "justification": "The course focuses on the intersection of software engineering and machine learning, with a significant emphasis on machine learning techniques and their applications in software engineering."
+      }
+     ]
+    }
+   }
+  },
+  "CS 6172": {
+   "prereq": {
+    "input_hash": "d2b7e2dce83c41ce71ae1fe4696a607a97c968d77a9d345048b2a406597ae394",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:50:14.635117Z",
+    "payload": {
+     "source_text": "CS 3110; CS 3700; CS 3780 or CS 5780; or permission of instructor.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "course",
+        "course": "CS 3110",
+        "children": []
+       },
+       {
+        "op": "course",
+        "course": "CS 3700",
+        "children": []
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course",
+          "course": "CS 3780",
+          "children": []
+         },
+         {
+          "op": "course",
+          "course": "CS 5780",
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     "score": 0.1
+    }
+   },
+   "tags": {
+    "input_hash": "7ba8ec1f4c5bb2353ceeff7e7d2d9d8c5a67dbd66ffee8b276b66c11a498453f",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:49.428073Z",
+    "payload": {
+     "source_text": "Program Synthesis\nAn introduction to program synthesis: the problem of automatically generating programs from specifications of their desired behavior. Program synthesis draws on the fields of programming languages and artificial intelligence with the aim of helping to improve software engineering by automatically generating code; help expand the usability of computers by allowing non-coders to harness the power of programming languages; and help us build more interpretable, symbolic AI systems that can write new code. Covers classic areas such as programming-by-example, constraint-based synthesis using SMT solvers, type-directed program synthesis, and inductive logic programming. Covers recent developments in mixed discrete/continuous and neural/symbolic program synthesis. Covers deep learning methods for building efficient, scalable program synthesizers.",
+     "tags": [
+      {
+       "tag": "pl",
+       "score": 1.0,
+       "justification": "The course focuses on program synthesis, which is closely related to programming languages and compiler design."
+      },
+      {
+       "tag": "ai",
+       "score": 0.8,
+       "justification": "The course mentions symbolic AI systems and integrates deep learning methods, which are part of artificial intelligence beyond traditional learning."
+      },
+      {
+       "tag": "systems",
+       "score": 0.5,
+       "justification": "While not the main focus, the course touches on the integration of neural and symbolic methods, which can relate to system design in AI."
+      }
+     ]
+    }
+   }
+  },
+  "CS 6220": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "84bb0d30cd900a312ac6bce125a8658bff775332939bacad34a17c0163d764a8",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:38:51.470537Z",
+    "payload": {
+     "source_text": "Data-Sparse Matrix Computations\nMatrices and linear systems can be data-sparse in a wide variety of ways, and we can often leverage such underlying structure to perform matrix computations efficiently. This course will discuss several varieties of structured problems and associated algorithms. Example topics include randomized algorithms for numerical linear algebra, Krylov subspace methods, sparse recovery, and assorted matrix factorizations. Students must have a strong background in linear algebra, programming experience, and prior exposure to numerical methods.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 0.9,
+       "justification": "The course focuses on efficient matrix computations and algorithms, which are foundational in numerical methods and system-level performance."
+      }
+     ]
+    }
+   }
+  },
+  "CS 6672": {
+   "prereq": {
+    "input_hash": "e10b3bb6bb9903b5a8ae53819313e18289675f04b3fd1d3902677c04491443e9",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:50:19.150742Z",
+    "payload": {
+     "source_text": "background equivalent to: CS 2110; CS 2800; CS 4670; MATH 1920; MATH 2940.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "course_or_equiv",
+        "course": "CS 2110",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 2800",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "CS 4670",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "MATH 1920",
+        "children": []
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "MATH 2940",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "b88aa8905fdf3d2b0f1bf3292f36ce71117ee10758e3e8005b53a97db28b9466",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:00.902602Z",
+    "payload": {
+     "source_text": "3D Vision\nThe ability to infer, model, and utilize 3D information from perceptual input is crucial to various intelligent systems (e.g., self-driving vehicles, mobile robots) and AI tasks (e.g., 2D image/3D asset generation, robot manipulation). The course will investigate the fundamentals and the latest advances in 3D vision as well as their applications in different fields. The topics include image formation, multi-view geometry, (neural) 3D representations, learning-based 3D algorithms, neural rendering, generative models, etc. The course will feature a mixture of lectures, paper presentations (both classic and modern), and a group final project. The students will play around various algorithms and models and improve or propose a creative use of them.",
+     "tags": [
+      {
+       "tag": "ai",
+       "score": 1.0,
+       "justification": "The course focuses on 3D vision as part of AI tasks and intelligent systems."
+      },
+      {
+       "tag": "graphics",
+       "score": 1.0,
+       "justification": "Topics like neural rendering, generative models, and 3D representations are central to computer graphics."
+      },
+      {
+       "tag": "systems",
+       "score": 0.5,
+       "justification": "While not the main subject, 3D vision can be applied in intelligent systems which are part of the systems tag."
+      }
+     ]
+    }
+   }
+  },
+  "CS 6703": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "68a3b6a2b46510c30e5c71dd6d06e7ba11df253e657bba816fa63566814635da",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:03.041761Z",
+    "payload": {
+     "source_text": "AI for Science\nThis is a studio style course that emphasizes collaborative learning. It leverages the AI for Science Schmidt postdoc fellowship program and other programs. Schmidt postdoc fellows will present their research and progress. We will discuss background literature, related research, and possible research directions in class. Throughout the semester, students will learn various AI research methodologies, including AI/ML code, packages, and software, and engage in discussions on current advancements and applications of AI in science and engineering.",
+     "tags": [
+      {
+       "tag": "ai",
+       "score": 1.0,
+       "justification": "The course focuses on the application of AI in science and engineering, including discussions on current advancements and research methodologies in AI."
+      }
+     ]
+    }
+   }
+  },
+  "CS 6758": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "8285a4cff4f44398459b63e4bf125b0887a7e61e05aa287b77be0c5aaf6ba748",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:07.765647Z",
+    "payload": {
+     "source_text": "Deep Learning for Robotics\nDeep learning has become a pivotal force in recent robotics research advancements, from estimating the state of the world to solving complex long-horizon tasks. The new paradigm shifts from traditional feature and model engineering to learning task-relevant representations from raw data. This is fueled by increasingly more affordable hardware and diverse data sources from which algorithms may learn from. This graduate-level course examines how deep learning approaches have been applied to robotics problems, including various topics of robot perception and control. We will also discuss the recent trend of large-scale representation learning and foundation models for robotics.",
+     "tags": [
+      {
+       "tag": "ml",
+       "score": 1.0,
+       "justification": "The course focuses on deep learning applications in robotics, which is a core topic in machine learning."
+      },
+      {
+       "tag": "ai",
+       "score": 0.8,
+       "justification": "The course touches on robotics and learning paradigms, which are part of broader artificial intelligence concepts."
+      },
+      {
+       "tag": "systems",
+       "score": 0.5,
+       "justification": "Robotics involves system-level integration, but this is not the main subject of the course."
+      }
+     ]
+    }
+   }
+  },
+  "CS 6786": {
+   "prereq": {
+    "input_hash": "ad8f70a75f8311fac5404ed74c2bf4a5900fd514269843c6f15e29689c2bf114",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:50:24.640250Z",
+    "payload": {
+     "source_text": "CS 1110 or CS 1112 and CS 3780 or CS 5780 or equivalent and STSCI 3080 or equivalent.",
+     "rule": {
+      "op": "and",
+      "course": null,
+      "children": [
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "CS 1110",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "CS 1112",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "or",
+        "course": null,
+        "children": [
+         {
+          "op": "course_or_equiv",
+          "course": "CS 3780",
+          "children": []
+         },
+         {
+          "op": "course_or_equiv",
+          "course": "CS 5780",
+          "children": []
+         }
+        ]
+       },
+       {
+        "op": "course_or_equiv",
+        "course": "STSCI 3080",
+        "children": []
+       }
+      ]
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "9bcbdd856b0def6871a7fb1d1b9e46bfaa007377a7498f7c6aa106f4ba06ca96",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:15.393666Z",
+    "payload": {
+     "source_text": "Probabilistic Machine Learning for Scientific Discovery\nAs machine learning is increasingly applied in science and engineering, there is a growing need for methods that can model complex data assumptions, quantify uncertainty, and make reliable predictions and decisions. This course covers foundational and recent developments in probabilistic machine learning, including generative modeling, uncertainty quantification, sampling, and optimization. We will also survey research papers and their applications to scientific domains, such as chemistry and physics. The course culminates in a research project inspired by a scientific application of probabilistic machine learning.",
+     "tags": [
+      {
+       "tag": "ml",
+       "score": 1.0,
+       "justification": "The course focuses on probabilistic machine learning, including generative modeling, uncertainty quantification, and optimization, which are core topics in machine learning."
+      }
+     ]
+    }
+   }
+  },
+  "CS 6802": {
+   "prereq": {
+    "input_hash": "6f2b750db6d8d929ada4846c40fef5e23feda73734ac1114fc4a8c5fe490af02",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:50:25.912402Z",
+    "payload": {
+     "source_text": "background equivalent to: MATH 4310.",
+     "rule": {
+      "op": "course_or_equiv",
+      "course": "MATH 4310",
+      "children": []
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "683a8b3d2fb028d0ce6cb694d0e8bb8c7694253c148881c5735b11ad50fdb73d",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:21.024858Z",
+    "payload": {
+     "source_text": "Lattices: Geometry, Cryptography, and Algorithms\nA mathematically rigorous course on lattices. Lattices are periodic sets of vectors in high-dimensional space. They play a central role in modern cryptography, and they arise naturally in the study of high-dimensional geometry (e.g., sphere packings). We will study lattices as both geometric and computational objects. Topics include Minkowski's celebrated theorem, the famous LLL algorithm for finding relatively short lattice vectors, Fourier-analytic methods, basic cryptographic constructions, and modern algorithms for finding shortest lattice vectors. We may also see connections to algebraic number theory.",
+     "tags": [
+      {
+       "tag": "security",
+       "score": 0.9,
+       "justification": "The course covers cryptographic constructions which is a main subject in security."
+      },
+      {
+       "tag": "theory",
+       "score": 0.8,
+       "justification": "The course involves mathematical rigor and algorithms, which are central to theoretical computer science."
+      },
+      {
+       "tag": "systems",
+       "score": 0.6,
+       "justification": "The study of lattices and algorithms can have implications for system security and cryptography."
+      }
+     ]
+    }
+   }
+  },
+  "CS 6814": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "bfd6901ade061a6e3fce01cf3e83414dc52817f76d4c4d5846f7d88734b1c28c",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:23.079550Z",
+    "payload": {
+     "source_text": "Probabilistic Proofs\nThis course offers a graduate-level introduction to the theory of probabilistic proof systems. The area has deep connections to many aspects of theoretical computer science, including complexity theory and hardness of approximation, coding theory, cryptography and quantum computing. Topics covered will include the PCP theorem, interactive proofs, zero knowledge, succinct arguments, and quantum proof systems.",
+     "tags": [
+      {
+       "tag": "theory",
+       "score": 1.0,
+       "justification": "The course focuses on probabilistic proof systems, which are a core topic in theoretical computer science, including complexity theory and cryptography."
+      }
+     ]
+    }
+   }
+  },
+  "CS 6850": {
+   "prereq": {
+    "input_hash": "8d7a7c0e15e0dcb5811f74a5a3b109a52a353d8c198cc1f8358b4703f546c435",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:50:27.144821Z",
+    "payload": {
+     "source_text": "background equivalent to: CS 4820.",
+     "rule": {
+      "op": "course_or_equiv",
+      "course": "CS 4820",
+      "children": []
+     },
+     "score": 0.97
+    }
+   },
+   "tags": {
+    "input_hash": "a220b7457d455363885b3c393a36327867b36192dc9b38ef53438eca2464f2be",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:26.343951Z",
+    "payload": {
+     "source_text": "The Structure of Information Networks\nInformation networks such as the World Wide Web are characterized by the interplay between heterogeneous content and a complex underlying link structure. This course covers recent research on algorithms for analyzing such networks and models that abstract their basic properties. Topics include combinatorial and probabilistic techniques for link analysis, centralized and decentralized search algorithms, generative models for networks, and connections with work in the areas of social networks and citation analysis.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 0.9,
+       "justification": "The course focuses on algorithms for analyzing information networks, which involves complex structures and search algorithms relevant to systems."
+      }
+     ]
+    }
+   }
+  },
+  "CS 7090": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "27c2ae5de73fb61809ba38575cc96649261b2cf8c521f82d3d3f153603fb2b0c",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:26.810525Z",
+    "payload": {
+     "source_text": "Computer Science Colloquium\nWeekly meeting for the discussion and study of important topics in the field.",
+     "tags": []
+    }
+   }
+  },
+  "CS 7190": {
+   "prereq": {
+    "input_hash": "d83dea75cafb16cb80850a0c1209ce39b4cff385c6b762f7193041be358add1b",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:50:28.689773Z",
+    "payload": {
+     "source_text": "CS 6110 or permission of instructor.",
+     "rule": {
+      "op": "course_or_equiv",
+      "course": "CS 6110",
+      "children": []
+     },
+     "score": 0.1
+    }
+   },
+   "tags": {
+    "input_hash": "e5de95e8f485667ca6f20e9f9af939fecfc18f79a5a41f2d60f45e36b914ad05",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:33.146207Z",
+    "payload": {
+     "source_text": "Seminar in Programming Languages\nThe Programming Languages Discussion Group meets weekly to discuss papers in the area of programming languages, program analysis, and compilers. The goal is to encourage interactions and discussions between students, researchers, and faculty with interests in this area. The seminar is open to everybody interested in languages and compilers. First-year and second-year students are especially encouraged to participate.",
+     "tags": [
+      {
+       "tag": "pl",
+       "score": 1.0,
+       "justification": "The course focuses on programming languages, program analysis, and compilers, which are core topics in the 'pl' category."
+      }
+     ]
+    }
+   }
+  },
+  "CS 7290": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "fb4c4f236a70c575542f95e75e2835e500042c56e0d37263f6d790891009aabb",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:33.612645Z",
+    "payload": {
+     "source_text": "Seminar on Scientific Computing and Numerics\nTalks on various methods in scientific computing, the analysis of their convergence properties and computational efficiency, and their adaptation to specific applications.",
+     "tags": []
+    }
+   }
+  },
+  "CS 7490": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "f23503323152c749cf8c3defe274b58f5235b0bc0cc651667cd39ff78eabd4cf",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:35.529036Z",
+    "payload": {
+     "source_text": "Systems Research Seminar\nThe Systems Research Seminar discusses recent, interesting papers in the systems area, broadly defined to span operating systems, distributed systems, networking, architecture, databases, security, and programming languages. The goal is to foster technical discussions among the Cornell systems research community.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 1.0,
+       "justification": "The course focuses on systems research, covering topics like operating systems, distributed systems, networking, and databases."
+      }
+     ]
+    }
+   }
+  },
+  "CS 7542": {
+   "prereq": {
+    "input_hash": "68ee9cd6250ca15c0704276653fa0e69a9e02e95663e2e149ad3c8ba6c587abe",
+    "model": "qwen3:8b",
+    "prompt_version": "rule-bdfea751",
+    "created_at": "2026-12-13T20:50:29.847025Z",
+    "payload": {
+     "source_text": "CS 3410.",
+     "rule": {
+      "op": "course",
+      "course": "CS 3410",
+      "children": []
+     },
+     "score": 1.0
+    }
+   },
+   "tags": {
+    "input_hash": "aa98095078a4f6d5b77121951da5e24f694ee1323d04f2ed6523978099097c77",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:41.244016Z",
+    "payload": {
+     "source_text": "Life at Scale: Parallel and High-Performance Computing for Genomics\nTopics include scalable algorithms for sequence alignment, genome assembly, pangenomics, population genetics, and more, with an emphasis on irregular computation, graph analytics, sparse methods, and hardware acceleration.",
+     "tags": [
+      {
+       "tag": "systems",
+       "score": 0.9,
+       "justification": "The course focuses on parallel and high-performance computing, which are key aspects of systems engineering."
+      },
+      {
+       "tag": "data",
+       "score": 0.7,
+       "justification": "The course involves data-intensive tasks like genome assembly and population genetics, which are relevant to data science and databases."
+      },
+      {
+       "tag": "ml",
+       "score": 0.6,
+       "justification": "The course touches on algorithms for sequence alignment and pangenomics, which can involve machine learning techniques."
+      }
+     ]
+    }
+   }
+  },
+  "CS 7690": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "17fde76758314c6a9749ce875de198e36ac6bfa359ef3d704a307752df726390",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:43.053120Z",
+    "payload": {
+     "source_text": "Computer Graphics and Vision Seminar\nThe Graphics/Vision Research Seminar discusses recent research in the areas of computer graphics and computer vision. The goal is to foster technical discussions and collaboration among the Cornell graphics and vision research community.",
+     "tags": [
+      {
+       "tag": "graphics",
+       "score": 1.0,
+       "justification": "The course title and description explicitly mention computer graphics and vision, which are core topics in the graphics category."
+      }
+     ]
+    }
+   }
+  },
+  "CS 7790": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "fc25a8f92ea2f0fb7000afb8ec32e15159fce63eabd8d9aac30afcc41edab74b",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:44.790473Z",
+    "payload": {
+     "source_text": "Seminar in Artificial Intelligence\nThe AI seminar will meet weekly for lectures by graduate students, faculty, and researchers emphasizing work-in-progress and recent results in AI research.",
+     "tags": [
+      {
+       "tag": "ai",
+       "score": 1.0,
+       "justification": "The course title and description clearly focus on artificial intelligence research and work-in-progress in the field."
+      }
+     ]
+    }
+   }
+  },
+  "CS 7794": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "aa1e8857779b8ce34bd65dba4ce4c7c7ff9736dd73466f4a9a8b80fe5a1626de",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:46.641716Z",
+    "payload": {
+     "source_text": "Seminar in Natural Language Understanding\nThis course, the NLP seminar, is a weekly meeting for people currently or soon to be actively doing research in NLP. (Students simply looking to learn more about NLP should not enroll, but should take one of our lecture courses instead.) One participant leads discussion each week, either of a recently published paper or of their own work in progress.",
+     "tags": [
+      {
+       "tag": "ai",
+       "score": 1.0,
+       "justification": "The course focuses on natural language understanding, which is a core component of artificial intelligence beyond learning."
+      }
+     ]
+    }
+   }
+  },
+  "CS 7796": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "ba8f9ed72a053a21dbe287cb9360928d5ab5221cfebe7d26ba567f3fa432ce8f",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:48.515919Z",
+    "payload": {
+     "source_text": "Robotics Seminar\nInformal seminar in which current topics in robotics are discussed.",
+     "tags": [
+      {
+       "tag": "ai",
+       "score": 0.9,
+       "justification": "The course focuses on robotics, which is a key area within artificial intelligence, particularly in areas like reasoning and robotics."
+      }
+     ]
+    }
+   }
+  },
+  "CS 7890": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "d1c5b9fd7a9e21ce496480a3019716198caab5332191d1f1fda8e5e55cf33ae3",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:50.328739Z",
+    "payload": {
+     "source_text": "Seminar in Theory of Algorithms and Computing\nThe theory seminar will meet weekly for lectures by graduate students, faculty, and researchers emphasizing work-in-progress and recent results related to theory of computing.",
+     "tags": [
+      {
+       "tag": "theory",
+       "score": 1.0,
+       "justification": "The course focuses on the theory of computing, which is a core subject in the 'theory' tag."
+      }
+     ]
+    }
+   }
+  },
+  "CS 7999": {
+   "prereq": null,
+   "tags": {
+    "input_hash": "91c649c5d606ad8e528651d708989153d959c6d096a898a6240cfe0b1e233873",
+    "model": "qwen3:8b",
+    "prompt_version": "tags-2f1cfdae",
+    "created_at": "2026-12-13T20:39:50.793333Z",
+    "payload": {
+     "source_text": "Independent Research\nIndependent research for CS PhD students who have not yet passed their A-exam.",
+     "tags": []
+    }
+   }
+  }
+ }
+}

@@ -2,17 +2,20 @@
 
 from __future__ import annotations
 
+from datetime import date
 from functools import lru_cache
 from typing import Annotated
 
-from pydantic import Field, SecretStr, field_validator, model_validator
+from pydantic import Field, SecretStr, StringConstraints, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 PLACEHOLDER_PASSWORD = "change-me"
 
+Subject = Annotated[str, StringConstraints(pattern=r"^[A-Z]{2,6}$")]
+
 
 class Settings(BaseSettings):
-    # Variables other units own (SUBJECTS, TODAY_OVERRIDE, ...) are ignored until they add them.
+    # Variables other units own (TODAY_OVERRIDE, ...) are ignored until they add them.
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
 
     ollama_host: str = "http://localhost:11434"
@@ -28,6 +31,10 @@ class Settings(BaseSettings):
     )
 
     course_term: str = Field("FA26", pattern=r"^(FA|WI|SP|SU)\d{2}$")
+    subjects: Annotated[tuple[Subject, ...], NoDecode, Field(min_length=1)] = ("CS",)
+    # Replaces the week-one anchor that the seed works out from the lecture dates.
+    term_start: date | None = None
+    derive_confidence_threshold: float = Field(0.8, ge=0, le=1)
     topic_tags: Annotated[tuple[str, ...], NoDecode] = (
         "ml", "ai", "systems", "theory", "security", "graphics", "hci", "pl", "data",
     )  # fmt: skip
@@ -45,6 +52,18 @@ class Settings(BaseSettings):
         if isinstance(value, str):
             return tuple(tag.strip().lower() for tag in value.split(",") if tag.strip())
         return value
+
+    @field_validator("subjects", mode="before")
+    @classmethod
+    def _split_subjects(cls, value: object) -> object:
+        if isinstance(value, str):
+            return tuple(s.strip().upper() for s in value.split(",") if s.strip())
+        return value
+
+    @field_validator("term_start", mode="before")
+    @classmethod
+    def _blank_is_unset(cls, value: object) -> object:
+        return None if value == "" else value
 
     @model_validator(mode="after")
     def _refuse_placeholder_password(self) -> Settings:

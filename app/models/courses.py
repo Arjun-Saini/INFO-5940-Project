@@ -100,5 +100,9 @@ class Course(BaseModel):
     credits_max: float = Field(ge=0, le=30)
     # None: the catalog did not return the field. "": it returned an empty one (DEC-19).
     prereq_text: str | None = Field(None, max_length=3000)
+    # Who the catalog says can enroll, as written. Shown to the student, never checked (DEC-34).
+    enrollment_note: str = Field("", max_length=1000)
+    # Courses that cannot count for credit together with this one (DEC-35).
+    forbidden_overlaps: list[CourseId] = Field(default_factory=list, max_length=30)
     sections: list[Section] = Field(default_factory=list, max_length=200)
     topic_tags: list[TopicTag] = Field(default_factory=list, max_length=30)

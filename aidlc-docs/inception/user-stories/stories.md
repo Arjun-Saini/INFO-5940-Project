@@ -649,25 +649,25 @@ Nothing is unmapped.
 
 ## Demo Script (Tier 1, persona P1)
 
-This is the end-to-end demo conversation. It uses only Tier 1 stories, in order. The data is illustrative, so replace course codes, sections and syllabus text with values checked against the FA26 ingestion and the demo syllabus before rehearsing.
+This is the end-to-end demo conversation. It uses only Tier 1 stories, in order. Course codes, tags, meeting days, prerequisites and the week-one anchor were checked against the real FA26 ingestion on 2026-12-13. Two things are still to be filled in: the exact schedules in steps 4 and 6, once the real solver is connected (U3), and the syllabus text, dates and pages in steps 7 to 14, once the demo syllabus is chosen (U4). The request names CS 3700 because the CS 4820 lecture meets on Fridays, so "no Friday classes" and CS 4820 cannot both hold in FA26.
 
 **Setup (P4, before the demo):** US-17 and US-18 are done. Ingestion has run with `COURSE_TERM=FA26`, `SUBJECTS=CS` and `TODAY_OVERRIDE=2026-10-14`, and the app is started with `docker compose up --build`.
 
 | # | Story | Student action or message | Expected result |
 |---|---|---|---|
 | 1 | US-01 | In the sidebar, selects CS 1110, CS 2110, CS 2800, CS 3110, CS 3410, MATH 1910, MATH 1920, MATH 2940 | Eight completed courses appear in the sidebar |
-| 2 | US-02 | "I need 2 ML electives and no Friday classes, and I also want to take CS 4820." | The router returns `plan_schedule`. The interpretation panel shows hard constraints (no Friday meetings, 2 from `ml`, CS 4820 included, credits 12–18 labeled "default" and editable) and the `ml` set: CS 4780, CS 4782 and CS 4740 pre-selected, and CS 4786 listed as uncertain and unselected |
+| 2 | US-02 | "I need 2 ML electives and no Friday classes, and I also want to take CS 3700." | The router returns `plan_schedule`. The interpretation panel shows hard constraints (no Friday meetings, 2 from `ml`, CS 3700 included, credits 12–18 labeled "default" and editable) and the `ml` set. Pre-selected: CS 3780, 4744, 4787, 4789, 5306, 5470, 5777, 5780, 5789, 6158, 6758 and 6786. Listed as uncertain and unselected: CS 7542 |
 | 3 | US-02 | Clicks "Find schedules" without edits | The planner runs with the confirmed set |
-| 4 | US-03 | (none) | Schedules A, B and C appear, each 12 credits (the 3 named courses already reach the 12–18 range, so the solver adds no fill courses), with no Friday meetings and CS 4820 in all three. Their `ml` pairs are distinct: A has CS 4780 + CS 4740, B has CS 4780 + CS 4782, and C has CS 4740 + CS 4782. A has no outstanding conditions and ranks first. B and C each include CS 4782, which carries 1 outstanding condition, so they rank below A (soft penalty) |
-| 5 | US-04 | Opens schedule B's condition | It shows CS 4782 as `needs_confirmation` with the rule, the source text ("CS 4780 or permission of instructor") and the reason ("wording not expressible: 'permission of instructor'") |
-| 6 | US-09 | Clicks "Keep this schedule" on A (CS 4780, CS 4740, CS 4820) | A is marked active. The sidebar's "My courses" lists CS 4780, CS 4740 and CS 4820 |
-| 7 | US-11 | Uploads `cs4780-syllabus.pdf` for CS 4780 | The upload is accepted and its sections are indexed |
-| 8 | US-12 | "What's the late policy for CS 4780?" | The router returns `ask_course_info`: "Up to 48 hours late with a 10% penalty per day, and 5 slip days for the semester [C1]." Opening [C1] shows `cs4780-syllabus.pdf`, Late Policy, p. 3, and the text |
-| 9 | US-12 | "When is CS 4780 Homework 3 due?" | "HW3 is due 'Friday of Week 6 at 11:59 PM' [C2], which is Friday, October 2, 2026, 11:59 PM ET (computed from the term's week-one anchor; review it in the deadline table)." |
-| 10 | US-12 | "What room is the CS 4780 prelim in?" | "I couldn't find the prelim room in your uploaded CS 4780 materials." There is no guess |
-| 11 | US-14 | Opens Deadline review for `cs4780-syllabus.pdf` | The rows are HW3 (2026-10-02 23:59 ET, awaiting_review), Prelim 1 (2026-10-15 all-day, awaiting_review) and Final project (tbd). Each shows its wording and source |
+| 4 | US-03 | (none) | *Exact schedules pending the real solver.* Up to 3 schedules appear, labeled A, B and C. Each has CS 3700, 2 courses from the `ml` set, 12–18 credits, no Friday meetings, and different courses from the others. None has CS 4789, 5777 or 6158, whose prerequisites Jordan has not met, or two cross-listed courses. If CS 3700 and the 2 `ml` courses come to less than 12 credits, the added courses are labeled solver-chosen |
+| 5 | US-04 | Opens the condition for CS 3700 | It shows CS 3700 as `needs_confirmation` with the rule, the source text ("CS 2110 or ENGRD 2110; CS 2800; or permission of instructor.") and the reasons, including "wording not expressible: 'permission of instructor'". The course also shows its enrollment note, "Enrollment limited to: Computer Science majors." (DEC-34) |
+| 6 | US-09 | Clicks "Keep this schedule" on a schedule that has CS 3780 | It is marked active. The sidebar's "My courses" lists its courses |
+| 7 | US-11 | Uploads `cs3780-syllabus.pdf` for CS 3780 | The upload is accepted and its sections are indexed |
+| 8 | US-12 | "What's the late policy for CS 3780?" | The router returns `ask_course_info`: "Up to 48 hours late with a 10% penalty per day, and 5 slip days for the semester [C1]." Opening [C1] shows `cs3780-syllabus.pdf`, Late Policy, p. 3, and the text |
+| 9 | US-12 | "When is CS 3780 Homework 3 due?" | "HW3 is due 'Friday of Week 6 at 11:59 PM' [C2], which is Friday, October 2, 2026, 11:59 PM ET (computed from the term's week-one anchor; review it in the deadline table)." |
+| 10 | US-12 | "What room is the CS 3780 prelim in?" | "I couldn't find the prelim room in your uploaded CS 3780 materials." There is no guess |
+| 11 | US-14 | Opens Deadline review for `cs3780-syllabus.pdf` | The rows are HW3 (2026-10-02 23:59 ET, awaiting_review), Prelim 1 (2026-10-15 all-day, awaiting_review) and Final project (tbd). Each shows its wording and source |
 | 12 | US-14 | Confirms HW3. Leaves Prelim 1 and Final project unconfirmed | HW3 becomes `confirmed`, and an audit record is saved |
-| 13 | US-15 | "Export my confirmed deadlines to my calendar." | The router returns `export_calendar`. An `.ics` file downloads with **one** event: HW3, Fri 2026-10-02 23:59 America/New_York, described with "cs4780-syllabus.pdf, Schedule, p. 5" |
+| 13 | US-15 | "Export my confirmed deadlines to my calendar." | The router returns `export_calendar`. An `.ics` file downloads with **one** event: HW3, Fri 2026-10-02 23:59 America/New_York, described with "cs3780-syllabus.pdf, Schedule, p. 5" |
 | 14 | US-15 | Imports the `.ics` file into Google Calendar | HW3 appears on Friday, October 2 at 11:59 PM |
 
 **Optional Tier 2 additions** once they are built: "swap out the 8am" (US-07) after step 4, the follow-up "when is it due?" (US-13) after step 8, and "What's due this week?" (US-16) after step 12.

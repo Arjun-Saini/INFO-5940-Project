@@ -511,3 +511,36 @@ Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the 
 **Context**: CONSTRUCTION - U1 gate 2 approved
 
 ---
+
+## Construction - U1 Design Decisions During Code Generation (G1, G2)
+**Timestamp**: 2026-12-13T20:30:42Z
+**User Input**: (none; team standing rules 1 and 2)
+**AI Response**: "Documented before coding: G1 (an enrollment group with a section outside Ithaca is dropped whole) and G2 (the parser refuses 'or' lists with bare commas). Updated business-rules.md, business-logic-model.md and the code plan. Requirements impact check: no impact for either."
+**Context**: CONSTRUCTION - U1 code generation, Steps 1 to 4
+
+---
+
+## Construction - U1 Design Decisions During Code Generation (G3, G4)
+**Timestamp**: 2026-12-13T20:48:04Z
+**User Input**: (none; team standing rules 1 and 2)
+**AI Response**: "Found in the first real FA26 run. Documented before coding: G3 (an answer with no valid rule is saved, and the other checks still report their reasons) and G4 (clearer rule prompt, trust gate unchanged). Updated business-rules.md, business-logic-model.md, domain-entities.md and the code plan. Requirements impact check: no impact for either. Both bring the code in line with FR-ING-10 and US-04."
+**Context**: CONSTRUCTION - U1 code generation, Step 11
+
+---
+
+## Construction - U1 Code Generation Complete and Approval Prompt
+**Timestamp**: 2026-12-13T20:55:04Z
+**User Input**: (none; Part 2 executed after plan approval)
+**AI Response**: "Executed all 14 steps of u1-course-ingestion-code-generation-plan.md. Real FA26 CS run: 76 courses, 10 skipped (Cornell Tech only), 17 trusted rules, 28 uncertain, 31 none, anchor 2026-08-24. A second run made no model calls and changed nothing. All 17 trusted rules were compared with the catalog text and are right, so the team's Step 11 condition had no case to record. data/ was not edited by hand. 429 offline and database tests and 19 live tests pass; ruff, mypy, pip-audit and gitleaks are clean; the real data loads in containers. Requirements impact check: the demo script in stories.md was updated as approved (Impact Q4:A), with CS 3700 as the named course because the CS 4820 lecture meets on Fridays. requirements.md not changed. Decisions G1 to G4 have no requirements impact. Security Baseline: 01, 03, 05, 10, 11, 13 and 15 compliant; 04 and 09 unchanged; 02, 06, 07, 08, 12 and 14 N/A. PBT-02, 03, 07, 08 and 09 compliant. Approval prompt: Request Changes / Continue to Next Stage."
+**Context**: CONSTRUCTION - U1 gate 3 (code review)
+
+---
+
+## Construction - U1 Code Review Approval
+**Timestamp**: 2026-12-13T20:57:55Z
+**User Input**: "Continue to Next Stage: the U1 code is approved by the team. Yes, commit it with the FA26 data files and push to u1/ingestion, then merge it into main and push. In the U2 design, please address the two open points: (1) cross-listed twins with different prerequisite text, where we propose that the course with none gives needs_confirmation with its twin's text as the reason, never met; and (2) topic-set pre-selection in the interpretation panel should follow the same 1000–4000 level rule as solver fill (DEC-27), so PhD-level courses like CS 6758 are listed but not pre-selected. Then start the U2 Eligibility and Solver design."
+**Status**: Approved by the team. Individual reviewers were not named
+**AI Response**: "Committing the U1 code and FA26 data, pushing to u1/ingestion, merging into main, then starting the U2 design with both points."
+**Context**: CONSTRUCTION - U1 gate 3 approved; U1 complete
+
+---

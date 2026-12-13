@@ -5,6 +5,7 @@ description = "A local AI agent that helps Cornell students plan a semester and 
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "httpx>=0.29.0",
     "ollama>=0.6",
     "psycopg[binary]>=3.2",
     "pydantic>=2.9",

@@ -1,21 +1,24 @@
-"""Course catalog reads, for the configured term.
+"""The course catalog. Reads are for the configured term.
 
-Ingestion (U1) owns the write side. Search uses course codes, topic tags and full text, not
+Search uses course codes, topic tags and full text, not
 embeddings (U0 design decision 8).
 """
 
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from typing import Any
 
+from psycopg.types.json import Jsonb
+
 from app.config import get_settings
-from app.db.connection import get_conn
+from app.db.connection import Connection, get_conn
 from app.models.courses import Course, find_course_ids
 
 _SELECT = """
 SELECT c.course_id, c.title, c.description, c.cross_listings, c.credits_min, c.credits_max,
-       c.prereq_text,
+       c.prereq_text, c.enrollment_note, c.forbidden_overlaps,
        COALESCE((SELECT jsonb_agg(jsonb_build_object(
                             'section_id', s.section_id, 'course_id', s.course_id,
                             'component', s.component, 'enroll_group', s.enroll_group,
@@ -105,3 +108,47 @@ def search(
             "limit": limit,
         },
     )
+
+
+def replace_term(conn: Connection, term: str, courses: Iterable[Course]) -> None:
+    """Delete the term's catalog and insert this one. The caller owns the transaction.
+
+    Deleting a course also deletes its sections, tags and prerequisite record.
+    """
+    courses = list(courses)
+    conn.execute("DELETE FROM courses WHERE term = %s", (term,))
+    with conn.cursor() as cursor:
+        cursor.executemany(
+            "INSERT INTO courses (term, course_id, title, description, cross_listings, "
+            "credits_min, credits_max, prereq_text, enrollment_note, forbidden_overlaps) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+            [
+                (
+                    term, c.course_id, c.title, c.description, c.cross_listings, c.credits_min,
+                    c.credits_max, c.prereq_text, c.enrollment_note, c.forbidden_overlaps,
+                )
+                for c in courses
+            ],
+        )  # fmt: skip
+        cursor.executemany(
+            "INSERT INTO sections (term, section_id, course_id, component, enroll_group, "
+            "meetings, start_date, end_date) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+            [
+                (
+                    term, s.section_id, s.course_id, s.component, s.enroll_group,
+                    Jsonb([m.model_dump(mode="json") for m in s.meetings]), s.start_date,
+                    s.end_date,
+                )
+                for c in courses
+                for s in c.sections
+            ],
+        )  # fmt: skip
+        cursor.executemany(
+            "INSERT INTO topic_tags (term, course_id, tag, confidence, justification, uncertain) "
+            "VALUES (%s, %s, %s, %s, %s, %s)",
+            [
+                (term, c.course_id, t.tag, t.confidence, t.justification, t.uncertain)
+                for c in courses
+                for t in c.topic_tags
+            ],
+        )

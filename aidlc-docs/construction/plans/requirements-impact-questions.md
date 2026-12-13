@@ -64,7 +64,7 @@ X) Other (please describe after [Answer]: tag below)
 | 1:A | DEC-29, DEC-19, FR-ING-02, NFR-TEST-05(d), US-04, US-17, US-18, README section 7 |
 | 2:A | DEC-30, FR-ELG-03, FR-ELG-08, NFR-TEST-05(a), US-03, README section 7 |
 | 3:A | DEC-31, FR-ING-01, US-17, technical-environment.md section 2, README section 7 |
-| 4:A | Nothing yet. The demo script is updated after the real ingestion run, in U1 |
+| 4:A | Demo script in stories.md, updated in U1 after the real run. The named course is CS 3700, because CS 4820 meets on Fridays. Exact schedules wait for the real solver |
 | 5:A | `COURSE_TERM` in requirements.md, stories.md, technical-environment.md and README, plus the application design so it matches. DEC-26 to DEC-28 in the README |
 
 # Round 2: U0 code generation

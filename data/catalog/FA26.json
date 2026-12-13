@@ -1,0 +1,6758 @@
+{
+ "term": "FA26",
+ "source": "https://classes.cornell.edu/api/2.0/search/classes.json",
+ "fetched_at": "2026-12-13T20:34:30.727506Z",
+ "courses": [
+  {
+   "course_id": "CS 1110",
+   "title": "Introduction to Computing: A Design and Development Perspective",
+   "description": "Programming and problem solving using Python. Emphasizes principles of software development, style, and testing. Topics include procedures and functions, iteration, recursion, arrays and vectors, strings, an operational model of procedure and function calls, algorithms, exceptions, object-oriented programming. Weekly labs provide guided practice on the computer, with staff present to help.",
+   "cross_listings": [],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [
+    "CS 1112"
+   ],
+   "sections": [
+    {
+     "section_id": "CS 1110-001",
+     "course_id": "CS 1110",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "09:05:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-002",
+     "course_id": "CS 1110",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "11:15:00",
+       "end": "12:05:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-201",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "12:20:00",
+       "end": "13:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-202",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-203",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "14:30:00",
+       "end": "15:20:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-204",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "15:35:00",
+       "end": "16:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-205",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed",
+        "Fri"
+       ],
+       "start": "12:20:00",
+       "end": "13:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-206",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed",
+        "Fri"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-207",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed",
+        "Fri"
+       ],
+       "start": "14:30:00",
+       "end": "15:20:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-208",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed",
+        "Fri"
+       ],
+       "start": "15:35:00",
+       "end": "16:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-209",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed",
+        "Fri"
+       ],
+       "start": "10:10:00",
+       "end": "11:00:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-210",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed",
+        "Fri"
+       ],
+       "start": "11:15:00",
+       "end": "12:05:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-211",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed",
+        "Fri"
+       ],
+       "start": "09:05:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-212",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "12:20:00",
+       "end": "13:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-213",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-214",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "14:30:00",
+       "end": "15:20:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-215",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "15:35:00",
+       "end": "16:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-216",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed",
+        "Fri"
+       ],
+       "start": "08:00:00",
+       "end": "08:50:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-217",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed",
+        "Fri"
+       ],
+       "start": "11:15:00",
+       "end": "12:05:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-218",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed",
+        "Fri"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-219",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed",
+        "Fri"
+       ],
+       "start": "09:05:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1110-220",
+     "course_id": "CS 1110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed",
+        "Fri"
+       ],
+       "start": "10:10:00",
+       "end": "11:00:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 1112",
+   "title": "Introduction to Computing: An Engineering and Science Perspective",
+   "description": "Programming and problem solving using Python. Emphasizes the systematic development of algorithms and programs. Topics include iteration, functions, arrays, strings, recursion, object-oriented programming, algorithms, and data handling and visualization. Assignments are designed to build an appreciation for complexity, dimension, randomness, simulation, and the role of approximation in engineering and science. Weekly discussion section provides guided practice on the computer, with staff present to help.",
+   "cross_listings": [],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "MATH 1110 or equivalent.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [
+    "CS 1110"
+   ],
+   "sections": [
+    {
+     "section_id": "CS 1112-001",
+     "course_id": "CS 1112",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1112-201",
+     "course_id": "CS 1112",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1112-202",
+     "course_id": "CS 1112",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1112-203",
+     "course_id": "CS 1112",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1112-204",
+     "course_id": "CS 1112",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 1112-205",
+     "course_id": "CS 1112",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "19:30:00",
+       "end": "20:45:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 1132",
+   "title": "Short Course in MATLAB",
+   "description": "Introduction to the MATLAB programming language. Covers the basic programming constructs of MATLAB, including assignment, conditionals, iteration, functions, arrays, vectorized computation, scientific graphics, and file input/output. Designed for students who need MATLAB for research or other courses. Does not assume any previous programming experience.",
+   "cross_listings": [],
+   "credits_min": 1.5,
+   "credits_max": 1.5,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 1132-001",
+     "course_id": "CS 1132",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "14:30:00",
+       "end": "15:20:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-10-09"
+    },
+    {
+     "section_id": "CS 1132-201",
+     "course_id": "CS 1132",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "14:30:00",
+       "end": "15:20:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-10-09"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 1133",
+   "title": "Short Course in Python",
+   "description": "Introduction to the Python programming language. Covers the basic programming constructs of Python, including assignment, conditionals, iteration, functions, object-oriented design, arrays, and vectorized computation. Designed for students who need Python for research or other courses. Does not assume any previous programming experience.",
+   "cross_listings": [],
+   "credits_min": 1.5,
+   "credits_max": 1.5,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [
+    "AEM 2840",
+    "AEM 2841",
+    "AEM 5840",
+    "HADM 3710"
+   ],
+   "sections": [
+    {
+     "section_id": "CS 1133-001",
+     "course_id": "CS 1133",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed",
+        "Fri"
+       ],
+       "start": "12:20:00",
+       "end": "13:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-10-09"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 1710",
+   "title": "Introduction to Cognitive Science",
+   "description": "This course provides an introduction to the science of the mind. Everyone knows what it's like to think and perceive, but this subjective experience provides little insight into how minds emerge from physical entities like brains. To address this issue, cognitive science integrates work from at least five disciplines: Psychology, Neuroscience, Computer Science, Linguistics, and Philosophy. This course introduces students to the insights these disciplines offer into the workings of the mind by exploring visual perception, attention, memory, learning, problem solving, language, and consciousness.",
+   "cross_listings": [
+    "COGST 1101",
+    "HD 1102",
+    "LING 1170",
+    "PHIL 1620",
+    "PSYCH 1102"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 1710-001",
+     "course_id": "CS 1710",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 1998",
+   "title": "First-year and Nontechnical Team Projects",
+   "description": "First-year and Nontechnical Team Projects.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 2.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 1998-608",
+     "course_id": "CS 1998",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-10-09"
+    },
+    {
+     "section_id": "CS 1998-601",
+     "course_id": "CS 1998",
+     "component": "PRJ",
+     "enroll_group": 2,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "20:35:00",
+       "end": "21:25:00"
+      }
+     ],
+     "start_date": "2026-10-14",
+     "end_date": "2026-12-04"
+    },
+    {
+     "section_id": "CS 1998-602",
+     "course_id": "CS 1998",
+     "component": "PRJ",
+     "enroll_group": 3,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "20:35:00",
+       "end": "21:25:00"
+      }
+     ],
+     "start_date": "2026-10-14",
+     "end_date": "2026-12-04"
+    },
+    {
+     "section_id": "CS 1998-603",
+     "course_id": "CS 1998",
+     "component": "PRJ",
+     "enroll_group": 4,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "19:30:00",
+       "end": "20:20:00"
+      }
+     ],
+     "start_date": "2026-10-14",
+     "end_date": "2026-12-04"
+    },
+    {
+     "section_id": "CS 1998-604",
+     "course_id": "CS 1998",
+     "component": "PRJ",
+     "enroll_group": 5,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 2024",
+   "title": "C++ Programming",
+   "description": "An intermediate introduction to the C++ programming language and the C/C++ standard libraries. Topics include basic statements, declarations, and types; stream I/O; user-defined classes and types; derived classes, inheritance, and object-oriented programming; exceptions and templates. Recommended for students who plan to take advanced courses in computer science that require familiarity with C++ or C.",
+   "cross_listings": [],
+   "credits_min": 2.0,
+   "credits_max": 2.0,
+   "prereq_text": "CS 1110 or CS 1112 or equivalent.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 2024-001",
+     "course_id": "CS 2024",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "12:20:00",
+       "end": "13:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 2110",
+   "title": "Object-Oriented Programming and Data Structures",
+   "description": "Intermediate programming in a high-level language and introduction to software engineering. Topics include object-oriented programming (objects, classes, subtypes, encapsulation, polymorphism), program correctness (specifications, invariants, testing), algorithm analysis (asymptotic complexity, big O notation), recursion, data structures (lists, trees, stacks, queues, heaps, hash tables, graphs), iteration and searching/sorting, graph algorithms, and concurrent and event-driven programming (graphical user interfaces, synchronization). Java is the principal programming language.",
+   "cross_listings": [
+    "ENGRD 2110"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "CS 1110 or CS 1112 or equivalent.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 2110-001",
+     "course_id": "CS 2110",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2110-201",
+     "course_id": "CS 2110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2110-202",
+     "course_id": "CS 2110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2110-203",
+     "course_id": "CS 2110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2110-204",
+     "course_id": "CS 2110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2110-205",
+     "course_id": "CS 2110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2110-206",
+     "course_id": "CS 2110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2110-207",
+     "course_id": "CS 2110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "08:40:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2110-208",
+     "course_id": "CS 2110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2110-209",
+     "course_id": "CS 2110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2110-210",
+     "course_id": "CS 2110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2110-211",
+     "course_id": "CS 2110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2110-212",
+     "course_id": "CS 2110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "19:30:00",
+       "end": "20:45:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 2112",
+   "title": "Object-Oriented Design and Data Structures - Honors",
+   "description": "Intermediate software design and introduction to key computer science ideas. Topics are similar to those in CS 2110 but are covered in greater depth, with more challenging assignments. Topics include object-oriented programming, program structure and organization, program reasoning using specifications and invariants, recursion, design patterns, concurrent programming, graphical user interfaces, data structures as in CS 2110, sorting and graph algorithms, asymptotic complexity, and simple algorithm analysis. Java is the principal programming language.",
+   "cross_listings": [
+    "ENGRD 2112"
+   ],
+   "credits_min": 5.0,
+   "credits_max": 5.0,
+   "prereq_text": "excellent performance in CS 1110 or CS 1112 or equivalent or permission of instructor.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 2112-001",
+     "course_id": "CS 2112",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2112-201",
+     "course_id": "CS 2112",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "12:20:00",
+       "end": "13:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2112-202",
+     "course_id": "CS 2112",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2112-401",
+     "course_id": "CS 2112",
+     "component": "LAB",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "19:30:00",
+       "end": "20:45:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2112-402",
+     "course_id": "CS 2112",
+     "component": "LAB",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "19:30:00",
+       "end": "20:45:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2112-601",
+     "course_id": "CS 2112",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 2800",
+   "title": "Mathematical Foundations of Computing",
+   "description": "Covers the mathematics that underlies most of computer science. Topics include mathematical induction; logical reasoning and proof techniques; propositional and predicate logic; sets, functions, and relations; graphs; combinatorics and discrete mathematics; basic probability theory; and finite-state machines. These topics are discussed in the context of applications to many areas of computer science.",
+   "cross_listings": [],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "MATH 1110; CS 1110 or CS 1112; or equivalents.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 2800-001",
+     "course_id": "CS 2800",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed",
+        "Fri"
+       ],
+       "start": "09:05:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2800-201",
+     "course_id": "CS 2800",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "08:40:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2800-203",
+     "course_id": "CS 2800",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2800-204",
+     "course_id": "CS 2800",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2800-205",
+     "course_id": "CS 2800",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2800-206",
+     "course_id": "CS 2800",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2800-207",
+     "course_id": "CS 2800",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2800-208",
+     "course_id": "CS 2800",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2800-210",
+     "course_id": "CS 2800",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2800-211",
+     "course_id": "CS 2800",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 2800-212",
+     "course_id": "CS 2800",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 2850",
+   "title": "Networks",
+   "description": "This interdisciplinary course examines network structures and how they matter in everyday life. The course examines how each of the computing, economic, sociological and natural worlds are connected and how the structure of these connections affects each of these worlds. Tools of graph theory and game theory are taught and then used to analyze networks. Topics covered include the web, the small world phenomenon, markets, neural networks, contagion, search and the evolution of networks.",
+   "cross_listings": [
+    "ECON 2850",
+    "INFO 2850"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [
+    "ECON 2040",
+    "ECON 2850",
+    "INFO 2040"
+   ],
+   "sections": [
+    {
+     "section_id": "CS 2850-001",
+     "course_id": "CS 2850",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed",
+        "Fri"
+       ],
+       "start": "10:10:00",
+       "end": "11:00:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 3110",
+   "title": "Functional Programming and Data Structures",
+   "description": "Advanced programming course emphasizing functional programming, data structures, and software design. Topics include recursive and higher-order programming, algebraic data types and pattern matching, modularity and abstraction mechanisms, models of program evaluation, and type systems. Covers techniques for specifying, testing, and reasoning about program correctness, and for analyzing the performance and design tradeoffs of data structures and programs.",
+   "cross_listings": [],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "CS 2110 or equivalent.",
+   "coreq_text": "or prerequisites: CS 2800.",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 3110-001",
+     "course_id": "CS 3110",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed",
+        "Fri"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3110-201",
+     "course_id": "CS 3110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3110-202",
+     "course_id": "CS 3110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3110-203",
+     "course_id": "CS 3110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "08:40:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3110-204",
+     "course_id": "CS 3110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3110-205",
+     "course_id": "CS 3110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3110-206",
+     "course_id": "CS 3110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3110-207",
+     "course_id": "CS 3110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3110-208",
+     "course_id": "CS 3110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3110-209",
+     "course_id": "CS 3110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3110-210",
+     "course_id": "CS 3110",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 3410",
+   "title": "Computer System Organization and Programming",
+   "description": "Introduction to computer organization, systems programming and the hardware/ software interface. Topics include systems programming, instruction sets, computer arithmetic, data formats, memory hierarchies including caches and virtual memory, operating systems, and parallel programming. Students learn assembly language programming and the C programming language.",
+   "cross_listings": [],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "CS 2110 or equivalent.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 3410-001",
+     "course_id": "CS 3410",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3410-201",
+     "course_id": "CS 3410",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "08:40:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3410-202",
+     "course_id": "CS 3410",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3410-203",
+     "course_id": "CS 3410",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3410-204",
+     "course_id": "CS 3410",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3410-205",
+     "course_id": "CS 3410",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3410-206",
+     "course_id": "CS 3410",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3410-207",
+     "course_id": "CS 3410",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3410-208",
+     "course_id": "CS 3410",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3410-209",
+     "course_id": "CS 3410",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3410-210",
+     "course_id": "CS 3410",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 3420",
+   "title": "Embedded Systems",
+   "description": "An introduction to the design of embedded systems, with an emphasis on understanding the interaction between hardware, software, and the physical world. Topics covered include assembly language programming, interrupts, I/O, concurrency management, scheduling, resource management, and real-time constraints.",
+   "cross_listings": [
+    "ECE 3140"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "ECE 2300 or ENGRD 2300.",
+   "coreq_text": "",
+   "enrollment_note": "Recommended prerequisites: ECE 2400 or ENGRD 2140.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 3420-001",
+     "course_id": "CS 3420",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3420-202",
+     "course_id": "CS 3420",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3420-203",
+     "course_id": "CS 3420",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "09:05:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3420-204",
+     "course_id": "CS 3420",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "09:05:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 3700",
+   "title": "Foundations of AI Reasoning and Decision-Making",
+   "description": "Introduction to major topics in artificial intelligence, including heuristic search, game-playing, knowledge representation and reasoning, planning, probabilistic inference, sequential decision-making and reinforcement learning.",
+   "cross_listings": [
+    "CS 5700"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "CS 2110 or ENGRD 2110; CS 2800; or permission of instructor.",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: Computer Science majors.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 3700-001",
+     "course_id": "CS 3700",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 3780",
+   "title": "Introduction to Machine Learning",
+   "description": "The course provides an introduction to machine learning, focusing on supervised learning and its theoretical foundations. Topics include regularized linear models, boosting, kernels, deep networks, generative models, online learning, and ethical questions arising in ML applications.",
+   "cross_listings": [
+    "CS 5780"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "STSCI 3080 or CS 2800 or ECON 3130 or ENGRD 2700 or MATH 4710; MATH 2210 or MATH 2310 or MATH 2940; MATH 1110 or MATH 1920; CS 2110.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [
+    "CS 5780",
+    "ECE 3200",
+    "ECE 5420",
+    "ORIE 3741",
+    "ORIE 5741",
+    "STSCI 3740",
+    "STSCI 5740"
+   ],
+   "sections": [
+    {
+     "section_id": "CS 3780-001",
+     "course_id": "CS 3780",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 3780-601",
+     "course_id": "CS 3780",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4090",
+   "title": "Teaching Experience in Computer Science",
+   "description": "Earn course credit for working as a consultant or ugrad TA in a computer science course.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 4.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: non-College of Arts and Sciences students.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4090-601",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-602",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 2,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-603",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 3,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-604",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 4,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-605",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 5,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-606",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 6,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-607",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 7,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-608",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 8,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-609",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 9,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-610",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 10,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-611",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 11,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-612",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 12,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-613",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 13,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-614",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 14,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-615",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 15,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-616",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 16,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-617",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 17,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-618",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 18,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-619",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 19,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-620",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 20,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-621",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 21,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-622",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 22,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-623",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 23,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-624",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 24,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-625",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 25,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-626",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 26,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-627",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 27,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-628",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 28,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-629",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 29,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4090-630",
+     "course_id": "CS 4090",
+     "component": "IND",
+     "enroll_group": 30,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4210",
+   "title": "Numerical Analysis and Differential Equations",
+   "description": "Introduction to the fundamentals of numerical analysis: error analysis, approximation, interpolation, and numerical integration. In the second half of the course, we use these to build approximate solvers for ordinary and partial differential equations. Strong emphasis is placed on understanding the advantages, disadvantages, and limits of applicability for all the covered techniques. Computer programming is used to test the theoretical concepts throughout the course. Students will be expected to be comfortable writing proofs and have knowledge of programming. MATH 4250/CS 4210 and MATH 4260/CS 4220 can be taken independently from each other and in either order. Together they provide a comprehensive introduction to numerical analysis.",
+   "cross_listings": [
+    "MATH 4250",
+    "MATH 5250"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "MATH 2210 or MATH 2230-MATH 2240 or MATH 2310 or MATH 2940 or equivalent; a 3000 level or above MATH course.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4210-001",
+     "course_id": "CS 4210",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4210-601",
+     "course_id": "CS 4210",
+     "component": "IND",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4320",
+   "title": "Introduction to Database Systems",
+   "description": "Introduction to modern database and data storage systems. Concepts covered include data models, query languages, database designs, storage structures, access methods, query processing and optimization, transaction management, and recovery in both relational and nonrelation data storage systems.",
+   "cross_listings": [
+    "CS 5320"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "CS 2110 and CS 2800.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4320-001",
+     "course_id": "CS 4320",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed",
+        "Fri"
+       ],
+       "start": "15:35:00",
+       "end": "16:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4321",
+   "title": "Practicum in Database Systems",
+   "description": "Students build part of a database system in Java.",
+   "cross_listings": [
+    "CS 5321"
+   ],
+   "credits_min": 2.0,
+   "credits_max": 2.0,
+   "prereq_text": "or corequisites: CS 4320 or CS 5320.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4321-601",
+     "course_id": "CS 4321",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "11:15:00",
+       "end": "12:05:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4414",
+   "title": "Systems Programming",
+   "description": "CS 4414 exposes students to programming applications at the systems level and to the operating systems abstractions that these applications depend on. It then builds on this foundation to look at systems issues that shape the performance and reliability of modern ML and AI applications, such as “chat bots” and question-answering AIs. We do not expect students to understand how these ML and AI tools work, in a mathematical sense. Instead our focus is on how the execute, where components run and how they talk one another, how they interact with big-data storage, and how they leverage accelerators such as GPU.",
+   "cross_listings": [
+    "CS 5416"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "CS 2110; CS 3410; or equivalents.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4414-001",
+     "course_id": "CS 4414",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4414-201",
+     "course_id": "CS 4414",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4414-202",
+     "course_id": "CS 4414",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "08:40:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4420",
+   "title": "Computer Architecture",
+   "description": "This course aims to provide a strong foundation for students to understand modern computer system architecture and to apply these insights and principles to future computer designs. The course is structured around the three primary building blocks of general-purpose computing systems: processors, memories, and networks. The first half of the course focuses on the fundamentals of each building block. Topics include processor microcoding and pipelining; cache microarchitecture and optimization; and network topology, routing, and flow control. The second half of the course delves into more advanced techniques and will enable students to understand how these three building blocks can be integrated to build a modern shared-memory multicore system. Topics include superscalar execution, branch prediction, out-of-order execution, register renaming and memory disambiguation; VLIW, vector, and multithreaded processors; memory protection, translation, and virtualization; and memory synchronization, consistency, and coherence. This course includes a significant project decomposed into five lab assignments. Throughout the semester, students will gradually design, implement, test, and evaluate a complete multicore system capable of running real parallel applications at the register-transfer level.",
+   "cross_listings": [
+    "ECE 4750",
+    "ECE 5740"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "ECE 3140 or CS 3420 or CS 3410.",
+   "coreq_text": "",
+   "enrollment_note": "Recommended prerequisites: students should feel comfortable working with a hardware description language such as Verilog, SystemVerilog, or VHDL.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4420-001",
+     "course_id": "CS 4420",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4420-201",
+     "course_id": "CS 4420",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "14:30:00",
+       "end": "15:20:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4620",
+   "title": "Introduction to Computer Graphics",
+   "description": "Introduction to the principles of computer graphics in two and three dimensions. Topics include digital images, filtering and antialiasing, 2-D and 3-D affine geometry, ray tracing, perspective and 3-D viewing, the graphics pipeline, curves and surfaces, and human visual perception. This course emphasizes fundamental techniques in graphics, with both written and practical assignments. May be taken with or without concurrent enrollment in CS 4621.",
+   "cross_listings": [
+    "CS 5620"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "CS 2110 or ENGRD 2110; MATH 1910 or MATH 1120; MATH 2940 or MATH 2210 or MATH 2310; or equivalents.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4620-001",
+     "course_id": "CS 4620",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed",
+        "Fri"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4621",
+   "title": "Computer Graphics Practicum",
+   "description": "Provides CS 4620 students with hands-on experience in computer graphics programming on modern graphics hardware. This course emphasizes effective use of graphics APIs and the architecture of graphics applications. A final project involves building a substantial interactive graphics system. The course uses Javascript and WebGL for code development.",
+   "cross_listings": [
+    "CS 5621"
+   ],
+   "credits_min": 2.0,
+   "credits_max": 2.0,
+   "prereq_text": "or corequisites: CS 4620.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4621-601",
+     "course_id": "CS 4621",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "12:20:00",
+       "end": "13:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4701",
+   "title": "Practicum in Artificial Intelligence",
+   "description": "Artificial Intelligence project class. Topic choice is student driven and (small) teams are encouraged, but each individual team member must do substantial implementation with significant average weekly time commitment. Possible projects topics include knowledge representation systems, search procedures, game-playing, automated reasoning, machine learning, genetic algorithms, planning, natural language processing, computer vision.",
+   "cross_listings": [],
+   "credits_min": 2.0,
+   "credits_max": 2.0,
+   "prereq_text": "CS 3700 or CS 3780 or CS 4670 or CS 4740 or ECE 4200 or ORIE 3741 or STSCI 3740 or equivalent.",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: Computer and Information Science students.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4701-601",
+     "course_id": "CS 4701",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4744",
+   "title": "Computational Linguistics I",
+   "description": "Computational models of natural languages. Topics are drawn from: tree syntax and context free grammar, finite state generative morpho-phonology, feature structure grammars, logical semantics, tabular parsing, Hidden Markov models, categorial and minimalist grammars, text corpora, information-theoretic sentence processing, discourse relations, and pronominal coreference.",
+   "cross_listings": [
+    "COGST 4240",
+    "LING 4424",
+    "LING 6424"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "for Computer Science majors: CS 1133 and CS 2800. Prerequisites for others: CS 1133 or equivalent; LING 1101 or CS 2800 or PHIL 2310.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4744-001",
+     "course_id": "CS 4744",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4744-601",
+     "course_id": "CS 4744",
+     "component": "IND",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4750",
+   "title": "Foundations of Robotics",
+   "description": "Robotics is interdisciplinary and draws inspiration from many different fields towards solving a variety of tasks in real-world environments using physical systems. This course is a challenging introduction to basic computational concepts used broadly in robotics. By the end of this course, students should have a fundamental understanding of how the different sub-fields of robotics such as kinematics, state-estimation, motion planning, and controls come together to develop intelligent behaviors in physical robotic systems. The mathematical basis of each area will be emphasized, and concepts will be motivated using common robotics applications. Students will be evaluated using a mixture of theoretical and programming exercises throughout the semester.",
+   "cross_listings": [
+    "CS 5750",
+    "ECE 4770",
+    "MAE 4760"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "CS 1112; CS 2110; CS 2800; MATH 1920; MATH 2940; or equivalents.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4750-001",
+     "course_id": "CS 4750",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4750-601",
+     "course_id": "CS 4750",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4787",
+   "title": "Principles of Large-Scale Machine Learning Systems",
+   "description": "An introduction to the mathematical and algorithms design principles and tradeoffs that underlie large-scale machine learning on big training sets. Topics include: stochastic gradient descent and other scalable optimization methods, mini-batch training, accelerated methods, adaptive learning rates, parallel and distributed training, and quantization and model compression.",
+   "cross_listings": [
+    "CS 5777"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "CS 3780 or CS 5780 and CS 2110 or equivalent.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4787-001",
+     "course_id": "CS 4787",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "19:30:00",
+       "end": "20:45:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4789",
+   "title": "Introduction to Reinforcement Learning",
+   "description": "Reinforcement Learning is one of the most popular paradigms for modelling interactive learning and sequential decision making in dynamical environments. This course introduces the basics of Reinforcement Learning and the Markov Decision Process. The course will cover algorithms for planning and learning in Markov Decision Processes. We will discuss potential applications of Reinforcement Learning and their implications. We will study and implement classic Reinforcement Learning algorithms.",
+   "cross_listings": [
+    "CS 5789"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "CS 3780 or equivalent.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4789-001",
+     "course_id": "CS 4789",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4814",
+   "title": "Introduction to Computational Complexity",
+   "description": "Explores the power and limitations of efficient computation. Understanding how the notion of efficient computation changes with respect to resources such as time, space, randomness, advice, and interaction. Concrete computational models that we will study will include Turing machines, Boolean circuits, Decision trees, and Branching Programs. Advanced topics may include error-correcting codes, probabilistic checkable proofs, and circuit lower bounds.",
+   "cross_listings": [
+    "CS 5814"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "CS 4820.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4814-001",
+     "course_id": "CS 4814",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4820",
+   "title": "Introduction to Analysis of Algorithms",
+   "description": "The course develops techniques used in the design and analysis of algorithms, with an emphasis on problems arising in computing applications. Example applications are drawn from systems and networks, artificial intelligence, computer vision, data mining, and computational biology. This course covers four major algorithm design techniques (greedy algorithms, divide-and-conquer, dynamic programming, and network flow), undecidability and NP-completeness and its application for cryptography, and algorithmic techniques for intractable problems (such as identification of structured special cases, approximation algorithms, local search heuristics, and online algorithms).",
+   "cross_listings": [
+    "CS 5820"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "CS 2800 and CS 3110; or a minimum grade of A- in CS 2110 or CS 2112 and CS 2800.",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: Computer Science majors.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4820-001",
+     "course_id": "CS 4820",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed",
+        "Fri"
+       ],
+       "start": "09:05:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4820-201",
+     "course_id": "CS 4820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4820-202",
+     "course_id": "CS 4820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4820-203",
+     "course_id": "CS 4820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4820-204",
+     "course_id": "CS 4820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4820-207",
+     "course_id": "CS 4820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4820-208",
+     "course_id": "CS 4820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4820-209",
+     "course_id": "CS 4820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4820-210",
+     "course_id": "CS 4820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4997",
+   "title": "Practical Training in Computer Science",
+   "description": "This independent study course offers CS majors (i.e., undergraduates whose applications to affiliate with the CS major have been approved) an opportunity to reflect on concepts from computer science as they were encountered and applied in a recent internship. Students write a short paper describing their work experience and how it connects to the educational objectives of the computer science major.",
+   "cross_listings": [],
+   "credits_min": 0.25,
+   "credits_max": 0.25,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "Primarily for: undergraduate Computer Science majors whose application to affiliate has been approved and are returning from internships.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4997-601",
+     "course_id": "CS 4997",
+     "component": "IND",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4997-602",
+     "course_id": "CS 4997",
+     "component": "IND",
+     "enroll_group": 2,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4997-603",
+     "course_id": "CS 4997",
+     "component": "IND",
+     "enroll_group": 3,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4998",
+   "title": "Team Projects",
+   "description": "Advanced independent work in computer science as part of a student-led team project.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 4.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4998-604",
+     "course_id": "CS 4998",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4998-609",
+     "course_id": "CS 4998",
+     "component": "PRJ",
+     "enroll_group": 2,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4998-610",
+     "course_id": "CS 4998",
+     "component": "PRJ",
+     "enroll_group": 3,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4998-611",
+     "course_id": "CS 4998",
+     "component": "PRJ",
+     "enroll_group": 4,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 4998-612",
+     "course_id": "CS 4998",
+     "component": "PRJ",
+     "enroll_group": 5,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 4999",
+   "title": "Independent Reading and Research",
+   "description": "Independent reading and research for undergraduates.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 4.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 4999-601",
+     "course_id": "CS 4999",
+     "component": "IND",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5154",
+   "title": "Software Testing",
+   "description": "Software testing is a widely used approach for detecting flaws in software. Systematic and organized approaches to software testing will be covered, including test adequacy criteria, manual and automatic generation of test inputs, regression testing, debugging, and dynamic analyses for detecting known classes of software errors.",
+   "cross_listings": [],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "for Computer Science majors: CS 3110 or CS 4120.",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: Computer Science graduate and professional students, and Computer Science majors who meet the prerequisites; others by permission of instructor.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5154-001",
+     "course_id": "CS 5154",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5306",
+   "title": "Crowdsourcing and Human Computation",
+   "description": "Crowdsourcing and human computation refer to various ways that computing has brought together human labor to achieve outcomes that were previously beyond our individual capabilities or expectations. Wikipedia's millions of articles, the success of Linux and other open source software projects, citizen science, and the generation of large datasets for machine learning and artificial intelligence using microlabor are all examples of ways in which technology and people together have exceeded the capabilities of people or machines in isolation. This course will survey the state of the art in this area and give practical knowledge of the area, grounded in numerous examples in diverse settings.",
+   "cross_listings": [
+    "INFO 5306"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "advanced coursework in Computer Science.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5306-001",
+     "course_id": "CS 5306",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5320",
+   "title": "Introduction to Database Systems",
+   "description": "Introduction to modern database and data storage systems. Concepts covered include data models, query languages, database design, storage structures, access methods, query processing and optimization, transaction management, and recovery in both relational and nonrelational data storage systems.",
+   "cross_listings": [
+    "CS 4320"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "background equivalent to: CS 2110 or CS 2800.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5320-001",
+     "course_id": "CS 5320",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed",
+        "Fri"
+       ],
+       "start": "15:35:00",
+       "end": "16:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5321",
+   "title": "Practicum in Database Systems",
+   "description": "Students build part of a real database system in C++ Java.",
+   "cross_listings": [
+    "CS 4321"
+   ],
+   "credits_min": 2.0,
+   "credits_max": 2.0,
+   "prereq_text": "or corequisites: CS 5320.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5321-601",
+     "course_id": "CS 5321",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "11:15:00",
+       "end": "12:05:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5414",
+   "title": "Distributed Computing Principles",
+   "description": "Studies the abstractions and algorithms that constitute the foundations for implementing concurrent and distributed computing, with emphasis on supporting fault-tolerance. Topics vary to reflect advances in the field but typically include global state snapshots, causality and clocks (logical and physical), agreement and consensus, primary-backup and state-machine replication, quorums, and gossip. Students undertake a substantial software project to put these ideas into practice. Many students obtain additional project credit by co-registering in CS 4999 or CS 5999.",
+   "cross_listings": [],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "background equivalent to: CS 4410 or permission of instructor.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5414-001",
+     "course_id": "CS 5414",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "19:30:00",
+       "end": "20:45:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5414-201",
+     "course_id": "CS 5414",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5416",
+   "title": "Cloud Computing and ML Hosting",
+   "description": "CS 5416 is a course focused on the systems aspects of performance for cloud-hosted AI and ML applications such as LLMs, as well as complex systems in which AI or ML is just one element. The T/R lectures are shared with an undergraduate class, CS 4414 but the (required) recitation sections cover content that the CS 4414 students will not see and the last of the multi-stage projects will focus on cloud AI and ML scenarios, while the last of the CS 4414 projects focuses on a single-computer scenario. Thus even though you will overlap with Cornell seniors (and some juniors) in the lecture hall, you will also gain additional perspective and knowledge in recitation and will be doing a more ambitious style of project that comes very close to what companies are undertaking to integrate AI into their cloud solutions. The CS 4414 students will have a separate discussion board than you, and although you do take the same prelim exams, your grading is more focused on projects (25% exams, 75% projects, in contrast to the 50-50 balance for CS 4414). CS 5416 starts by exposing students to programming applications at the systems level and to the operating systems abstractions that these applications depend on. It then builds on this foundation to look at systems issues that shape the performance and reliability of modern ML and AI applications, such as “chat bots” and question-answering AIs. We do not expect students to learn how these ML and AI tools work, in a mathematical sense. Instead our focus is on how they execute, where components run and how they talk one another, how they interact with big-data storage, and how they leverage accelerators such as GPU. CS 4414 students who attend these cloud-computing and ML lectures won’t be using the material in their projects, whereas CS 5416 students will gain hands-on experience working with and optimizing ML and AI applications that have this form. The required recitation is where you will learn about the additional tools and techniques that are needed to perform those tasks",
+   "cross_listings": [
+    "CS 4414"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "background equivalent to: CS 2110 and CS 3410.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5416-001",
+     "course_id": "CS 5416",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5416-201",
+     "course_id": "CS 5416",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5416-202",
+     "course_id": "CS 5416",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "08:40:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5470",
+   "title": "Systems for Large-Scale ML",
+   "description": "Systems for Large-scale ML is a new advanced course at Cornell University designed to equip students with hands-on expertise in designing and operating scalable machine learning systems. With the rise in popularity of large ML models like GPT, LLaMA, and DeepSeek, tackling systems-level challenges of distributing training and inference workloads on multi-accelerator hardware while ensuring fault tolerance has become a crucial skill for both graduate and undergraduate students in computer science. The course will teach students to tackle systems challenges in both training and inferring from large-scale ML models. We will combine theory and hands-on teaching through lectures, assignments, and projects.",
+   "cross_listings": [],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5470-001",
+     "course_id": "CS 5470",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5620",
+   "title": "Introduction to Computer Graphics",
+   "description": "Introduction to the principles of computer graphics in two and three dimensions. Topics include digital images, filtering and antialiasing, 2-D and 3-D affine geometry, ray tracing, perspective and 3-D viewing, the graphics pipeline, curves and surfaces, and human visual perception. Homework assignments require some Java programming.",
+   "cross_listings": [
+    "CS 4620"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "background equivalent to: CS 2110 or ENGRD 2110; MATH 1910 or MATH 1120; MATH 2940 or MATH 2210 or MATH 2310.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5620-001",
+     "course_id": "CS 5620",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed",
+        "Fri"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5621",
+   "title": "Computer Graphics Practicum",
+   "description": "Provides CS 4620 students with hands-on experience in computer graphics programming on modern graphics hardware. This course emphasizes effective use of graphics APIs and the architecture of graphics applications. A final project involves building a substantial interactive graphics system. The course uses Javascript and WebGL for code development.",
+   "cross_listings": [
+    "CS 4621"
+   ],
+   "credits_min": 2.0,
+   "credits_max": 2.0,
+   "prereq_text": "or corequisites: CS 5620.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5621-601",
+     "course_id": "CS 5621",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "12:20:00",
+       "end": "13:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5672",
+   "title": "Frontiers of Computer Vision",
+   "description": "This course will cover contemporary advances in computer vision. We will cover quick background on classical computer vision before delving into neural networks, modern methods for 3D reconstruction such as neural radiance fields, modern recognition systems based on vision-language models and multimodal language models, and recent trends in synthesis or image generation.",
+   "cross_listings": [],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5672-001",
+     "course_id": "CS 5672",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "08:40:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5700",
+   "title": "Foundations of AI Reasoning and Decision-Making",
+   "description": "Introduction to major topics in artificial intelligence, including heuristic search, game-playing, knowledge representation and reasoning, planning, probabilistic inference, sequential decision-making and reinforcement learning.",
+   "cross_listings": [
+    "CS 3700"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: Computer Science (CS) Master of Engineering (M.Eng.) students.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5700-001",
+     "course_id": "CS 5700",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5750",
+   "title": "Foundations of Robotics",
+   "description": "Robotics is interdisciplinary and draws inspiration from many different fields towards solving a variety of tasks in real-world environments using physical systems. This course is a challenging introduction to basic computational concepts used broadly in robotics. By the end of this course, students should have a fundamental understanding of how the different sub-fields of robotics such as kinematics, state-estimation, motion planning, and controls come together to develop intelligent behaviors in physical robotic systems. The mathematical basis of each area will be emphasized, and concepts will be motivated using common robotics applications. Students will be evaluated using a mixture of theoretical and programming exercises throughout the semester.",
+   "cross_listings": [
+    "CS 4750",
+    "ECE 4770",
+    "MAE 4760"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "background equivalent to: CS 1112; CS 2110; CS 2800; MATH 1920; MATH 2940.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5750-001",
+     "course_id": "CS 5750",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5750-601",
+     "course_id": "CS 5750",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5777",
+   "title": "Principles of Large-Scale Machine Learning Systems",
+   "description": "An introduction to the mathematical and algorithms design principles and tradeoffs that underlie large-scale machine learning on big training sets. Topics include: stochastic gradient descent and other scalable optimization methods, mini-batch training, accelerated methods, adaptive learning rates, parallel and distributed training, and quantization and model compression.",
+   "cross_listings": [
+    "CS 4787"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "CS 3780 or CS 5780; CS 2110; or equivalents.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5777-001",
+     "course_id": "CS 5777",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "19:30:00",
+       "end": "20:45:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5780",
+   "title": "Introduction to Machine Learning",
+   "description": "The course provides an introduction to machine learning, focusing on supervised learning and its theoretical foundations. Topics include: regularized linear models, boosting, kernels, deep networks, generative models, online learning, and ethical questions arising in ML applications.",
+   "cross_listings": [
+    "CS 3780"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "background equivalent to: CS 2800; STSCI 3080 or ECON 3130 or MATH 4710 or ENGRD 2700; MATH 2940; MATH 1920; CS 2110.",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: Computer Science (CS) Master of Engineering (M.Eng.) students.",
+   "forbidden_overlaps": [
+    "CS 3780",
+    "ECE 3200",
+    "ECE 5420",
+    "ORIE 3741",
+    "ORIE 5741",
+    "STSCI 3740",
+    "STSCI 5740"
+   ],
+   "sections": [
+    {
+     "section_id": "CS 5780-001",
+     "course_id": "CS 5780",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5780-601",
+     "course_id": "CS 5780",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5789",
+   "title": "Introduction to Reinforcement Learning",
+   "description": "Reinforcement Learning is one of the most popular paradigms for modelling interactive learning and sequential decision making in dynamical environments. This course introduces the basics of Reinforcement Learning and Markov Decision Process. The course will cover algorithms for planning and learning in Markov Decision Processes. We will discuss potential applications of Reinforcement Learning and their implications. We will study and implement classic Reinforcement Learning algorithms.",
+   "cross_listings": [
+    "CS 4789"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "Recommended prerequisites: CS 5780 or equivalent.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5789-001",
+     "course_id": "CS 5789",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5814",
+   "title": "Introduction to Computational Complexity",
+   "description": "Explores the power and limitations of efficient computation. Understanding how the notion of efficient computation changes with respect to resources such as time, space, randomness, advice, and interaction. Concrete computational models that we will study will include Turing machines, Boolean circuits, Decision trees, and Branching Programs. Advanced topics may include error-correcting codes, probabilistic checkable proofs, and circuit lower bounds.",
+   "cross_listings": [
+    "CS 4814"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "background equivalent to: CS 4820.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5814-001",
+     "course_id": "CS 5814",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5820",
+   "title": "Analysis of Algorithms",
+   "description": "The course develops techniques used in the design and analysis of algorithms, with an emphasis on problems arising in computing applications. Example applications are drawn from systems and networks, artificial intelligence, computer vision, data mining, and computational biology. This course covers four major algorithm design techniques (greedy algorithms, divide-and-conquer, dynamic programming, and network flow), undecidability and NP-completeness and its application for cryptography, and algorithmic techniques for intractable problems (such as identification of structured special cases, approximation algorithms, local search heuristics, and online algorithms).",
+   "cross_listings": [
+    "CS 4820"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "Primarily for: Computer Science Master of Engineering students during pre-enrollment; remaining seats open to other students during the add period.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5820-001",
+     "course_id": "CS 5820",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed",
+        "Fri"
+       ],
+       "start": "09:05:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5820-201",
+     "course_id": "CS 5820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5820-202",
+     "course_id": "CS 5820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5820-203",
+     "course_id": "CS 5820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5820-204",
+     "course_id": "CS 5820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5820-207",
+     "course_id": "CS 5820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5820-208",
+     "course_id": "CS 5820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5820-209",
+     "course_id": "CS 5820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5820-210",
+     "course_id": "CS 5820",
+     "component": "DIS",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5998",
+   "title": "Master of Engineering Internship",
+   "description": "Off-campus internship with industry in which a student gains knowledge and experience in the field of computer science.",
+   "cross_listings": [],
+   "credits_min": 0.25,
+   "credits_max": 0.25,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: Computer Science Master of Engineering (MEng) students.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5998-601",
+     "course_id": "CS 5998",
+     "component": "IND",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5998-602",
+     "course_id": "CS 5998",
+     "component": "IND",
+     "enroll_group": 2,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 5999",
+   "title": "Master of Engineering Project",
+   "description": "Independent or group project under the direction of a CS field member or researcher. Projects involve the development of a computer science application (software or hardware) useful in exploring and/or solving an engineering problem with a computer science focus.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 6.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: Computer Science Master of Engineering (MEng) students.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 5999-601",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601D",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 2,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601E",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 3,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601G",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 4,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601H",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 5,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601I",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 6,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601K",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 7,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601L",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 8,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601N",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 9,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601P",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 10,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601R",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 11,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601S",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 12,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601U",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 13,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601W",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 14,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601X",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 15,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601Y",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 16,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-601Z",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 17,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 18,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602B",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 19,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602C",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 20,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602E",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 21,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602F",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 22,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602G",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 23,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602H",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 24,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602I",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 25,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602J",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 26,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602K",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 27,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602L",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 28,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602M",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 29,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602N",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 30,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602O",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 31,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602P",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 32,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602Q",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 33,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602U",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 34,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602V",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 35,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602W",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 36,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602X",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 37,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-602Y",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 38,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-603A",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 39,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-603D",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 40,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-603E",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 41,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-603F",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 42,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-603H",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 43,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-603J",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 44,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-606",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 45,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-607",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 46,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-608",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 47,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-609",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 48,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-610",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 49,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-611",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 50,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-612",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 51,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-614",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 52,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-616",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 53,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-617",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 54,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-618",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 55,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-619",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 56,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-621",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 57,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-622",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 58,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-623",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 59,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-624",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 60,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-625",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 61,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-628",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 62,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-629",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 63,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-630",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 64,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-631",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 65,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-632",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 66,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-633",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 67,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-634",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 68,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-635",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 69,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-636",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 70,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-637",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 71,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-638",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 72,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-639",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 73,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-641",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 74,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-642",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 75,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-644",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 76,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-646",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 77,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-647",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 78,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-648",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 79,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-649",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 80,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-650",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 81,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-651",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 82,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-652",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 83,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-654",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 84,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-657",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 85,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-659",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 86,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-660",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 87,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-661",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 88,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-662",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 89,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-663",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 90,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-664",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 91,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-665",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 92,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-666",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 93,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-667",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 94,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-669",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 95,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-670",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 96,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-671",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 97,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-672",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 98,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-673",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 99,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-674",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 100,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-675",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 101,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-676",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 102,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-677",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 103,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-680",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 104,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-682",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 105,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-684",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 106,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-685",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 107,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-686",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 108,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-687",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 109,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-688",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 110,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-689",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 111,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-690",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 112,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-691",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 113,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-692",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 114,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-693",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 115,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-694",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 116,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 5999-695",
+     "course_id": "CS 5999",
+     "component": "IND",
+     "enroll_group": 117,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 6006",
+   "title": "Succeeding in the Graduate Environment",
+   "description": "This is an onboarding course that first-year PhD students in Computer Science are required to attend during their first semester at Cornell. This course seeks to more formally present some of the hidden curriculum that is so often the marker of success in graduate school. Topics will include: your health, wellness, and finances; selecting an advisor and research direction; applying for grants and fellowships; giving a professional talk; setting and managing expectations; choices and consequences in computing.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 1.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: Computer Science Doctor of Philosophy (PhD) students.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 6006-001",
+     "course_id": "CS 6006",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "12:20:00",
+       "end": "13:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 6117",
+   "title": "Category Theory for Computer Scientists",
+   "description": "An introduction to category theory, with a focus on material with established applications to computer science and programming languages, in particular. The course emphasizes developing comfort with abstraction and instantiation.",
+   "cross_listings": [],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "background equivalent to: CS 3110.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 6117-001",
+     "course_id": "CS 6117",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 6158",
+   "title": "Software Engineering in the Era of Machine Learning",
+   "description": "Recent advances in Machine Learning have led to remarkable results in natural language processing, video generation, code generation, etc. On one hand, Machine Learning enables solving challenging software engineering problems through data-driven techniques. On the other hand, Machine Learning systems present novel software engineering challenges that traditional methods cannot handle. This course will explore research in this important intersection of software engineering and machine learning. Topics that will be covered include 1) foundational software engineering concepts, such as testing, debugging, and program analysis, 2) software engineering techniques for improving the quality of machine learning systems, and 3) the use of machine-learning techniques (including Large Language Models) to improve software engineering.",
+   "cross_listings": [],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "CS 3110 or CS 4120 or CS 5154; CS 3780 or CS 4740 or CS 4782; or equivalents.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 6158-001",
+     "course_id": "CS 6158",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 6172",
+   "title": "Program Synthesis",
+   "description": "An introduction to program synthesis: the problem of automatically generating programs from specifications of their desired behavior. Program synthesis draws on the fields of programming languages and artificial intelligence with the aim of helping to improve software engineering by automatically generating code; help expand the usability of computers by allowing non-coders to harness the power of programming languages; and help us build more interpretable, symbolic AI systems that can write new code. Covers classic areas such as programming-by-example, constraint-based synthesis using SMT solvers, type-directed program synthesis, and inductive logic programming. Covers recent developments in mixed discrete/continuous and neural/symbolic program synthesis. Covers deep learning methods for building efficient, scalable program synthesizers.",
+   "cross_listings": [],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "CS 3110; CS 3700; CS 3780 or CS 5780; or permission of instructor.",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: Doctor of Philosophy (PhD) students.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 6172-001",
+     "course_id": "CS 6172",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "08:40:00",
+       "end": "09:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 6220",
+   "title": "Data-Sparse Matrix Computations",
+   "description": "Matrices and linear systems can be data-sparse in a wide variety of ways, and we can often leverage such underlying structure to perform matrix computations efficiently. This course will discuss several varieties of structured problems and associated algorithms. Example topics include randomized algorithms for numerical linear algebra, Krylov subspace methods, sparse recovery, and assorted matrix factorizations. Students must have a strong background in linear algebra, programming experience, and prior exposure to numerical methods.",
+   "cross_listings": [],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 6220-001",
+     "course_id": "CS 6220",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 6672",
+   "title": "3D Vision",
+   "description": "The ability to infer, model, and utilize 3D information from perceptual input is crucial to various intelligent systems (e.g., self-driving vehicles, mobile robots) and AI tasks (e.g., 2D image/3D asset generation, robot manipulation). The course will investigate the fundamentals and the latest advances in 3D vision as well as their applications in different fields. The topics include image formation, multi-view geometry, (neural) 3D representations, learning-based 3D algorithms, neural rendering, generative models, etc. The course will feature a mixture of lectures, paper presentations (both classic and modern), and a group final project. The students will play around various algorithms and models and improve or propose a creative use of them.",
+   "cross_listings": [],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "background equivalent to: CS 2110; CS 2800; CS 4670; MATH 1920; MATH 2940.",
+   "coreq_text": "",
+   "enrollment_note": "Primarily for: Doctor of Philosophy (PhD) students.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 6672-001",
+     "course_id": "CS 6672",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "08:30:00",
+       "end": "11:00:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 6703",
+   "title": "AI for Science",
+   "description": "This is a studio style course that emphasizes collaborative learning. It leverages the AI for Science Schmidt postdoc fellowship program and other programs. Schmidt postdoc fellows will present their research and progress. We will discuss background literature, related research, and possible research directions in class. Throughout the semester, students will learn various AI research methodologies, including AI/ML code, packages, and software, and engage in discussions on current advancements and applications of AI in science and engineering.",
+   "cross_listings": [],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: graduate and professional students.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 6703-001",
+     "course_id": "CS 6703",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "14:00:00",
+       "end": "16:30:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 6758",
+   "title": "Deep Learning for Robotics",
+   "description": "Deep learning has become a pivotal force in recent robotics research advancements, from estimating the state of the world to solving complex long-horizon tasks. The new paradigm shifts from traditional feature and model engineering to learning task-relevant representations from raw data. This is fueled by increasingly more affordable hardware and diverse data sources from which algorithms may learn from. This graduate-level course examines how deep learning approaches have been applied to robotics problems, including various topics of robot perception and control. We will also discuss the recent trend of large-scale representation learning and foundation models for robotics.",
+   "cross_listings": [],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 6758-001",
+     "course_id": "CS 6758",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 6758-601",
+     "course_id": "CS 6758",
+     "component": "PRJ",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 6786",
+   "title": "Probabilistic Machine Learning for Scientific Discovery",
+   "description": "As machine learning is increasingly applied in science and engineering, there is a growing need for methods that can model complex data assumptions, quantify uncertainty, and make reliable predictions and decisions. This course covers foundational and recent developments in probabilistic machine learning, including generative modeling, uncertainty quantification, sampling, and optimization. We will also survey research papers and their applications to scientific domains, such as chemistry and physics. The course culminates in a research project inspired by a scientific application of probabilistic machine learning.",
+   "cross_listings": [],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "CS 1110 or CS 1112 and CS 3780 or CS 5780 or equivalent and STSCI 3080 or equivalent.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 6786-001",
+     "course_id": "CS 6786",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 6802",
+   "title": "Lattices: Geometry, Cryptography, and Algorithms",
+   "description": "A mathematically rigorous course on lattices. Lattices are periodic sets of vectors in high-dimensional space. They play a central role in modern cryptography, and they arise naturally in the study of high-dimensional geometry (e.g., sphere packings). We will study lattices as both geometric and computational objects. Topics include Minkowski's celebrated theorem, the famous LLL algorithm for finding relatively short lattice vectors, Fourier-analytic methods, basic cryptographic constructions, and modern algorithms for finding shortest lattice vectors. We may also see connections to algebraic number theory.",
+   "cross_listings": [
+    "MATH 6302"
+   ],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "background equivalent to: MATH 4310.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 6802-001",
+     "course_id": "CS 6802",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 6814",
+   "title": "Probabilistic Proofs",
+   "description": "This course offers a graduate-level introduction to the theory of probabilistic proof systems. The area has deep connections to many aspects of theoretical computer science, including complexity theory and hardness of approximation, coding theory, cryptography and quantum computing. Topics covered will include the PCP theorem, interactive proofs, zero knowledge, succinct arguments, and quantum proof systems.",
+   "cross_listings": [],
+   "credits_min": 3.0,
+   "credits_max": 3.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 6814-001",
+     "course_id": "CS 6814",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue",
+        "Thu"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 6850",
+   "title": "The Structure of Information Networks",
+   "description": "Information networks such as the World Wide Web are characterized by the interplay between heterogeneous content and a complex underlying link structure. This course covers recent research on algorithms for analyzing such networks and models that abstract their basic properties. Topics include combinatorial and probabilistic techniques for link analysis, centralized and decentralized search algorithms, generative models for networks, and connections with work in the areas of social networks and citation analysis.",
+   "cross_listings": [
+    "INFO 6850"
+   ],
+   "credits_min": 4.0,
+   "credits_max": 4.0,
+   "prereq_text": "background equivalent to: CS 4820.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 6850-001",
+     "course_id": "CS 6850",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon",
+        "Wed"
+       ],
+       "start": "10:10:00",
+       "end": "11:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 7090",
+   "title": "Computer Science Colloquium",
+   "description": "Weekly meeting for the discussion and study of important topics in the field.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 1.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 7090-001",
+     "course_id": "CS 7090",
+     "component": "LEC",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Thu"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 7190",
+   "title": "Seminar in Programming Languages",
+   "description": "The Programming Languages Discussion Group meets weekly to discuss papers in the area of programming languages, program analysis, and compilers. The goal is to encourage interactions and discussions between students, researchers, and faculty with interests in this area. The seminar is open to everybody interested in languages and compilers. First-year and second-year students are especially encouraged to participate.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 1.0,
+   "prereq_text": "CS 6110 or permission of instructor.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 7190-101",
+     "course_id": "CS 7190",
+     "component": "SEM",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "15:35:00",
+       "end": "16:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 7290",
+   "title": "Seminar on Scientific Computing and Numerics",
+   "description": "Talks on various methods in scientific computing, the analysis of their convergence properties and computational efficiency, and their adaptation to specific applications.",
+   "cross_listings": [
+    "MATH 7290"
+   ],
+   "credits_min": 1.0,
+   "credits_max": 1.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 7290-101",
+     "course_id": "CS 7290",
+     "component": "SEM",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 7490",
+   "title": "Systems Research Seminar",
+   "description": "The Systems Research Seminar discusses recent, interesting papers in the systems area, broadly defined to span operating systems, distributed systems, networking, architecture, databases, security, and programming languages. The goal is to foster technical discussions among the Cornell systems research community.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 1.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: Doctor of Philosophy (PhD) students; others by permission of instructor.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 7490-101",
+     "course_id": "CS 7490",
+     "component": "SEM",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "11:40:00",
+       "end": "12:55:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 7542",
+   "title": "Life at Scale: Parallel and High-Performance Computing for Genomics",
+   "description": "Topics include scalable algorithms for sequence alignment, genome assembly, pangenomics, population genetics, and more, with an emphasis on irregular computation, graph analytics, sparse methods, and hardware acceleration.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 1.0,
+   "prereq_text": "CS 3410.",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 7542-101",
+     "course_id": "CS 7542",
+     "component": "SEM",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Tue"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 7690",
+   "title": "Computer Graphics and Vision Seminar",
+   "description": "The Graphics/Vision Research Seminar discusses recent research in the areas of computer graphics and computer vision. The goal is to foster technical discussions and collaboration among the Cornell graphics and vision research community.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 1.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 7690-101",
+     "course_id": "CS 7690",
+     "component": "SEM",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "14:55:00",
+       "end": "16:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 7790",
+   "title": "Seminar in Artificial Intelligence",
+   "description": "The AI seminar will meet weekly for lectures by graduate students, faculty, and researchers emphasizing work-in-progress and recent results in AI research.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 1.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 7790-101",
+     "course_id": "CS 7790",
+     "component": "SEM",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "12:20:00",
+       "end": "13:10:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 7794",
+   "title": "Seminar in Natural Language Understanding",
+   "description": "This course, the NLP seminar, is a weekly meeting for people currently or soon to be actively doing research in NLP. (Students simply looking to learn more about NLP should not enroll, but should take one of our lecture courses instead.) One participant leads discussion each week, either of a recently published paper or of their own work in progress.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 1.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "Enrollment limited to: Doctor of Philosophy (PhD) and Master of Science (MS) students.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 7794-101",
+     "course_id": "CS 7794",
+     "component": "SEM",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Fri"
+       ],
+       "start": "13:25:00",
+       "end": "14:15:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 7796",
+   "title": "Robotics Seminar",
+   "description": "Informal seminar in which current topics in robotics are discussed.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 1.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "Primarily for: students actively involved in robotics research.",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 7796-101",
+     "course_id": "CS 7796",
+     "component": "SEM",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Wed"
+       ],
+       "start": "13:25:00",
+       "end": "14:40:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 7890",
+   "title": "Seminar in Theory of Algorithms and Computing",
+   "description": "The theory seminar will meet weekly for lectures by graduate students, faculty, and researchers emphasizing work-in-progress and recent results related to theory of computing.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 1.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 7890-101",
+     "course_id": "CS 7890",
+     "component": "SEM",
+     "enroll_group": 1,
+     "meetings": [
+      {
+       "days": [
+        "Mon"
+       ],
+       "start": "15:35:00",
+       "end": "16:25:00"
+      }
+     ],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "course_id": "CS 7999",
+   "title": "Independent Research",
+   "description": "Independent research for CS PhD students who have not yet passed their A-exam.",
+   "cross_listings": [],
+   "credits_min": 1.0,
+   "credits_max": 12.0,
+   "prereq_text": "",
+   "coreq_text": "",
+   "enrollment_note": "",
+   "forbidden_overlaps": [],
+   "sections": [
+    {
+     "section_id": "CS 7999-601",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 1,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601A",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 2,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601B",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 3,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601C",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 4,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601D",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 5,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601E",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 6,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601F",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 7,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601G",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 8,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-619",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 9,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-610",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 10,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601K",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 12,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601L",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 13,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601M",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 14,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601N",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 15,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601O",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 16,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601P",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 17,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-626",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 18,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601R",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 19,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601S",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 20,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601U",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 22,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601V",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 23,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-637",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 24,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601X",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 25,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601Y",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 26,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-601Z",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 27,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-602",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 28,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-602A",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 29,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-640",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 31,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-603",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 32,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-604",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 34,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-605",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 36,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-606",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 38,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-607",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 40,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-608",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 42,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-609",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 44,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-645",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 45,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-642",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 46,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-611",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 48,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-612",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 50,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-613",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 52,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-614",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 54,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-615",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 56,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-616",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 58,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-617",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 59,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-618",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 60,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-662",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 61,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-620",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 62,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-676",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 63,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-622",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 64,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-623",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 65,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-624",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 66,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-625",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 67,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-627",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 69,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-628",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 70,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-629",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 71,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-630",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 72,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-631",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 73,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-632",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 74,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-633",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 75,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-634",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 76,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-635",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 77,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-636",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 78,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-695",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 79,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-638",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 80,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-641",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 81,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-643",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 82,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-644",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 83,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-646",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 84,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-647",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 85,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-648",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 86,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-649",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 87,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-650",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 88,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-651",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 89,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-652",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 90,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-653",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 91,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-654",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 92,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-655",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 93,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-656",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 94,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-657",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 95,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-658",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 96,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-659",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 97,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-660",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 98,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-661",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 99,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-663",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 100,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-664",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 101,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-665",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 102,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-666",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 103,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-667",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 104,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-668",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 105,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-670",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 106,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-671",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 107,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-672",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 108,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-673",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 109,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-674",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 110,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-675",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 111,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-677",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 112,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-678",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 113,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-679",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 114,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-680",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 115,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-681",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 116,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-682",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 117,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-683",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 118,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-684",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 119,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-685",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 120,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-686",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 121,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-687",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 122,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-688",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 123,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-689",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 124,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-690",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 125,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-691",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 126,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-692",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 127,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-693",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 128,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-694",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 129,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-696",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 130,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-697",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 131,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-698",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 132,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    },
+    {
+     "section_id": "CS 7999-699",
+     "course_id": "CS 7999",
+     "component": "IND",
+     "enroll_group": 133,
+     "meetings": [],
+     "start_date": "2026-08-24",
+     "end_date": "2026-12-07"
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "course": "CS 5112",
+   "reason": "no section in Ithaca"
+  },
+  {
+   "course": "CS 5342",
+   "reason": "no section in Ithaca"
+  },
+  {
+   "course": "CS 5424",
+   "reason": "no section in Ithaca"
+  },
+  {
+   "course": "CS 5650",
+   "reason": "no section in Ithaca"
+  },
+  {
+   "course": "CS 5682",
+   "reason": "no section in Ithaca"
+  },
+  {
+   "course": "CS 5727",
+   "reason": "no section in Ithaca"
+  },
+  {
+   "course": "CS 5754",
+   "reason": "no section in Ithaca"
+  },
+  {
+   "course": "CS 5785",
+   "reason": "no section in Ithaca"
+  },
+  {
+   "course": "CS 5787",
+   "reason": "no section in Ithaca"
+  },
+  {
+   "course": "CS 5854",
+   "reason": "no section in Ithaca"
+  }
+ ]
+}

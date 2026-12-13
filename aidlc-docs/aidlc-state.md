@@ -4,13 +4,13 @@
 - **Project Name**: CoursePilot
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-24T11:35:03Z
-- **Current Stage**: CONSTRUCTION, U1 Course Ingestion, Tier 1 code generation
+- **Current Stage**: CONSTRUCTION, U2 Eligibility and Solver, Tier 1 design
 
 ## Workspace State
 - **Existing Code**: Yes, since 2026-12-10 (`app/`, `tests/`): U3 and the U0 pieces it needs
 - **Programming Languages**: Python 3.12, SQL (PostgreSQL migrations)
 - **Build System**: uv with `pyproject.toml` (hatchling) and `uv.lock`. Docker Compose for the app and database
-- **Project Structure**: One Python package, `app/` (agents, db, models, tools, ui, router, service, startup), with `tests/`. The chat page is a placeholder. Ingestion is not built yet
+- **Project Structure**: One Python package, `app/` (agents, db, models, tools, ui, router, service, startup), with `tests/`. The chat page is a placeholder. Course ingestion (`app/ingest/`) is built, with real FA26 CS data in `data/`
 - **Reverse Engineering Needed**: No
 - **Workspace Root**: /Users/arjun/Documents/Cornell/FA26/INFO 5940
 
@@ -33,9 +33,9 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Last Completed**: U1 Tier 1 design approved by the team (2026-12-13). U0 is merged into `main`
+- **Last Completed**: U1 code review approved by the team (2026-12-13). U0 and U1 are merged into `main`
 - **Next Stage**: U1, U2, the rest of U3, then U4, Tier 1 only, with three gates per unit. U5 and Build and Test come after. The U3 code review gate is still open (Saifei)
-- **Status**: Resumed 2026-12-13 by the DATA owner to complete Tier 1 of U0 to U3. Three gates per unit: design, code plan, code review. Every approval is a team decision, and U0 needs at least one other reviewer. Requirement categories are deferred (DEC-28). The 5 requirements impact prompts are answered and applied (DEC-29 to DEC-31). Questions 7 to 10 are answered and applied (DEC-33 to DEC-36). Demo script update is pending real ingestion data
+- **Status**: Resumed 2026-12-13 by the DATA owner to complete Tier 1 of U0 to U3. Three gates per unit: design, code plan, code review. Every approval is a team decision, and U0 needs at least one other reviewer. Requirement categories are deferred (DEC-28). The 5 requirements impact prompts are answered and applied (DEC-29 to DEC-31). Questions 7 to 10 are answered and applied (DEC-33 to DEC-36). The demo script uses checked FA26 data, except the exact schedules, which wait for the real solver
 
 ## Stage Progress
 ### 🔵 INCEPTION PHASE
@@ -64,7 +64,7 @@ Each coding-agent session reads this table first. Updates follow the one-at-a-ti
 | Unit | Owner | Pass | Functional Design | NFR Requirements | NFR Design | Code Generation | Status |
 |---|---|---|---|---|---|---|---|
 | U0 Foundation | All (one integrator) | Tier 1 | Minimal (approved) | Project-wide (approved) | Yes (approved) | Approved | Complete |
-| U1 Course Ingestion | DATA (+UX wk 1) | Tier 1 | Yes (approved) | — | Yes (approved) | Yes | Code generation plan approved, code in progress. Branch `u1/ingestion` |
+| U1 Course Ingestion | DATA (+UX wk 1) | Tier 1 | Yes (approved) | — | Yes (approved) | Approved | Complete. Real FA26 CS data in `data/` |
 | U1 Course Ingestion | DATA | Tier 2 | Update | — | Update | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
 | U2 Eligibility and Solver | DATA | Tier 1 | Yes | — | Skip | Yes | Not started |
 | U2 Eligibility and Solver | DATA | Tier 2 | Update | — | Skip | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |

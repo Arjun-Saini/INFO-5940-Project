@@ -11,7 +11,7 @@
 | ING-05 | A section's dates are its earliest start and latest end. Meetings at the same time are merged into one with all their days. This can overstate when a section meets, never understate it | CS 2850 meets in three date ranges |
 | ING-06 | A section with no set time has no meetings. It is still a section | 300 such sections in FA26 |
 | ING-07 | A course's credits are the lowest minimum and highest maximum across its enrollment groups | FR-ING-02 |
-| ING-08 | Only sections in Ithaca are kept. A course with none left is skipped and reported | DEC-33 |
+| ING-08 | Only sections in Ithaca are kept. An enrollment group with a section anywhere else is dropped whole, so a discussion is never left without its lecture. A course with none left is skipped and reported | DEC-33 |
 | ING-09 | Enrollment limits are saved as written and shown as a note. They do not change eligibility | DEC-34 |
 | ING-10 | The courses in the forbidden overlap field are saved. The course itself is left out | DEC-35 |
 
@@ -44,4 +44,5 @@
 | ING-17 | For tags, the vocabulary is part of the input | FR-ING-04 |
 | ING-18 | Tags outside `TOPIC_TAGS` are never stored. A repeated tag keeps its highest score | FR-ING-04 |
 | ING-19 | A tag scored below the threshold is kept and marked uncertain | FR-ING-09 |
-| ING-20 | A failed model call is never saved as a result | FR-ING-10 |
+| ING-20 | If the model's rule is invalid twice, "no valid rule" is saved as its answer, and check (e) fails. A call that never finished (Ollama stopped or timed out) is not saved. Invalid tags are not saved either, because an empty list would look like "no tags fit" | FR-ING-10 |
+| ING-21 | The other checks still run when there is no valid rule, so the reason names the wording, such as "permission of instructor" | US-04 |

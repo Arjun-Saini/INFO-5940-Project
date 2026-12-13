@@ -65,7 +65,7 @@ tests/          # unit and integration tests
   - `db`: PostgreSQL 16 with the `pgvector` extension and a named volume so data persists between runs.
   - `app`: the Streamlit app, the agents, the Python tools, the OR-Tools solver, and the local embedding model, in one container. It is served at `http://localhost:8501`, bound to `localhost` only.
 - The `app` container reaches Ollama on the host at `http://host.docker.internal:11434`. Docker Compose sets this as `OLLAMA_HOST` for the container, overriding `.env`, because that address does not resolve on the host itself. Commands run on the host, such as ingestion, use `OLLAMA_HOST=http://localhost:11434` from `.env`. This works out of the box on macOS and Windows (Docker Desktop). On Linux, the `app` service adds `extra_hosts: ["host.docker.internal:host-gateway"]`, and the Ollama server is started with `OLLAMA_HOST=172.17.0.1` (the Docker bridge address) so containers can reach it without exposing it to the wider network. Alternatively, Linux teammates can run the app natively with `uv run streamlit run app/ui/chat.py` against Ollama on `localhost`.
-- **Ingestion** (`uv run python -m app.ingest --term FA26 --subjects CS,MATH`) runs once per term, needs internet, and requires Ollama. It pulls the term from the Class Roster API through the `CourseSource` adapter, saves the raw export in `data/` without instructor names or NetIDs, and derives prerequisite rules, topic tags, workload signals, and requirement categories with the agent model (temperature 0, Pydantic-validated, cached by a hash of the input text and model name). No step needs hand-curated data. Supporting another term or institution means changing `COURSE_TERM` and `SUBJECTS` in `.env`, or adding a `CourseSource` adapter, and re-running ingestion.
+- **Ingestion** (`uv run python -m app.ingest --term FA26 --subjects CS`) runs once per term, needs internet, and requires Ollama. It pulls the term from the Class Roster API through the `CourseSource` adapter, saves the raw export in `data/` without instructor names or NetIDs, and derives prerequisite rules, topic tags, workload signals, and requirement categories with the agent model (temperature 0, Pydantic-validated, cached by a hash of the input text and model name). No step needs hand-curated data. Supporting another term or institution means changing `COURSE_TERM` and `SUBJECTS` in `.env`, or adding a `CourseSource` adapter, and re-running ingestion.
 - A seed script runs on first start and loads the cached export and ingestion outputs into Postgres. It is idempotent, so rerunning it never duplicates rows.
 - The app does not call Class Roster at runtime during the demo.
 - **Internet is needed only for setup and ingestion** (installing Ollama, pulling models, building the Docker image, and running ingestion once per term). Once those are done, the demo needs no internet connection and sends no data to any third party.
@@ -92,7 +92,7 @@ AGENT_MODEL=qwen3:8b
 ROUTER_MODEL=llama3.2:3b
 OLLAMA_NUM_CTX=8192
 COURSE_TERM=FA26   # not TERM, which every shell already sets
-SUBJECTS=CS,MATH
+SUBJECTS=CS   # Tier 1. Adding MATH is Tier 2
 TODAY_OVERRIDE=2026-10-14   # optional; unset means the real date in America/New_York
 REQUIREMENTS_DOC=data/requirements/cs-major-checklist.pdf   # unused for now: requirement categories are deferred (DEC-28)
 TOPIC_TAGS=ml,ai,systems,theory,security,graphics,hci,pl,data

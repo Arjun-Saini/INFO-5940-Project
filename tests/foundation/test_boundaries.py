@@ -150,3 +150,14 @@ def test_the_running_app_does_not_import_ingestion():  # R7, once U1 adds it
     for name in outside:
         used = {i for i in imports(FILES[name]) if i.startswith("app.ingest.")}
         assert all(i.startswith(allowed) for i in used), name
+
+
+def test_the_seed_never_reaches_the_model_prompts_or_the_web_adapter():
+    reached, queue = set(), ["app.ingest.seed"]
+    while queue:
+        name = queue.pop()
+        if name in FILES and name not in reached:
+            reached.add(name)
+            queue += imports(FILES[name])
+    assert "app.ingest.trust_gate" in reached
+    assert not reached & {"app.ingest.derive", "app.ingest.sources.class_roster", "app.llm"}

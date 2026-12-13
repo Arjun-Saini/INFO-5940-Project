@@ -9,7 +9,7 @@ Existing models are reused: `Course`, `Section`, `Meeting`, `TopicTag`, `PrereqR
 | `CatalogCourse` | `course_id`, `title`, `description`, `cross_listings`, `credits_min`, `credits_max`, `prereq_text?`, `coreq_text?`, `sections`, `enrollment_note`, `forbidden_overlaps` | What any source adapter returns. Same limits as `Course` |
 | `CatalogExport` | `term`, `source`, `fetched_at`, `courses`, `skipped` (course and reason) | Saved as `data/catalog/<term>.json` |
 | `DraftRule` | `op`, `course?`, `children` | The model's answer, before the strict `PrereqRule` checks. A group of one is replaced by its child |
-| `RuleDraft` | `source_text`, `rule`, `score` | The saved payload for a rule |
+| `RuleDraft` | `source_text`, `rule?`, `score?` | The saved payload for a rule. Both are empty if the model gave no valid rule |
 | `TagDraft` | `source_text`, `tags` (tag, score, justification) | The saved payload for tags |
 | `CourseDerivations` | `prereq?`, `tags?`, each a `DerivedRecordEnvelope` | One per course |
 | `DerivedFile` | `term`, `courses` (course ID to `CourseDerivations`) | Saved as `data/derived/<term>.json` |

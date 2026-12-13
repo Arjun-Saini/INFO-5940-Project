@@ -1,12 +1,7 @@
-"""The repositories against real Postgres, in a throwaway schema (NFR-TEST-03).
-
-Set TEST_DATABASE_URL to run these. The server needs the pgvector extension: the README shows how
-to start one in Docker.
-"""
+"""The repositories against real Postgres, in a throwaway schema (NFR-TEST-03)."""
 
 from __future__ import annotations
 
-import os
 import uuid
 from datetime import date
 
@@ -23,50 +18,12 @@ from app.state import SessionState, load_state, save_state
 from app.tracing import Trace, record_trace
 from tests.fakes import session
 from tests.fakes.catalog import all_courses, all_prereqs
-
-URL = os.environ.get("TEST_DATABASE_URL")
-pytestmark = [
-    pytest.mark.db,
-    pytest.mark.skipif(not URL, reason="TEST_DATABASE_URL is not set"),
-]
+from tests.postgres import URL, database, pytestmark  # noqa: F401
 
 
 def load_catalog(term="FA26"):
     with get_conn() as conn:
-        for c in all_courses().values():
-            conn.execute(
-                "INSERT INTO courses (term, course_id, title, description, cross_listings, "
-                "credits_min, credits_max, prereq_text) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
-                (term, c.course_id, c.title, c.description, c.cross_listings, c.credits_min,
-                 c.credits_max, c.prereq_text),
-            )  # fmt: skip
-            for s in c.sections:
-                meetings = Jsonb([m.model_dump(mode="json") for m in s.meetings])
-                conn.execute(
-                    "INSERT INTO sections VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
-                    (term, s.section_id, s.course_id, s.component, meetings, s.start_date,
-                     s.end_date, s.enroll_group),
-                )  # fmt: skip
-            for t in c.topic_tags:
-                conn.execute(
-                    "INSERT INTO topic_tags VALUES (%s,%s,%s,%s,%s,%s)",
-                    (term, c.course_id, t.tag, t.confidence, t.justification, t.uncertain),
-                )
-
-
-@pytest.fixture(autouse=True)
-def database(monkeypatch):
-    schema = f"test_{uuid.uuid4().hex[:12]}"
-    with psycopg.connect(URL, autocommit=True) as conn:
-        conn.execute(f"CREATE SCHEMA {schema}")
-        joiner = "&" if "?" in URL else "?"
-        monkeypatch.setenv(
-            "DATABASE_URL", f"{URL}{joiner}options=-csearch_path%3D{schema}%2Cpublic"
-        )
-        get_settings.cache_clear()
-        migrate.run()
-        yield
-        conn.execute(f"DROP SCHEMA {schema} CASCADE")
+        courses_repo.replace_term(conn, term, all_courses().values())
 
 
 def ids(courses):
@@ -157,7 +114,7 @@ def test_traces_are_stored():
 # --- Tables added in 0002
 
 
-def test_0002_applies_to_a_database_that_already_has_data(monkeypatch, tmp_path):
+def test_later_migrations_apply_to_a_database_that_already_has_data(monkeypatch, tmp_path):
     with psycopg.connect(URL, autocommit=True) as conn:
         schema = f"test_{uuid.uuid4().hex[:12]}"
         conn.execute(f"CREATE SCHEMA {schema}")
@@ -178,20 +135,14 @@ def test_0002_applies_to_a_database_that_already_has_data(monkeypatch, tmp_path)
                 "VALUES ('FA26', 'CS 1110-001', 'CS 1110', 'LEC')"
             )
         monkeypatch.setattr(migrate, "MIGRATIONS", real)
-        assert migrate.run() == ["0002_catalog_and_materials"]
+        assert migrate.run() == ["0002_catalog_and_materials", "0101_catalog_notes"]
         assert courses_repo.get_course("CS 1110").sections[0].enroll_group == 1
         conn.execute(f"DROP SCHEMA {schema} CASCADE")
 
 
 def save_prereq(record: PrereqRecord, term="FA26") -> None:
-    rule = Jsonb(record.rule.model_dump(mode="json")) if record.rule else None
     with get_conn() as conn:
-        conn.execute(
-            "INSERT INTO prereq_records (term, course_id, status, rule, source_text, "
-            "model_score, failed_checks) VALUES (%s,%s,%s,%s,%s,%s,%s)",
-            (term, record.course_id, record.status, rule, record.source_text,
-             record.model_score, record.failed_checks),
-        )  # fmt: skip
+        derived_repo.save_prereqs(conn, term, [(record, None)])
 
 
 def test_prerequisite_records_come_back_exactly_as_stored():

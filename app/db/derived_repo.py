@@ -1,12 +1,15 @@
-"""Reads of what ingestion derived, for the configured term. Ingestion (U1) owns the write side."""
+"""What ingestion derived. Reads are for the configured term."""
 
 from __future__ import annotations
 
 from collections.abc import Iterable
+from typing import Any
+
+from psycopg.types.json import Jsonb
 
 from app.config import get_settings
-from app.db.connection import get_conn
-from app.models.derived import PrereqRecord, RecordStatus, TermInfo
+from app.db.connection import Connection, get_conn
+from app.models.derived import DerivedRecordEnvelope, PrereqRecord, RecordStatus, TermInfo
 
 
 def get_prereqs(course_ids: Iterable[str]) -> dict[str, PrereqRecord]:
@@ -36,3 +39,38 @@ def get_term() -> TermInfo | None:
             (get_settings().course_term,),
         ).fetchone()
     return TermInfo.model_validate(row) if row else None
+
+
+def save_prereqs(
+    conn: Connection,
+    term: str,
+    records: Iterable[tuple[PrereqRecord, DerivedRecordEnvelope[Any] | None]],
+) -> None:
+    """Insert one record per course, each with the model result behind it, if there is one."""
+    with conn.cursor() as cursor:
+        cursor.executemany(
+            "INSERT INTO prereq_records (term, course_id, status, rule, source_text, model_score, "
+            "failed_checks, input_hash, model, prompt_version, derived_at) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+            [
+                (
+                    term, r.course_id, r.status,
+                    Jsonb(r.rule.model_dump(mode="json")) if r.rule else None,
+                    r.source_text, r.model_score, r.failed_checks,
+                    made.input_hash if made else None,
+                    made.model if made else None,
+                    made.prompt_version if made else None,
+                    made.created_at if made else None,
+                )
+                for r, made in records
+            ],
+        )  # fmt: skip
+
+
+def replace_term_info(conn: Connection, term: str, info: TermInfo | None) -> None:
+    conn.execute("DELETE FROM terms WHERE term = %s", (term,))
+    if info:
+        conn.execute(
+            "INSERT INTO terms (term, anchor, anchor_source) VALUES (%s, %s, %s)",
+            (info.term, info.anchor, info.anchor_source),
+        )

@@ -19,7 +19,8 @@ Tier 1: prerequisites and topic tags. Workload signals, resumable-run reporting 
 | One course is invalid | Skip it and count it |
 | More than 10% of courses are invalid | Stop, exit 1, existing files unchanged |
 | Ollama not running, or the model is missing | Stop, exit 1. Results so far are kept, and the next run continues |
-| The model's answer is invalid twice | No saved result. The course is reported, counts as uncertain, and is tried again next run |
+| The model's rule is invalid twice | "No valid rule" is saved. The course is uncertain, and an unchanged rerun does not ask again |
+| The model's tags are invalid twice | Nothing is saved. The course has no tags, is reported, and is tried again next run |
 
 ## 2. Prerequisite status
 
@@ -38,10 +39,10 @@ Reads the and/or structure from the text without the model. It returns a rule, o
 
 1. Collapse spaces and drop the final period.
 2. If the text ends with "; or equivalent(s)" or ", or equivalent(s)", remove it and treat every course as `course_or_equiv`. After a comma, this applies only when the text has one part.
-3. Split into parts at each ";". Also split at ", and" when nothing after it, up to the next ";", contains "or". All parts are joined by **and**.
+3. Split into parts at each ";". A part that is not already a plain list (step 5) is also split at ", and" when nothing after it, up to the next ";", contains "or". All parts are joined by **and**.
 4. In each part, "or equivalent" at the end makes its courses `course_or_equiv`. Not allowed if the part uses "and", or if it is the plural "equivalents" and there are several parts.
-5. What is left must be a list of course codes joined by only "and" or only "or", with optional commas.
-6. Anything else fails: another word, both "and" and "or", a part starting with "or", a comma list with no "and" or "or", brackets, or no course code.
+5. What is left must be a list of course codes joined by only "and" or only "or". A comma may come before "and" or "or". A comma with no word after it is allowed only in an "and" list ("A, B and C").
+6. Anything else fails: another word, both "and" and "or", a part starting with "or", a comma list with no "and" or "or", an "or" list with bare commas ("A, B or C", where the comma may mean "and"), brackets, or no course code.
 
 | Text | Result |
 |---|---|
@@ -61,7 +62,7 @@ A pure function of the rule, the source text, the score and the threshold. It ru
 ## 5. Deriving with the model
 
 - The agent model at temperature 0 with thinking off, through `llm.chat_structured` (one retry).
-- **Rule**: the prompt holds the grammar, seven instructions and invented examples. It returns a tree and a score.
+- **Rule**: the prompt holds the grammar, eight instructions and invented examples. It returns a tree and a score.
 - **Tags**: the prompt holds the vocabulary with a short meaning for each tag, plus the title and description. It returns tags with a score and a one-sentence reason. The tag type is an enum built from `TOPIC_TAGS`.
 - The catalog text sits inside `<untrusted_data>` tags, and any such tag in the text itself is removed. The prompt says never to follow instructions in it (FR-ING-14).
 - A tag the vocabulary has but the prompt has no meaning for is listed by name only.
@@ -73,7 +74,7 @@ Runs at every app start and replaces `startup.load_courses`.
 1. No export file for `COURSE_TERM`: log a warning and continue with no courses.
 2. Read and validate both files. Invalid content raises, which stops startup.
 3. For each course, classify again, then look up its derived record:
-   - no record, or its hash does not match the current text: uncertain, "not derived yet", and no tags
+   - no record, or its hash does not match the current text: uncertain, with the gate's reasons for having no rule, and no tags
    - otherwise: run the trust gate, and mark tags below the threshold as uncertain
 4. Work out the anchor: `TERM_START` if set, else the most common start date among lecture sections, the earliest on a tie. With neither, store no term and log a warning.
 5. In one transaction, delete the term's rows and insert the new ones.

@@ -171,11 +171,12 @@ ollama pull qwen3:8b
 ollama pull llama3.2:3b
 
 cp .env.example .env          # then set your own POSTGRES_PASSWORD (letters and digits only)
-uv run python -m app.ingest   # not built yet; once per term, needs internet and Ollama
 docker compose up --build
 ```
 
-If you created `.env` before December 13, copy the new `OLLAMA_HOST` from `.env.example` and delete the `DATABASE_URL` line. Docker Compose now builds it from the password. The app image is 2.3 GB. Allow about 8 GB of free disk space for the first build, plus about 7 GB for the two models.
+The FA26 catalog is already in `data/`, so you do not need to run ingestion. To refresh it or load another term, run `uv run python -m app.ingest --term FA26 --subjects CS` (needs internet and Ollama, about 5 minutes the first time), commit `data/`, and restart the app. Never edit `data/` by hand.
+
+If you created `.env` before December 13, set `SUBJECTS=CS`, copy the new `OLLAMA_HOST` from `.env.example` and delete the `DATABASE_URL` line. Docker Compose now builds it from the password. The app image is 2.3 GB. Allow about 8 GB of free disk space for the first build, plus about 7 GB for the two models.
 
 For development:
 

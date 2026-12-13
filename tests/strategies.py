@@ -168,3 +168,63 @@ envelopes = st.builds(
     created_at=st.datetimes(timezones=st.just(UTC)),
     payload=prereq_records,
 )
+
+
+# --- Prerequisite text. The writer is separate from the parser on purpose: each checks the other.
+
+
+@st.composite
+def stated_rules(draw) -> tuple[PrereqRule, str]:
+    """A rule and catalog text that states it without ambiguity."""
+    codes = draw(
+        st.lists(
+            st.from_regex(r"(CS|MATH|ENGRD) [1-7][0-9]{3}", fullmatch=True),
+            unique=True, min_size=1, max_size=9,
+        )
+    )  # fmt: skip
+    all_equivalent = draw(st.booleans())
+    parts, text = [], ""
+    while codes:
+        size = draw(st.integers(1, min(4, len(codes))))
+        group, codes = codes[:size], codes[size:]
+        op = draw(st.sampled_from(["and", "or"])) if size > 1 else "or"
+        own = not all_equivalent and op == "or" and draw(st.booleans())
+        leaf = "course_or_equiv" if own or all_equivalent else "course"
+        leaves = [PrereqRule(op=leaf, course=c) for c in group]
+        parts.append(leaves[0] if size == 1 else PrereqRule(op=op, children=leaves))
+        comma = draw(st.sampled_from(["", ","])) if op == "or" else ""
+        written = f"{comma} {op} ".join(group) + (" or equivalent" if own else "")
+        # ", and" may only come before a part with no "or" in it.
+        separators = ["; "] + [", and "] * (size == 1 and not own)
+        text += (draw(st.sampled_from(separators)) if text else "") + written
+    text += draw(st.sampled_from(["; or equivalent", "; or equivalents"])) * all_equivalent
+    rule = parts[0] if len(parts) == 1 else PrereqRule(op="and", children=parts)
+    return rule, text + draw(st.sampled_from(["", "."]))
+
+
+def _all_nodes(rule: PrereqRule) -> list[PrereqRule]:
+    return [rule] + [n for child in rule.children for n in _all_nodes(child)]
+
+
+@st.composite
+def altered(draw, rule: PrereqRule) -> PrereqRule:
+    """The rule with one mistake a model could make. It may still mean the same."""
+    copy = rule.model_copy(deep=True)
+    node = draw(st.sampled_from(_all_nodes(copy)))
+    if not node.children:
+        if draw(st.booleans()):
+            node.op = "course" if node.op == "course_or_equiv" else "course_or_equiv"
+        else:
+            node.course = draw(st.sampled_from(["CS 9999", *copy.courses()]))
+        return copy
+    change = draw(st.sampled_from(["swap", "drop", "add"]))
+    if change == "swap":
+        node.op = "or" if node.op == "and" else "and"
+    elif change == "add":
+        node.children.append(PrereqRule(op="course", course="CS 9999"))
+    elif len(node.children) > 2:
+        node.children.pop(draw(st.integers(0, len(node.children) - 1)))
+    else:
+        kept = draw(st.sampled_from(node.children))
+        node.op, node.course, node.children = kept.op, kept.course, kept.children
+    return copy

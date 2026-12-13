@@ -1,0 +1,379 @@
+{
+ "status": "success",
+ "data": {
+  "classes": [
+   {
+    "subject": "CS",
+    "catalogNbr": "1112",
+    "titleLong": "Introduction to Computing: An Engineering and Science Perspective",
+    "description": "Programming and problem solving using Python. Emphasizes the systematic development of algorithms and programs. Topics i",
+    "catalogPrereq": "MATH 1110 or equivalent.",
+    "catalogCoreq": "",
+    "catalogEnrollmentPriority": "",
+    "catalogForbiddenOverlaps": "CS 1110, CS 1112",
+    "enrollGroups": [
+     {
+      "classSections": [
+       {
+        "ssrComponent": "LEC",
+        "section": "001",
+        "meetings": [
+         {
+          "classMtgNbr": 1,
+          "timeStart": "01:25PM",
+          "timeEnd": "02:40PM",
+          "startDt": "08/24/2026",
+          "endDt": "12/07/2026",
+          "instructors": [
+           {
+            "instrAssignSeq": 1,
+            "netid": "zz999",
+            "firstName": "Imaginary",
+            "middleName": "",
+            "lastName": "Instructor"
+           }
+          ],
+          "pattern": "TR",
+          "meetingTopicDescription": ""
+         }
+        ],
+        "location": "ITH",
+        "locationDescr": "Ithaca, NY (Main Campus)",
+        "startDt": "08/24/2026",
+        "endDt": "12/19/2026"
+       },
+       {
+        "ssrComponent": "DIS",
+        "section": "201",
+        "meetings": [
+         {
+          "classMtgNbr": 1,
+          "timeStart": "10:10AM",
+          "timeEnd": "11:25AM",
+          "startDt": "08/24/2026",
+          "endDt": "12/07/2026",
+          "instructors": [
+           {
+            "instrAssignSeq": 1,
+            "netid": "zz999",
+            "firstName": "Imaginary",
+            "middleName": "",
+            "lastName": "Instructor"
+           }
+          ],
+          "pattern": "W",
+          "meetingTopicDescription": ""
+         }
+        ],
+        "location": "ITH",
+        "locationDescr": "Ithaca, NY (Main Campus)",
+        "startDt": "08/24/2026",
+        "endDt": "12/19/2026"
+       },
+       {
+        "ssrComponent": "DIS",
+        "section": "202",
+        "meetings": [
+         {
+          "classMtgNbr": 1,
+          "timeStart": "11:40AM",
+          "timeEnd": "12:55PM",
+          "startDt": "08/24/2026",
+          "endDt": "12/07/2026",
+          "instructors": [
+           {
+            "instrAssignSeq": 1,
+            "netid": "zz999",
+            "firstName": "Imaginary",
+            "middleName": "",
+            "lastName": "Instructor"
+           }
+          ],
+          "pattern": "W",
+          "meetingTopicDescription": ""
+         }
+        ],
+        "location": "ITH",
+        "locationDescr": "Ithaca, NY (Main Campus)",
+        "startDt": "08/24/2026",
+        "endDt": "12/19/2026"
+       }
+      ],
+      "unitsMinimum": 4.0,
+      "unitsMaximum": 4.0,
+      "componentsRequired": [
+       "LEC",
+       "DIS"
+      ],
+      "simpleCombinations": []
+     }
+    ]
+   },
+   {
+    "subject": "CS",
+    "catalogNbr": "2850",
+    "titleLong": "Networks",
+    "description": "This interdisciplinary course examines network structures and how they matter in everyday life. The course examines how ",
+    "catalogPrereq": "",
+    "catalogCoreq": "",
+    "catalogEnrollmentPriority": "",
+    "catalogForbiddenOverlaps": "ECON 2040, ECON 2850, INFO 2040",
+    "enrollGroups": [
+     {
+      "classSections": [
+       {
+        "ssrComponent": "LEC",
+        "section": "001",
+        "meetings": [
+         {
+          "classMtgNbr": 1,
+          "timeStart": "10:10AM",
+          "timeEnd": "11:00AM",
+          "startDt": "08/24/2026",
+          "endDt": "10/15/2026",
+          "instructors": [
+           {
+            "instrAssignSeq": 1,
+            "netid": "zz999",
+            "firstName": "Imaginary",
+            "middleName": "",
+            "lastName": "Instructor"
+           }
+          ],
+          "pattern": "MWF",
+          "meetingTopicDescription": ""
+         },
+         {
+          "classMtgNbr": 2,
+          "timeStart": "10:10AM",
+          "timeEnd": "11:00AM",
+          "startDt": "10/16/2026",
+          "endDt": "10/16/2026",
+          "instructors": [
+           {
+            "instrAssignSeq": 1,
+            "netid": "zz999",
+            "firstName": "Imaginary",
+            "middleName": "",
+            "lastName": "Instructor"
+           }
+          ],
+          "pattern": "F",
+          "meetingTopicDescription": ""
+         },
+         {
+          "classMtgNbr": 3,
+          "timeStart": "10:10AM",
+          "timeEnd": "11:00AM",
+          "startDt": "10/17/2026",
+          "endDt": "12/07/2026",
+          "instructors": [
+           {
+            "instrAssignSeq": 1,
+            "netid": "zz999",
+            "firstName": "Imaginary",
+            "middleName": "",
+            "lastName": "Instructor"
+           }
+          ],
+          "pattern": "MWF",
+          "meetingTopicDescription": ""
+         }
+        ],
+        "location": "ITH",
+        "locationDescr": "Ithaca, NY (Main Campus)",
+        "startDt": "08/24/2026",
+        "endDt": "12/19/2026"
+       }
+      ],
+      "unitsMinimum": 3.0,
+      "unitsMaximum": 3.0,
+      "componentsRequired": [
+       "LEC"
+      ],
+      "simpleCombinations": [
+       {
+        "subject": "ECON",
+        "catalogNbr": "2850",
+        "type": "B"
+       },
+       {
+        "subject": "INFO",
+        "catalogNbr": "2850",
+        "type": "B"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "subject": "CS",
+    "catalogNbr": "3110",
+    "titleLong": "Functional Programming and Data Structures",
+    "description": "Advanced programming course emphasizing functional programming, data structures, and software design. Topics include rec",
+    "catalogPrereq": "CS 2110 or equivalent.",
+    "catalogCoreq": "or prerequisites: CS 2800.",
+    "catalogEnrollmentPriority": "",
+    "catalogForbiddenOverlaps": null,
+    "enrollGroups": [
+     {
+      "classSections": [
+       {
+        "ssrComponent": "LEC",
+        "section": "001",
+        "meetings": [
+         {
+          "classMtgNbr": 1,
+          "timeStart": "01:25PM",
+          "timeEnd": "02:15PM",
+          "startDt": "08/24/2026",
+          "endDt": "12/07/2026",
+          "instructors": [
+           {
+            "instrAssignSeq": 1,
+            "netid": "zz999",
+            "firstName": "Imaginary",
+            "middleName": "",
+            "lastName": "Instructor"
+           }
+          ],
+          "pattern": "MWF",
+          "meetingTopicDescription": ""
+         }
+        ],
+        "location": "ITH",
+        "locationDescr": "Ithaca, NY (Main Campus)",
+        "startDt": "08/24/2026",
+        "endDt": "12/19/2026"
+       },
+       {
+        "ssrComponent": "DIS",
+        "section": "201",
+        "meetings": [
+         {
+          "classMtgNbr": 1,
+          "timeStart": "02:55PM",
+          "timeEnd": "04:10PM",
+          "startDt": "08/24/2026",
+          "endDt": "12/07/2026",
+          "instructors": [
+           {
+            "instrAssignSeq": 1,
+            "netid": "zz999",
+            "firstName": "Imaginary",
+            "middleName": "",
+            "lastName": "Instructor"
+           }
+          ],
+          "pattern": "M",
+          "meetingTopicDescription": ""
+         }
+        ],
+        "location": "ITH",
+        "locationDescr": "Ithaca, NY (Main Campus)",
+        "startDt": "08/24/2026",
+        "endDt": "12/19/2026"
+       },
+       {
+        "ssrComponent": "DIS",
+        "section": "202",
+        "meetings": [
+         {
+          "classMtgNbr": 1,
+          "timeStart": "02:55PM",
+          "timeEnd": "04:10PM",
+          "startDt": "08/24/2026",
+          "endDt": "12/07/2026",
+          "instructors": [
+           {
+            "instrAssignSeq": 1,
+            "netid": "zz999",
+            "firstName": "Imaginary",
+            "middleName": "",
+            "lastName": "Instructor"
+           }
+          ],
+          "pattern": "M",
+          "meetingTopicDescription": ""
+         }
+        ],
+        "location": "ITH",
+        "locationDescr": "Ithaca, NY (Main Campus)",
+        "startDt": "08/24/2026",
+        "endDt": "12/19/2026"
+       }
+      ],
+      "unitsMinimum": 4.0,
+      "unitsMaximum": 4.0,
+      "componentsRequired": [
+       "LEC",
+       "DIS"
+      ],
+      "simpleCombinations": []
+     }
+    ]
+   },
+   {
+    "subject": "CS",
+    "catalogNbr": "5785",
+    "titleLong": "Applied Machine Learning",
+    "description": "Learn and apply key concepts of modeling, analysis and validation from machine learning, data mining and signal processi",
+    "catalogPrereq": "background equivalent to: CS 2800 and basic familiarity with Matlab or Python, or permission of instructor.",
+    "catalogCoreq": "",
+    "catalogEnrollmentPriority": "Enrollment limited to: Cornell Tech students.",
+    "catalogForbiddenOverlaps": null,
+    "enrollGroups": [
+     {
+      "classSections": [
+       {
+        "ssrComponent": "LEC",
+        "section": "030",
+        "meetings": [
+         {
+          "classMtgNbr": 1,
+          "timeStart": "07:30PM",
+          "timeEnd": "08:45PM",
+          "startDt": "08/24/2026",
+          "endDt": "12/07/2026",
+          "instructors": [
+           {
+            "instrAssignSeq": 1,
+            "netid": "zz999",
+            "firstName": "Imaginary",
+            "middleName": "",
+            "lastName": "Instructor"
+           }
+          ],
+          "pattern": "MW",
+          "meetingTopicDescription": ""
+         }
+        ],
+        "location": "NYCTECH",
+        "locationDescr": "Cornell Tech",
+        "startDt": "08/24/2026",
+        "endDt": "12/19/2026"
+       }
+      ],
+      "unitsMinimum": 3.0,
+      "unitsMaximum": 3.0,
+      "componentsRequired": [
+       "LEC"
+      ],
+      "simpleCombinations": [
+       {
+        "subject": "ECE",
+        "catalogNbr": "5414",
+        "type": "B"
+       },
+       {
+        "subject": "ORIE",
+        "catalogNbr": "5750",
+        "type": "B"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
