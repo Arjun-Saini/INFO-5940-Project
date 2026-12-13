@@ -107,9 +107,7 @@ def test_documents_are_refused_until_ownership_can_be_checked():
 
 
 def test_unbuilt_tools_say_so():
-    fails("unavailable", check_prereqs, CheckPrereqsInput(course_id="CS 4780"), CONTEXT)
     fails("unavailable", check_requirements, CheckRequirementsInput(), CONTEXT)
-    fails("unavailable", solve_schedule, SolveScheduleInput(no_class_days=["Fri"]), CONTEXT)
     fails("unavailable", search_materials, SearchMaterialsInput(queries=["x"]), CONTEXT)
     fails("unavailable", export_ics, ExportIcsInput(), CONTEXT)
 

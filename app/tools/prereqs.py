@@ -1,20 +1,24 @@
-"""check_prereqs (T-2). CONTRACT: U2 implements `evaluate`."""
+"""check_prereqs (T-2): whether a student meets a course's prerequisites (FR-ELG-01).
+
+The answer is met, unmet or needs_confirmation. When the data is uncertain or incomplete it is
+always needs_confirmation, never met (NFR-COR-02).
+"""
 
 from __future__ import annotations
 
-from enum import StrEnum
+from collections.abc import Iterable
 
-from pydantic import BaseModel, Field
+from pydantic import Field
 
-from app.models.agent import AgentContext, ToolFailure, ToolInput
-from app.models.courses import Course, CourseId
+from app.db import courses_repo, derived_repo
+from app.models.agent import AgentContext, ToolInput
+from app.models.courses import Course, CourseId, find_course_ids
+from app.models.derived import PrereqRecord, PrereqRule, RecordStatus
+from app.models.planning import CheckPrereqsOutput as CheckPrereqsOutput
+from app.models.planning import PrereqStatus as PrereqStatus
 from app.tools import ownership
 
-
-class PrereqStatus(StrEnum):
-    MET = "met"
-    UNMET = "unmet"
-    NEEDS_CONFIRMATION = "needs_confirmation"
+MET, UNMET, CONFIRM = PrereqStatus.MET, PrereqStatus.UNMET, PrereqStatus.NEEDS_CONFIRMATION
 
 
 class CheckPrereqsInput(ToolInput):
@@ -23,17 +27,127 @@ class CheckPrereqsInput(ToolInput):
     course_id: CourseId = Field(description="For example 'CS 4780'.")
 
 
-class CheckPrereqsOutput(BaseModel):
-    course_id: str
-    status: PrereqStatus
-    rule_text: str
-    source_text: str
-    reason: str
+def rule_text(rule: PrereqRule | None) -> str:
+    """For example '(CS 2110 or equivalent) and MATH 1920'."""
+    if rule is None:
+        return ""
+    if rule.course:
+        return f"{rule.course} or equivalent" if rule.op == "course_or_equiv" else rule.course
+    parts = [
+        f"({rule_text(c)})" if c.children or c.op == "course_or_equiv" else rule_text(c)
+        for c in rule.children
+    ]
+    return f" {rule.op} ".join(parts)
+
+
+def _shown_rule(record: PrereqRecord) -> str:
+    """An uncertain rule can be wrong, so it must not read like the catalog's own words."""
+    text = rule_text(record.rule)
+    return f"unverified: {text}" if text and record.status is RecordStatus.UNCERTAIN else text
+
+
+def _twins(courses: Iterable[Course]) -> dict[str, set[str]]:
+    """Cross-listed courses. Two courses are cross-listed if either one lists the other."""
+    twins: dict[str, set[str]] = {}
+    for course in courses:
+        for other in course.cross_listings:
+            if other != course.course_id:
+                twins.setdefault(course.course_id, set()).add(other)
+                twins.setdefault(other, set()).add(course.course_id)
+    return twins
+
+
+class _Student:
+    """What one student has taken, with the catalog's cross-listings."""
+
+    def __init__(
+        self, completed: list[str], equivalents: list[str], twins: dict[str, set[str]]
+    ) -> None:
+        self.completed = set(completed)
+        # Free text, so it counts for every course code it mentions and is never verified.
+        self.reported = {c for entry in equivalents for c in find_course_ids(entry)}
+        self.twins = twins
+
+    def evaluate(self, rule: PrereqRule) -> tuple[PrereqStatus, list[str]]:
+        """The status, and the facts behind it."""
+        if rule.course:
+            return self._course(rule.course, rule.op == "course_or_equiv")
+
+        results = [self.evaluate(child) for child in rule.children]
+        statuses = {status for status, _ in results}
+        # Best to worst for "or", worst to best for "and": the first one present decides.
+        order = (MET, CONFIRM, UNMET) if rule.op == "or" else (UNMET, CONFIRM, MET)
+        status = next(s for s in order if s in statuses)
+        # "or" needs only the part that decided it. "and" needs every part.
+        reasons = [
+            reason
+            for part, facts in results
+            if rule.op == "and" or part is status
+            for reason in facts
+        ]
+        return status, list(dict.fromkeys(reasons))
+
+    def _course(self, course_id: str, equivalent_allowed: bool) -> tuple[PrereqStatus, list[str]]:
+        if course_id in self.completed:
+            return MET, [f"{course_id} completed"]
+        if taken := sorted(self.completed & self.twins.get(course_id, set())):  # DEC-39
+            return CONFIRM, [f"{taken[0]} completed, which is cross-listed with {course_id}"]
+        if equivalent_allowed and course_id in self.reported:  # DEC-07
+            return CONFIRM, [f"unverified equivalent to {course_id}"]
+        return UNMET, [f"{course_id} not completed"]
+
+
+def _result(
+    course_id: str, records: dict[str, PrereqRecord], student: _Student
+) -> CheckPrereqsOutput:
+    record = records.get(course_id) or PrereqRecord(
+        course_id=course_id, status=RecordStatus.MISSING
+    )
+    shown = record
+    match record.status:
+        case RecordStatus.NONE:
+            status, reason = MET, "no prerequisites listed"
+            with_text = [
+                twin
+                for twin in sorted(student.twins.get(course_id, ()))
+                if twin in records
+                and records[twin].status in (RecordStatus.TRUSTED, RecordStatus.UNCERTAIN)
+            ]
+            if with_text:  # DEC-37
+                status, shown = CONFIRM, records[with_text[0]]
+                reason = (
+                    f"{course_id} lists no prerequisites, but it is cross-listed with "
+                    f"{with_text[0]}, which does"
+                )
+        case RecordStatus.TRUSTED if record.rule:
+            status, facts = student.evaluate(record.rule)
+            reason = "; ".join(facts)
+        case RecordStatus.UNCERTAIN:
+            status, reason = CONFIRM, "; ".join(record.failed_checks)
+        case _:
+            status, reason = CONFIRM, "prerequisite data not provided by the catalog"
+    return CheckPrereqsOutput(
+        course_id=course_id,
+        status=status,
+        rule_text=_shown_rule(shown),
+        source_text=shown.source_text,
+        reason=reason,
+    )
+
+
+def evaluate_all(
+    courses: list[Course], completed: list[str], equivalents: list[str]
+) -> dict[str, CheckPrereqsOutput]:
+    """Every course of the term at once, with one database read."""
+    records = derived_repo.get_prereqs(c.course_id for c in courses)
+    student = _Student(completed, equivalents, _twins(courses))
+    return {c.course_id: _result(c.course_id, records, student) for c in courses}
 
 
 def evaluate(course: Course, completed: list[str], equivalents: list[str]) -> CheckPrereqsOutput:
-    """Three-valued prerequisite check (technical-environment.md section 6.2)."""
-    raise ToolFailure("unavailable", "Checking prerequisites isn't available yet.")
+    """One course. It needs the whole catalog, because either twin may list the other."""
+    others = [c for c in courses_repo.all_courses() if c.course_id != course.course_id]
+    return evaluate_all([course, *others], completed, equivalents)[course.course_id]
 
 
 def check_prereqs(args: CheckPrereqsInput, ctx: AgentContext) -> CheckPrereqsOutput:

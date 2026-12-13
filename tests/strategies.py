@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from datetime import UTC, time
+from datetime import UTC, date, time
 
 from hypothesis import strategies as st
 
 from app.models.chat import ClarifyOption, PendingClarification, RouteDecision, RouteDetails
-from app.models.courses import DAYS
+from app.models.courses import DAYS, Course, Meeting, Section
 from app.models.derived import DerivedRecordEnvelope, PrereqRecord, PrereqRule, RecordStatus
 from app.models.planning import (
     ConstraintChanges,
@@ -15,6 +15,8 @@ from app.models.planning import (
     HardConstraints,
     Interpretation,
     SoftPreferences,
+    TopicCourse,
+    TopicSet,
 )
 from app.state import SessionState, Turn
 from tests.fakes.catalog import all_courses
@@ -228,3 +230,116 @@ def altered(draw, rule: PrereqRule) -> PrereqRule:
         kept = draw(st.sampled_from(node.children))
         node.op, node.course, node.children = kept.op, kept.course, kept.children
     return copy
+
+
+# --- Small terms to schedule in: few enough courses to try every combination.
+
+_TERM_CODES = ["CS 1110", "CS 2110", "CS 3110", "CS 4780", "CS 4820", "CS 5780", "MATH 2940"]
+_HALVES = [(None, None), (date(2026, 8, 24), date(2026, 10, 9)), (date(2026, 10, 14), None),
+           (date(2026, 10, 14), date(2026, 12, 7))]  # fmt: skip
+_UNMET = PrereqRule(op="course", course="CS 9998")
+
+
+@st.composite
+def _sections(draw, course_id: str) -> list[Section]:
+    found = []
+    for group in range(1, draw(st.integers(1, 2)) + 1):
+        components = draw(st.sampled_from([["LEC"], ["LEC"], ["LEC", "DIS"], ["IND"]]))
+        for component in components:
+            for _ in range(draw(st.integers(1, 2))):
+                start, end = draw(st.sampled_from(_HALVES))
+                hour = draw(st.integers(9, 11))
+                length = draw(st.sampled_from([(0, 50), (1, 0), (1, 15)]))
+                meeting = Meeting(
+                    days=draw(st.sampled_from([["Mon", "Wed"], ["Tue", "Thu"], ["Wed"], ["Fri"]])),
+                    start=time(hour),
+                    end=time(hour + length[0], length[1]),
+                )
+                found.append(
+                    Section(
+                        section_id=f"{course_id}-{len(found) + 1:03d}",
+                        course_id=course_id,
+                        component=component,
+                        enroll_group=group,
+                        meetings=draw(st.sampled_from([[meeting]] * 5 + [[]])),
+                        start_date=start,
+                        end_date=end,
+                    )
+                )
+    return found
+
+
+@st.composite
+def terms(draw) -> tuple[list[Course], dict[str, PrereqRecord]]:
+    codes = sorted(
+        draw(st.lists(st.sampled_from(_TERM_CODES), unique=True, min_size=3, max_size=6))
+    )
+    related = st.sampled_from([[]] * 5 + [[c] for c in _TERM_CODES])
+    courses = [
+        Course(
+            course_id=c,
+            title=c,
+            credits_min=draw(st.sampled_from([1, 1.5, 3, 4])),
+            credits_max=4,
+            cross_listings=[o for o in draw(related) if o != c],
+            forbidden_overlaps=[o for o in draw(related) if o != c],
+            sections=draw(_sections(c)),
+        )
+        for c in codes
+    ]
+    records = {
+        c: draw(
+            st.sampled_from(
+                [PrereqRecord(course_id=c, status=RecordStatus.NONE)] * 5
+                + [
+                    PrereqRecord(
+                        course_id=c, status=RecordStatus.UNCERTAIN, source_text="?",
+                        failed_checks=["unclear"],
+                    ),
+                    PrereqRecord(
+                        course_id=c, status=RecordStatus.TRUSTED, source_text="CS 9998",
+                        rule=_UNMET, model_score=0.9,
+                    ),
+                ]
+            )
+        )
+        for c in codes
+    }  # fmt: skip
+    return courses, records
+
+
+@st.composite
+def requests_in(draw, courses: list[Course]) -> tuple[Interpretation, list[str]]:
+    """A request about these courses, and what the student has completed."""
+    codes = [c.course_id for c in courses]
+    some = st.lists(st.sampled_from(codes), unique=True, max_size=2)
+    # Mostly wide, so that most requests have a schedule and the choice between them is tested.
+    low, high = draw(st.integers(1, 7)), draw(st.integers(7, 16))
+    topic_sets = []
+    for tag in draw(st.sampled_from([[], [], [], ["ml"], ["ml"], ["ml", "ai"]])):
+        members = draw(st.lists(st.sampled_from(codes), unique=True, min_size=1, max_size=4))
+        listed = [
+            TopicCourse(course_id=c, title=c, confidence=0.9, uncertain=False,
+                        selected=draw(st.sampled_from([True, True, True, False])))
+            for c in members
+        ]  # fmt: skip
+        topic_sets.append(
+            TopicSet(tag=tag, count=draw(st.sampled_from([1, 1, 1, 2])), courses=listed)
+        )
+    named = draw(st.just([]) | some)
+    request = Interpretation(
+        hard=HardConstraints(
+            no_days=draw(st.sampled_from([[], [], [], ["Fri"], ["Wed"]])),
+            earliest_start=draw(st.sampled_from([None, None, None, time(10)])),
+            latest_end=draw(st.sampled_from([None, None, None, time(11)])),
+        ),
+        soft=SoftPreferences(
+            free_days=draw(st.sampled_from([[], ["Fri"], ["Tue", "Wed"]])),
+            credit_target=draw(st.sampled_from([None, None, 4, 9])),
+        ),
+        credit_range=CreditRange(min=low, max=high),
+        topic_sets=topic_sets,
+        inclusions=named,
+        exclusions=[c for c in draw(some) if c not in named],
+    )
+    return request, draw(st.sampled_from([[], [], ["CS 1110"], ["CS 4780", "CS 2110"]]))

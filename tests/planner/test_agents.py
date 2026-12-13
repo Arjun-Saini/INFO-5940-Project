@@ -13,11 +13,11 @@ from app.models.chat import RouteDecision, RouteDetails
 from app.models.events import IcsFile, NothingToExport
 from app.models.materials import Chunk, CitationCheck, Passage
 from app.models.planning import SolveResult
-from app.tools import citations, export
+from app.tools import citations, export, planning
 from app.tools import materials as materials_tools
 from tests.fakes import session
 from tests.fakes.llm import call, calls, say
-from tests.fakes.planning import canned
+from tests.fakes.planning import canned, unavailable
 
 
 def decide(intent, message, **details):
@@ -204,7 +204,8 @@ def test_a_claim_without_a_solve_is_not_shown(model, trace, solver):
     assert "Done" not in result.reply
 
 
-def test_without_a_solver_the_student_is_told_plainly(model, trace):
+def test_without_a_solver_the_student_is_told_plainly(model, trace, monkeypatch):
+    monkeypatch.setattr(planning, "solve_with_checks", unavailable)
     result = refine(model, trace, SWAP, say("All swapped!"))
     assert not result.changed
     assert "haven't changed" in result.reply and "isn't available yet" in result.reply

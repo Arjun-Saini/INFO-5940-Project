@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from app.models.agent import ToolFailure
 from app.models.planning import Condition, Schedule, SolveResult
 from app.tools import planning
 from tests.fakes.catalog import section
@@ -33,6 +34,11 @@ def canned() -> list[Schedule]:
         schedule("B", "CS 4780-002", "CS 4782-001", "CS 4820-001", conditions=[CONFIRM_4782]),
         schedule("C", "CS 4740-001", "CS 4782-001", "CS 4820-001", conditions=[CONFIRM_4782]),
     ]
+
+
+def unavailable(*_):
+    """A solver that is not there, for tests of what the student is told."""
+    raise ToolFailure("unavailable", "Building schedules isn't available yet.")
 
 
 class FakeSolver:

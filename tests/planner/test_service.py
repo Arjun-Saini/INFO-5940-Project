@@ -8,8 +8,9 @@ from app import service
 from app.errors import LLMUnavailableError, UserFacingError
 from app.models.planning import ConstraintChanges, CreditRange, Interpretation, SolveResult
 from app.state import load_state
+from app.tools import planning
 from tests.fakes.llm import call, say
-from tests.fakes.planning import schedule
+from tests.fakes.planning import schedule, unavailable
 from tests.fakes.session import SESSION
 
 DEMO = "I need 2 ML electives and no Friday classes, and I also want to take CS 4820."
@@ -187,7 +188,8 @@ def interpretation(**fields):
     return Interpretation(credit_range=CreditRange(min=12, max=18), **fields)
 
 
-def test_without_a_solver_the_button_says_so():
+def test_without_a_solver_the_button_says_so(monkeypatch):
+    monkeypatch.setattr(planning, "solve_with_checks", unavailable)
     with pytest.raises(UserFacingError, match="isn't available yet"):
         service.solve_confirmed(SESSION, interpretation())
 

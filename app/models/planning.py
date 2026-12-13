@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from datetime import time
+from enum import StrEnum
 from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from app.models.courses import CourseId, Day, Section, SectionId
+from app.models.courses import Course, CourseId, Day, Section, SectionId
 
 
 class HardConstraints(BaseModel):
@@ -88,6 +89,20 @@ class ConstraintChanges(BaseModel):
         return self
 
 
+class PrereqStatus(StrEnum):
+    MET = "met"
+    UNMET = "unmet"
+    NEEDS_CONFIRMATION = "needs_confirmation"
+
+
+class CheckPrereqsOutput(BaseModel):
+    course_id: str
+    status: PrereqStatus
+    rule_text: str
+    source_text: str
+    reason: str
+
+
 class Condition(BaseModel):
     """A `needs_confirmation` course in a schedule, with what the student should check."""
 
@@ -97,12 +112,20 @@ class Condition(BaseModel):
     reason: str = Field(max_length=1000)
 
 
+class EnrollmentNote(BaseModel):
+    """Who the catalog says can enroll, as written. Shown, never checked (DEC-34)."""
+
+    course_id: CourseId
+    text: str = Field(max_length=1000)
+
+
 class Schedule(BaseModel):
     label: Literal["A", "B", "C"]
     sections: list[Section] = Field(max_length=40)
     credits: float = Field(ge=0, le=40)
     preferences_met: list[str] = Field(default_factory=list, max_length=20)
     conditions: list[Condition] = Field(default_factory=list, max_length=20)
+    enrollment_notes: list[EnrollmentNote] = Field(default_factory=list, max_length=40)
     solver_chosen: list[CourseId] = Field(default_factory=list, max_length=20)
 
     @property
@@ -114,6 +137,28 @@ class SolveResult(BaseModel):
     kind: Literal["schedules", "infeasible", "timeout"]
     schedules: list[Schedule] = Field(default_factory=list, max_length=3)
     conflicts: list[str] = Field(default_factory=list, max_length=20)
+    # What the separate checker found in schedules that were dropped, for the trace (FR-ELG-08).
+    rejected: list[str] = Field(default_factory=list)
+
+
+class SolveProblem(BaseModel):
+    """Everything the solver and the separate checker need. Both get the same one."""
+
+    interpretation: Interpretation
+    courses: dict[CourseId, Course]  # the whole term
+    prereqs: dict[CourseId, CheckPrereqsOutput]
+    completed: list[CourseId] = Field(default_factory=list)
+    # Only when changing a schedule: what it holds now, and which of those sections to swap out.
+    current: list[SectionId] = Field(default_factory=list)
+    replace: list[SectionId] = Field(default_factory=list)
+
+
+class CheckReport(BaseModel):
+    violations: list[str] = Field(default_factory=list)  # each starts with its rule, as "SCH-01: "
+
+    @property
+    def ok(self) -> bool:
+        return not self.violations
 
 
 class PlanResponse(BaseModel):

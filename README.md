@@ -176,7 +176,7 @@ docker compose up --build
 
 The FA26 catalog is already in `data/`, so you do not need to run ingestion. To refresh it or load another term, run `uv run python -m app.ingest --term FA26 --subjects CS` (needs internet and Ollama, about 5 minutes the first time), commit `data/`, and restart the app. Never edit `data/` by hand.
 
-If you created `.env` before December 13, set `SUBJECTS=CS`, copy the new `OLLAMA_HOST` from `.env.example` and delete the `DATABASE_URL` line. Docker Compose now builds it from the password. The app image is 2.3 GB. Allow about 8 GB of free disk space for the first build, plus about 7 GB for the two models.
+If you created `.env` before December 13, set `SUBJECTS=CS`, copy the new `OLLAMA_HOST` from `.env.example` and delete the `DATABASE_URL` line. Docker Compose now builds it from the password. After pulling a change to `uv.lock`, run `uv sync` and start the app with `docker compose up --build`. The app image is 2.5 GB. Allow about 8 GB of free disk space for the first build, plus about 7 GB for the two models.
 
 For development:
 
@@ -202,6 +202,10 @@ uv export --locked --no-dev --format cyclonedx1.5 -o /tmp/sbom.json
 ```
 
 **Known data limitation.** CoursePilot compares a course with its cross-listed twins only within the subjects it has ingested (`CS` for now). If a course lists no prerequisites and its twin is in another subject, the app cannot see the twin's prerequisites and reports none. In FA26 this affects CS 1710, CS 2850 and CS 7290. Check those twins in the Class Roster.
+
+**Known planning limitations.**
+- The Class Roster does not mark CS 2112 as overlapping CS 2110, although they cover similar topics. A student who completed CS 2110 can still be offered CS 2112, and can exclude it.
+- A student early in the program can be offered an advanced course such as CS 4787 as `needs_confirmation`, because its prerequisite text is ambiguous and CoursePilot does not guess. Schedules with fewer such courses rank first. Check the condition shown with the course before enrolling.
 
 **Known security limitations.** Streamlit cannot set custom HTTP security headers, so the app relies on being reachable only from your own machine. The database is not encrypted by the app, so turn on your laptop's disk encryption (FileVault or BitLocker).
 

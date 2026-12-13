@@ -48,6 +48,7 @@ def in_package(package: str) -> set[str]:
         ("eval", set()),  # R8
         ("sentence_transformers", {"app.embeddings"}),
         ("streamlit", in_package("app.ui")),
+        ("ortools", {"app.tools.solver"}),
     ],
 )
 def test_library_is_used_only_where_allowed(library, allowed):
@@ -138,10 +139,10 @@ def test_each_agent_has_the_tools_the_readme_lists():  # FR-AGT-04
     assert set(MATERIALS_SPEC.tools) == {"search_materials", "extract_deadlines", "export_ics"}
 
 
-def test_the_checker_is_independent():  # R4, once U2 adds it
-    if path := FILES.get("app.tools.checker"):
-        ours = {i for i in imports(path) if i.startswith("app.")}
-        assert all(i.startswith("app.models") for i in ours)
+def test_the_checker_is_independent():  # R4
+    for name in imports(FILES["app.tools.checker"]):
+        outside = name.split(".")[0] not in sys.stdlib_module_names
+        assert name.startswith("app.models") or not outside, name
 
 
 def test_the_running_app_does_not_import_ingestion():  # R7, once U1 adds it

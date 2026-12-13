@@ -578,3 +578,28 @@ Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the 
 **Context**: CONSTRUCTION - U2 gate 2 approved
 
 ---
+
+## Construction - U2 Code Generation, Steps 1 to 4
+**Timestamp**: 2026-12-13T21:11:16Z
+**User Input**: (none, work under the approved plan)
+**AI Response**: "Step 1: ortools 9.15.6755 added, protobuf 7.37.0 to 6.33.6. 429 offline and database tests and 19 live tests pass, and pip-audit is clean, so the team's stop condition was not met. Recorded decisions G1 to G5 in the functional design and the plan before writing code. Requirements impact check on G1 to G5: no impact."
+**Context**: CONSTRUCTION - U2 Code Generation
+
+---
+
+## Construction - U2 Code Generation, Steps 5 to 13, and Code Review Prompt
+**Timestamp**: 2026-12-13T21:45:25Z
+**User Input**: (none, approval prompt)
+**AI Response**: "Finished the U2 code and tests. 493 offline and database tests pass and 2 U3 tests fail: test_without_a_solver_the_student_is_told_plainly and test_without_a_solver_the_button_says_so. They expect the old 'not available yet' message and were left unchanged, because the approval covers only test_unbuilt_tools_say_so. 19 of 19 live tests pass. Testing found and fixed two solver bugs (skipped larger schedules, machine-dependent ties) and one display problem (unverified rules). Decisions G6 to G8 recorded. Requirements impact check on G6 to G8 and the code summary: no impact on requirements.md or stories.md. The summary lists one US-03 point for U3 (keeping choices when pinning before a schedule is kept). Asked the team to review the code, and Saifei to decide on connecting the solver and on the two tests."
+**Context**: CONSTRUCTION - U2 gate 3 (code review). Nothing committed since the plan
+
+---
+
+## Construction - U2 Code Review Approval
+**Timestamp**: 2026-12-13T21:49:16Z
+**User Input**: "Continue to Next Stage: the U2 code is approved by the team, including connecting the real solver and changing the two U3 tests (test_without_a_solver_the_student_is_told_plainly and test_without_a_solver_the_button_says_so) as you proposed, by making the solver report "unavailable" inside each test. Update them, rerun all tests, then commit, push u2/solver, merge it into main and push. Add the two known limits (CS 2112 after CS 2110, and CS 4787 as needs_confirmation for early students) to the README's limitations. Then start the rest of U3, beginning with rerunning the live tests against the real solver."
+**Status**: Approved by the team, including connecting the real solver. Individual reviewers were not named
+**AI Response**: "Updating the two U3 tests and the README limitations, rerunning all tests, then committing, pushing u2/solver, and merging into main. Requirements impact check: no impact, the limits describe approved behavior (DEC-19, DEC-27, DEC-35)."
+**Context**: CONSTRUCTION - U2 gate 3 approved. U2 Tier 1 complete
+
+---

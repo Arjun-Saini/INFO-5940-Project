@@ -46,7 +46,7 @@ A reported equivalent is free text. It counts for every course code it mentions,
 
 ## 3. The solver
 
-It chooses courses, and for each course one enrollment group and one section of every component in that group. Every hard rule in `business-rules.md` is a constraint.
+It chooses courses, and for each course one enrollment group and one section of every component in that group. Every hard rule in `business-rules.md` is a constraint. Sections of one course that are the same kind and have the same times and dates count as one choice, so two schedules never look identical.
 
 Among valid schedules, it prefers the lowest total of these, where each line outweighs everything below it:
 
@@ -58,13 +58,13 @@ Among valid schedules, it prefers the lowest total of these, where each line out
 | 4 | Each course added by the solver |
 | 5 | Lower-level added courses |
 
-Equal schedules are ordered by course code, so the same request gives the same answer.
+Among equal schedules, the first by course code and then by section is chosen, so the same request gives the same answer on every machine.
 
 **Up to three schedules (DEC-08).** After each solution, the solver must find a different set of courses. If fewer than 3 sets exist, it looks for different sections of the sets it has. All schedules are then ordered by cost. The time limit covers all of this together.
 
 ## 4. Changing a schedule
 
-This applies when the request contains changes and the student has a working schedule.
+This applies when the request contains changes and the student has a working schedule. A request to swap a section that is not in it is refused.
 
 - **Swapping a section**: that section is not allowed, and its course must stay. If no other section fits, the result is `infeasible` and says so.
 - **Any other change**: the current courses and sections are kept where possible (order 1 above).
@@ -76,12 +76,14 @@ Each of these is proved by one fact. The wording uses real course codes.
 
 | Cause | Example |
 |---|---|
-| A named course is `unmet` | "You haven't met the prerequisites for CS 4789." |
+| A named or swapped course is `unmet` | "You haven't met the prerequisites for CS 4789." |
 | A named course has no section combination within the limits | "Every way to take CS 4820 breaks a limit on days or times." |
 | Two named courses are cross-listed or forbidden overlaps | "CS 4820 and CS 5820 can't be taken together." |
 | Too few eligible courses in a topic set | "Only 1 of the selected ml courses is possible, and you asked for 2." |
 | The named courses exceed the maximum credits | "The courses you named add up to 20 credits, over your maximum of 18." |
 | A swapped section has no alternative | "CS 3780 has no other section that fits." |
+
+If a named course has no workable sections even without limits, the cause says that instead: "The catalog has no workable set of sections for CS 4820."
 
 If none applies, the conflict list is empty, and the planner already says that the limits cannot be met together. No cause is guessed.
 
