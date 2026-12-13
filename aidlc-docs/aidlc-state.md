@@ -4,7 +4,7 @@
 - **Project Name**: CoursePilot
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-24T11:35:03Z
-- **Current Stage**: CONSTRUCTION, U2 Eligibility and Solver, Tier 1 code generation plan
+- **Current Stage**: CONSTRUCTION, U2 Eligibility and Solver, Tier 1 code generation
 
 ## Workspace State
 - **Existing Code**: Yes, since 2026-12-10 (`app/`, `tests/`): U3 and the U0 pieces it needs
@@ -66,7 +66,7 @@ Each coding-agent session reads this table first. Updates follow the one-at-a-ti
 | U0 Foundation | All (one integrator) | Tier 1 | Minimal (approved) | Project-wide (approved) | Yes (approved) | Approved | Complete |
 | U1 Course Ingestion | DATA (+UX wk 1) | Tier 1 | Yes (approved) | — | Yes (approved) | Approved | Complete. Real FA26 CS data in `data/` |
 | U1 Course Ingestion | DATA | Tier 2 | Update | — | Update | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
-| U2 Eligibility and Solver | DATA | Tier 1 | Yes (approved) | — | Skip | Yes | Code generation plan next. Branch `u2/solver` |
+| U2 Eligibility and Solver | DATA | Tier 1 | Yes (approved) | — | Skip | Yes | Plan approved 2026-12-13, code in progress. Merging to `main` connects the real solver, so it waits for approval at the U2 code review. Branch `u2/solver` |
 | U2 Eligibility and Solver | DATA | Tier 2 | Update | — | Skip | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
 | U3 Planner, Router, Memory | PLAN | Tier 1 and refinement | Yes (approved) | — | Yes (approved, light) | Generated | Awaiting code review by Saifei. Live rerun 2026-12-13: 19 of 19 pass |
 | U3 Planner, Router, Memory | PLAN | Tier 2 (+3) | Update | — | Light | Yes | Refinement and topic switching built. Remaining: summarizer, routing and memory evaluation suites (on hold until all Tier 1 work and Build and Test are done) |

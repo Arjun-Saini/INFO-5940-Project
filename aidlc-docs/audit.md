@@ -561,3 +561,20 @@ Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the 
 **Context**: CONSTRUCTION - U2 gate 1 approved
 
 ---
+
+## Construction - U2 Code Generation Plan - Approval Prompt
+**Timestamp**: 2026-12-13T21:05:50Z
+**User Input**: (none, approval prompt)
+**AI Response**: "Committed and pushed the approved U2 design and DEC-37 to DEC-39 to u2/solver (dd7b1f0). Wrote construction/plans/u2-eligibility-and-solver-code-generation-plan.md (13 steps). Asked the team to approve the plan, and Saifei to approve the one U3 test change and the point that filling the two contracts connects the real solver. Requirements impact check: no impact, the plan only carries out approved requirements."
+**Context**: CONSTRUCTION - U2 gate 2 (code generation plan). No code written
+
+---
+
+## Construction - U2 Code Generation Plan Approval
+**Timestamp**: 2026-12-13T21:06:39Z
+**User Input**: "Continue to Next Stage: the U2 code generation plan is approved by the team, including the change to the U3 test test_unbuilt_tools_say_so. Yes, commit the plan and push it to u2/solver, then start coding. We'll approve connecting the real solver at the U2 code review, and the merge into main waits until then. If the protobuf downgrade causes any test or vulnerability-scan failure in Step 1, stop and report it before continuing."
+**Status**: Approved by the team. Individual reviewers were not named
+**AI Response**: "Recorded the approval, the Step 1 stop condition and the merge hold in the plan. Committing and pushing the plan, then starting Step 1. Requirements impact check: no impact."
+**Context**: CONSTRUCTION - U2 gate 2 approved
+
+---
