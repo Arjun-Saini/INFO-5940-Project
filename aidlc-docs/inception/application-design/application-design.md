@@ -103,7 +103,7 @@ Every model-callable tool receives `(args, ctx: AgentContext)`. Its input model 
 | IN-1 | Course source adapter | `sources/base.py` (protocol), `sources/class_roster.py` | DATA | `CourseSource` protocol. The Class Roster adapter fetches with `httpx` and validates every API response with Pydantic | US-17 |
 | IN-2 | Prerequisite status classifier 🔒 | `prereq_status.py` | DATA | Classifies each prerequisite field as none, text or missing (FR-ING-02), in Python only, using `NO_PREREQ_PATTERNS` | US-17, 18 |
 | IN-3 | Deriver | `derive.py` | DATA | Model calls for rule trees, topic tags, workload cues and requirement categories. Untrusted text is wrapped in delimiters, and outputs are validated with Pydantic | US-18, 19, MS-01 |
-| IN-4 | Trust gate 🔒 | `trust_gate.py` | DATA | Deterministic checks (a)–(e) from FR-ING-07, with the `UNEXPRESSIBLE_PHRASES` constant. Pure functions, so they can be **re-run by the seed script** (see the misuse case "edited committed cache") | US-18, 19 |
+| IN-4 | Trust gate 🔒 | `trust_gate.py` | DATA | Deterministic checks (a)–(f) from FR-ING-07, with the `UNEXPRESSIBLE_PHRASES` constant. Pure functions, so they can be **re-run by the seed script** (see the misuse case "edited committed cache") | US-18, 19 |
 | IN-5 | Cache | `cache.py` | DATA | Stores derived records in `data/` (committed, Q5:A), keyed by a hash of (input text, model, prompt version). Makes runs resumable | US-18, 20 |
 | IN-6 | Anchor deriver | `anchor.py` | DATA | Finds the most common lecture start date, with `TERM_START` overriding it | US-17 |
 | IN-7 | Ingestion CLI | `__main__.py` | DATA | `python -m app.ingest`: progress display and end-of-run summary | US-17, 20 |
@@ -270,7 +270,7 @@ Every function creates a `Trace`, runs inside `errors.top_level(trace)`, validat
 | `derive.topic_tags(course: Course, vocabulary: list[str])` | | `list[TopicTag]` | IN-3 |
 | `derive.workload(course: Course)` | | `WorkloadSignal` | IN-3, Tier 2 |
 | `derive.requirement_categories(doc_text: str)` | | `list[RequirementCategory]` | IN-3 → IN-4, Tier 2 |
-| `trust_gate.check_rule(rule: PrereqRule, source_text: str, score: float)` | | `GateResult` | IN-4, checks (a)–(e), pure |
+| `trust_gate.check_rule(rule: PrereqRule, source_text: str, score: float)` | | `GateResult` | IN-4, checks (a)–(f), pure |
 | `trust_gate.check_category(category, source_text, score)` | | `GateResult` | IN-4, pure |
 | `cache.get(key: CacheKey)` / `cache.put(key, envelope)` | | `DerivedRecordEnvelope \| None` | IN-5 |
 | `anchor.derive(sections: list[Section], override: date \| None)` | | `date` | IN-6 |
@@ -349,7 +349,7 @@ Each flow below is listed as numbered steps, which is also the text alternative 
 
 #### F2a: `planning.solve_with_checks` (SV-2), shared by F2, F3 and F4
 1. Apply `ConstraintChanges`, if any, to the current `Interpretation`.
-2. Gather candidates from `courses_repo`: courses in topic sets and inclusions, plus fill candidates (eligible ingested courses, minus exclusions) (DEC-22).
+2. Gather candidates from `courses_repo`: courses in topic sets and inclusions, plus fill candidates (eligible ingested courses in the DEC-27 fill pool, minus exclusions) (DEC-22).
 3. For each candidate, call `check_prereqs` to build an `EligibilityMap`. `unmet` courses are dropped, and `needs_confirmation` courses are kept with a penalty.
 4. `solver.solve(problem, time_limit_s)` returns schedules, an infeasible result, or a timeout result.
 5. `checker.check` runs on every schedule. Failing schedules are dropped, and each drop is recorded in the trace.

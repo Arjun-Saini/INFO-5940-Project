@@ -39,7 +39,7 @@ Each flow below is listed as numbered steps, which is also the text alternative 
 
 ### F2a: `planning.solve_with_checks` (SV-2), shared by F2, F3 and F4
 1. Apply `ConstraintChanges`, if any, to the current `Interpretation`.
-2. Gather candidates from `courses_repo`: courses in topic sets and inclusions, plus fill candidates (eligible ingested courses, minus exclusions) (DEC-22).
+2. Gather candidates from `courses_repo`: courses in topic sets and inclusions, plus fill candidates (eligible ingested courses in the DEC-27 fill pool, minus exclusions) (DEC-22).
 3. For each candidate, call `check_prereqs` to build an `EligibilityMap`. `unmet` courses are dropped, and `needs_confirmation` courses are kept with a penalty.
 4. `solver.solve(problem, time_limit_s)` returns schedules, an infeasible result, or a timeout result.
 5. `checker.check` runs on every schedule. Failing schedules are dropped, and each drop is recorded in the trace.

@@ -110,7 +110,7 @@ Every function creates a `Trace`, runs inside `errors.top_level(trace)`, validat
 | `derive.topic_tags(course: Course, vocabulary: list[str])` | | `list[TopicTag]` | IN-3 |
 | `derive.workload(course: Course)` | | `WorkloadSignal` | IN-3, Tier 2 |
 | `derive.requirement_categories(doc_text: str)` | | `list[RequirementCategory]` | IN-3 → IN-4, Tier 2 |
-| `trust_gate.check_rule(rule: PrereqRule, source_text: str, score: float)` | | `GateResult` | IN-4, checks (a)–(e), pure |
+| `trust_gate.check_rule(rule: PrereqRule, source_text: str, score: float)` | | `GateResult` | IN-4, checks (a)–(f), pure |
 | `trust_gate.check_category(category, source_text, score)` | | `GateResult` | IN-4, pure |
 | `cache.get(key: CacheKey)` / `cache.put(key, envelope)` | | `DerivedRecordEnvelope \| None` | IN-5 |
 | `anchor.derive(sections: list[Section], override: date \| None)` | | `date` | IN-6 |

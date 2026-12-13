@@ -473,6 +473,10 @@ The Operations stage will eventually include:
 - **Stage-Level**: Track overall workflow progress in aidlc-state.md
 - **Update immediately**: All progress updates in SAME interaction where work is completed
 
+## MANDATORY: Team Standing Rules (set 2026-12-13)
+1. **Requirements impact check.** Every time you update a document, check whether the change affects `aidlc-docs/inception/requirements/requirements.md` or `aidlc-docs/inception/user-stories/stories.md`. If it does, prompt the team with the specific change and wait for a decision before editing those two files, unless the team has already told you to make that change. Record the check in audit.md, including when there is no impact.
+2. **Document decisions before continuing.** When you make a design decision during code generation that the approved design does not cover, update the affected design documents and the code generation plan BEFORE writing more code. Then apply rule 1 to that update.
+
 ## Prompts Logging Requirements
 - **MANDATORY**: Log EVERY user input (prompts, questions, responses) with timestamp in audit.md
 - **MANDATORY**: Capture user's COMPLETE RAW INPUT exactly as provided (never summarize)

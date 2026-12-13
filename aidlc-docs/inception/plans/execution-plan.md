@@ -210,3 +210,11 @@ The phases align with the README milestones and the tiers in requirements §10.
 | Security Baseline | Compliant. This plan creates no code or infrastructure. It schedules where each enforced rule is designed and verified: SECURITY-11 misuse cases in Application Design; SECURITY-10 tool choices in NFR Requirements; SECURITY-03, 05, 09, 13 and 15 placement in NFR Design; verification in Build and Test. N/A rules are unchanged |
 | PBT (Partial) | Compliant. PBT-09 (framework) is confirmed in NFR Requirements. Properties are identified in Functional Design. PBT-08 seed logging is covered in Build and Test |
 | Resiliency | Disabled |
+
+---
+
+## Amendment: 2026-12-13 (team decision, `construction/plans/u0-to-u3-completion-plan.md`)
+
+- **Scope (Q1:B):** Tier 1 for U0 to U3, plus closing the U3 code review. Tier 2 for U1 to U3 starts only after every unit's Tier 1 and Build and Test are done. Requirement categories are deferred (DEC-28).
+- **Gates (Q2:X):** every stage above keeps its own artifact. Each unit has three gates: (1) its design stages together (Functional Design, plus NFR Requirements and NFR Design where the plan runs them), (2) the code generation plan, and (3) the code review, after the code has been run.
+- **Approvers (Q3:X):** every approval is a team decision, and `audit.md` names who reviewed it. U0 gates need a review from at least one teammate other than Arjun. Saifei approves the U3 code review gate and any change to U3's code.

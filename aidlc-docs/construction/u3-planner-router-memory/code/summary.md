@@ -56,4 +56,4 @@ First run, 2026-12-10, on macOS with Ollama 0.40.21, `qwen3:8b` and `llama3.2:3b
 
 Thinking on took 47 s for one step against 6 s off, which supports leaving it off (NFR-PERF-04).
 
-The fixes have not been run on the real models yet. The 0.6 threshold and the 90% routing target are unmeasured.
+Second run, 2026-12-13, on macOS with Ollama 0.40.22 and the same models: **19 of 19 passed** in 63 s. With Postgres 16 (pgvector 0.8.1), all 266 offline and database tests passed. The 0.6 threshold and the 90% routing target are unmeasured.

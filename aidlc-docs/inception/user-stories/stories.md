@@ -118,9 +118,12 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 - **Given** at least 3 feasible course combinations exist, **when** the solver returns, **then** the 3 schedules differ pairwise in **course sets** (DEC-08). Only if fewer than 3 course combinations exist are schedules allowed that differ only in sections.
 - **Given** any returned schedule, **when** it is displayed, **then** it has no overlapping meetings, no Friday meetings, a valid lecture/discussion/lab combination for every course, 12–18 credits, CS 4820 (explicit inclusion, DEC-23), 2 courses from the confirmed `ml` set, and no `unmet` course.
 - **Given** a solver result is missing CS 4820 (simulated in a test), **when** the separate checker runs, **then** the schedule fails as a missing explicit inclusion and is not displayed.
-- **Given** Jordan asks only for "2 ML electives and no Friday classes" (8 credits, below the default minimum of 12), **when** the solver runs, **then** it fills at least 4 more credits from eligible ingested courses. It never uses an `unmet` or excluded course. The fill courses are ranked by soft preferences, and the panel labels them **solver-chosen** (DEC-22).
+- **Given** Jordan asks only for "2 ML electives and no Friday classes" (8 credits, below the default minimum of 12), **when** the solver runs, **then** it fills at least 4 more credits from eligible ingested courses in the fill pool (DEC-27). It never uses an `unmet` or excluded course. The fill courses are ranked by soft preferences, and the panel labels them **solver-chosen** (DEC-22).
+- **Given** Jordan has completed CS 4820, **when** the solver picks fill courses, **then** it never adds a 5000-level or higher course, an independent study, internship, project-only or seminar course, or CS 5820 (the cross-listed twin of CS 4820) (DEC-27).
+- **Given** Jordan names an eligible 5000-level course explicitly, **when** the solver runs, **then** that course is allowed, because the fill pool limits only solver-chosen courses.
+- **Given** a solver result contains a solver-chosen course outside the fill pool (simulated in a test), **when** the separate checker runs, **then** the schedule fails and is not displayed.
 - **Given** a solver-chosen course (for example MATH 4710), **when** Jordan pins it, **then** it becomes an explicit inclusion. **When** Jordan excludes it, **then** it becomes an explicit exclusion. Either way the schedules are re-solved, and every other choice is kept where feasible.
-- **[Tier 2]** **Given** requirement categories exist, **when** fill courses are ranked, **then** courses that close a remaining CS electives gap rank above courses that don't.
+- **[Deferred, DEC-28]** **Given** requirement categories exist, **when** fill courses are ranked, **then** courses that close a remaining CS electives gap rank above courses that don't.
 - **Given** the separate checker finds a violation in a solver result (simulated in a test), **when** results are prepared, **then** that schedule is **not displayed** and the violation is recorded in the trace.
 - **Given** CS 4782 is `needs_confirmation` for Jordan (its rule was uncertain), **when** the solver ranks schedules, **then** schedules without it rank higher (DEC-14). Any schedule that includes it lists the condition (see US-04).
 - **Given** the solver hits its time limit, **when** it returns, **then** the planner shows any verified schedules found so far, or says it ran out of time. It never hangs.
@@ -144,6 +147,7 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 - **Given** CS 4780's trusted rule "CS 2110 or equivalent, and MATH 1920", and Sam's MATH 1920 plus a reported equivalent for CS 2110, **when** `check_prereqs` runs, **then** it returns `needs_confirmation` with the reason "unverified equivalent to CS 2110; MATH 1920 completed".
 - **Given** the same rule and a student with MATH 1910 only, **when** it runs, **then** it returns `unmet`.
 - **Given** CS 4410's catalog text "CS 3410 or permission of instructor" failed the trust gate (unexpressible wording), **when** it runs for **any** student, **then** it returns `needs_confirmation`, and the reason names the failed check ("wording not expressible: 'permission of instructor'").
+- **Given** a course whose prerequisite text mixes "and" and "or" without a clear grouping (for example "CS 3780 or CS 5780 and CS 2110"), **when** it runs for **any** student, **then** it returns `needs_confirmation`, and the reason says the and/or structure could not be verified (DEC-26).
 - **Given** a course whose prerequisite field the catalog returned **empty**, **when** it runs, **then** it returns `met` with the reason "no prerequisites listed".
 - **Given** a course whose prerequisite field the catalog **did not return**, **when** it runs, **then** it returns `needs_confirmation` with the reason "prerequisite data not provided by the catalog".
 - **Given** a property test adds completed courses to any student, **when** a result was `met`, **then** it stays `met`. A **none** status is always `met`, and an uncertain or missing status is always `needs_confirmation` (NFR-TEST-05(c)).
@@ -179,6 +183,8 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 | Tier | Personas | Owner | Requirements |
 |---|---|---|---|
 | 2 | P1, P2 | DATA (secondary UX) | FR-ELG-02, FR-UI-04 |
+
+> **Deferred past December 16 (DEC-28).** Requirement categories are not being built before the deadline. The criteria below are kept for later.
 
 *Depends on US-19 (requirement categories).*
 
@@ -405,15 +411,19 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 - **Given** the model returns only `course_or_equiv(CS 2110)` for that text (it dropped MATH 1920), **when** the trust gate runs, **then** check (a) fails ("MATH 1920 in source, not in rule"), and the rule is stored as **uncertain**.
 - **Given** "CS 3410 or permission of instructor", **when** the gate runs, **then** check (c) fails, and the rule is uncertain.
 - **Given** "Corequisite: CS 2800", **when** the gate runs, **then** check (c) fails ("corequisite"), and the rule is uncertain.
+- **Given** "CS 2110 and CS 2800", **when** the model returns `or(CS 2110, CS 2800)`, **then** check (f) fails ("and/or structure does not match the source"), and the rule is uncertain, even though both course codes match (DEC-26).
+- **Given** "CS 3780 or CS 5780 and CS 2110", **when** the gate runs, **then** check (f) fails because the grouping is ambiguous, whatever tree the model returns.
 - **Given** a valid tree scored 0.71 (below 0.8), **when** the gate runs, **then** check (d) fails, and the rule is uncertain.
 - **Given** a course description, **when** it is tagged, **then** each tag comes from `TOPIC_TAGS` (enforced by the enum), with a confidence and a justification. A tag scored below 0.8 is stored as uncertain.
 - **Given** unchanged input, model and prompt version, **when** ingestion is re-run, **then** the stored output is identical, and no model call is made (cache hit).
 - **Given** derived records, **when** they are serialized to JSON and back, **then** they are unchanged (NFR-TEST-05(f)).
-- **Given** a property test generates rule trees and source texts, **when** a tree is missing any course code from its source text, **then** it is never trusted. Text containing any course code is never classified as none (NFR-TEST-05(d)).
+- **Given** a property test generates rule trees and source texts, **when** a tree is missing any course code from its source text, or its and/or structure differs from it, **then** it is never trusted. Text containing any course code is never classified as none (NFR-TEST-05(d)).
 
 ---
 
 ### US-19: Derive workload signals and requirement categories
+> **Requirement categories are deferred past December 16 (DEC-28)**, so every criterion about `REQUIREMENTS_DOC` or categories is deferred. The workload criterion stays Tier 2 and starts only after all Tier 1 work and Build and Test.
+
 **As** a team developer (P4), **I want** workload signals and requirement categories derived automatically **so that** "too heavy" and requirement progress work without curation.
 
 | Tier | Personas | Owner | Requirements |
@@ -531,7 +541,7 @@ These points came up while writing concrete criteria and were decided at the sto
 | ID | Point | Decision | Stories |
 |---|---|---|---|
 | OP-01 | Default credit range | DEC-21: `DEFAULT_CREDIT_RANGE` (12–18), editable in the panel (FR-PLN-01, 02) | US-02, US-03 |
-| OP-02 | Filling the credit range | DEC-22: the solver fills from eligible ingested courses (never `unmet` or excluded), ranked by soft preferences and later by requirement gaps. These courses are labeled solver-chosen, and the student can pin or exclude them (FR-PLN-02, FR-ELG-03, 06) | US-03 |
+| OP-02 | Filling the credit range | DEC-22: the solver fills from eligible ingested courses (never `unmet` or excluded, and only from the fill pool in DEC-27), ranked by soft preferences and later by requirement gaps. These courses are labeled solver-chosen, and the student can pin or exclude them (FR-PLN-02, FR-ELG-03, 06) | US-03 |
 | OP-03 | Citations for relative dates | DEC-24: the citation covers the original wording, and the computed date is a labeled interpretation (FR-MAT-07) | US-12 |
 | OP-04 | Week numbering | DEC-25: Monday–Sunday weeks, with Week 1 the week containing the anchor (FR-DL-02, 03) | US-14, US-16 |
 | OP-05 | Explicit inclusions | DEC-23: a hard constraint enforced by the solver and the checker (FR-ELG-03, 08) | US-02, US-03 |
@@ -540,7 +550,7 @@ These points came up while writing concrete criteria and were decided at the sto
 
 ## Coverage: Requirements to Stories
 
-All 79 functional requirements map to at least one story.
+All 79 functional requirements map to at least one story. FR-ING-06 and FR-ELG-02 are deferred with their stories, US-19 (category part) and US-06 (DEC-28).
 
 | Area | Mapping |
 |---|---|

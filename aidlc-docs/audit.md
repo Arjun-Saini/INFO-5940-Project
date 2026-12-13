@@ -386,3 +386,38 @@ can you read the repo and implemented 1. Multi-agent design and 2. Intent identi
 **Context**: CONSTRUCTION - U3 Code Generation, approval gate still open
 
 ---
+
+## Construction - Status Questions (read-only)
+**Timestamp**: 2026-12-13 (exact times not recorded; logged at 2026-12-13T18:11:56Z)
+**User Input**: "Explain current status of aidlc, what steps have been completed, and what the next steps are."
+**User Input**: "How many work units are there"
+**AI Response**: "Reported the stage and unit status, ran the offline tests (252 pass, 14 skipped), and listed the six units. No files changed."
+**Context**: CONSTRUCTION - status review
+
+---
+
+## Construction - Workflow Resumed for U0 to U3
+**Timestamp**: 2026-12-13T18:11:56Z
+**User Input**: "I want to work through the units up to fully completing u3. start aidlc"
+**AI Response**: "Resumed CONSTRUCTION. Loaded the stage rules, requirements, unit artifacts, U3 design and existing code. Pulled the public FA26 CS and MATH rosters to check the design against real data. Created construction/plans/u0-to-u3-completion-plan.md with the sequence, 7 data findings and 7 questions (tier scope, gates, approvers, trust gate structure check, solver fill courses, local tools, requirements document). Prompt: answer the questions in the file. Awaiting answers."
+**Context**: CONSTRUCTION - Functional Design, questions gate
+
+---
+
+## Construction - Completion Plan Answers Received
+**Timestamp**: 2026-12-13T18:27:03Z
+**User Input**: "Answered all 7 questions in u0-to-u3-completion-plan.md. Note Q1:B, Q2:X, Q3:X and Q5:B differ from your recommendations; please follow them, and carry the Q4, Q5 and Q7 changes back to the requirements and user stories. Also set two standing rules: every time you update a document, check whether it affects the requirements and user stories and prompt us; and when you make a design decision during code generation, update the documentation before proceeding. The Workspace State section of aidlc-state.md still says "None yet" for languages and build system; please correct it. Then continue.
+
+Also, Ollama (qwen3:8b, llama3.2:3b) and Docker Desktop are installed and running. You can now run the real FA26 ingestion and the database and live tests."
+**Answers**: Q1:B, Q2:X, Q3:X, Q4:A, Q5:B, Q6:B, Q7:C. Full text in construction/plans/u0-to-u3-completion-plan.md
+**AI Response**: "Scope change recorded: requirement categories deferred past December 16 (FR-ING-06, FR-ELG-02, US-06, category part of US-19) as DEC-28. Added DEC-26 (and/or structure check, FR-ING-07 check f) and DEC-27 (fill pool), and amended DEC-13, DEC-22, FR-ELG-03, FR-ELG-08, NFR-TEST-05(a) and (d), US-03, US-04, US-18, OP-02, the application design and the execution plan (gates, scope, approvers). Added the two standing rules to CLAUDE.md. Corrected the Workspace State section. Ran the existing tests on real services: 266 offline and database tests pass (Postgres 16, pgvector 0.8.1), and 19 of 19 live tests pass (Ollama 0.40.22), recorded in the U3 code summary. Ingestion was not run, because U1's code does not exist yet."
+**Context**: CONSTRUCTION - answers to the completion plan
+
+---
+
+## Construction - U0 Design Gate and Approval Prompt
+**Timestamp**: 2026-12-13T18:27:03Z
+**AI Response**: "Created the U0 functional design (minimal), project-wide NFR requirements and NFR design under construction/u0-foundation/, with 8 decisions listed in construction/plans/u0-foundation-design-plan.md. Security Baseline: no blocking findings. Requirements impact check: 5 possible changes found and put to the team in construction/plans/requirements-impact-questions.md. None are applied yet. The U0 design itself needs no requirement change. Three of its decisions change technical-environment.md, which is updated once approved. Approval prompt: Request Changes / Continue to Next Stage, with the name of at least one teammate who reviewed it."
+**Context**: CONSTRUCTION - U0 gate 1 (Functional Design, NFR Requirements, NFR Design)
+
+---
