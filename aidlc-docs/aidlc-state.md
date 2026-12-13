@@ -4,7 +4,7 @@
 - **Project Name**: CoursePilot
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-24T11:35:03Z
-- **Current Stage**: CONSTRUCTION, U0 Foundation (design gate, awaiting team approval)
+- **Current Stage**: CONSTRUCTION, U0 Foundation, Code Generation Part 2 (generating)
 
 ## Workspace State
 - **Existing Code**: Yes, since 2026-12-10 (`app/`, `tests/`): U3 and the U0 pieces it needs
@@ -33,9 +33,9 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Last Completed**: U0 design documents (2026-12-13). Tests on real services the same day: 266 offline and database tests and 19 live model tests pass
-- **Next Stage**: Approval of the U0 design, then the U0 code generation plan. The U3 code review gate is still open (Saifei)
-- **Status**: Resumed 2026-12-13 by the DATA owner to complete Tier 1 of U0 to U3. Three gates per unit: design, code plan, code review. Every approval is a team decision, and U0 needs at least one other reviewer. Requirement categories are deferred (DEC-28). Open prompts: `construction/plans/requirements-impact-questions.md`
+- **Last Completed**: U0 code generation plan approved by the team (2026-12-13)
+- **Next Stage**: U0 code review gate, then U1 design. The U3 code review gate is still open (Saifei)
+- **Status**: Resumed 2026-12-13 by the DATA owner to complete Tier 1 of U0 to U3. Three gates per unit: design, code plan, code review. Every approval is a team decision, and U0 needs at least one other reviewer. Requirement categories are deferred (DEC-28). The 5 requirements impact prompts are answered and applied (DEC-29 to DEC-31). Demo script update is pending real ingestion data
 
 ## Stage Progress
 ### 🔵 INCEPTION PHASE
@@ -63,14 +63,14 @@ Each coding-agent session reads this table first. Updates follow the one-at-a-ti
 
 | Unit | Owner | Pass | Functional Design | NFR Requirements | NFR Design | Code Generation | Status |
 |---|---|---|---|---|---|---|---|
-| U0 Foundation | All (one integrator) | Tier 1 | Drafted, minimal | Drafted (project-wide) | Drafted | Partly built with U3 | Design gate open. Remaining: tables, derived models, embeddings, startup, Docker, scanning tools |
+| U0 Foundation | All (one integrator) | Tier 1 | Minimal (approved) | Project-wide (approved) | Yes (approved) | Plan approved, generating | In progress |
 | U1 Course Ingestion | DATA (+UX wk 1) | Tier 1 | Yes | — | Yes | Yes | Not started |
 | U1 Course Ingestion | DATA | Tier 2 | Update | — | Update | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
 | U2 Eligibility and Solver | DATA | Tier 1 | Yes | — | Skip | Yes | Not started |
 | U2 Eligibility and Solver | DATA | Tier 2 | Update | — | Skip | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
 | U3 Planner, Router, Memory | PLAN | Tier 1 and refinement | Yes (approved) | — | Yes (approved, light) | Generated | Awaiting code review by Saifei. Live rerun 2026-12-13: 19 of 19 pass |
 | U3 Planner, Router, Memory | PLAN | Tier 2 (+3) | Update | — | Light | Yes | Refinement and topic switching built. Remaining: summarizer, routing and memory evaluation suites (on hold until all Tier 1 work and Build and Test are done) |
-| U4 Materials and Deadlines | MAT | Tier 1 | Yes | — | Yes | Yes | Not started |
+| U4 Materials and Deadlines | MAT | Tier 1 | Yes | — | Yes | Yes | Not started. Adds the `DocumentMeta` and `EventAudit` models for the tables U0 creates |
 | U4 Materials and Deadlines | MAT | Tier 2 | Update | — | Update | Yes | Not started |
 | U5 UI and Evaluation | UX | Tier 1 | Skip | — | Skip | Yes | Not started |
 | U5 UI and Evaluation | UX | Tier 2 | Minimal (evaluation harness) | — | Skip | Yes | Not started |

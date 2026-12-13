@@ -16,7 +16,7 @@ This document records the technical choices for CoursePilot, an AI agent that he
 | Database | PostgreSQL 16 with `pgvector` | Stores courses, sections, prerequisite rules, requirement categories, sessions, messages, document chunks, embeddings, confirmed events, and traces. Accessed with `psycopg` 3 and plain parameterized SQL. |
 | Constraint solver | Google OR-Tools CP-SAT | Selects compatible sections and enforces hard constraints. |
 | PDF parsing | PyMuPDF (`pymupdf`) | Text-based PDFs only. OCR is out of scope. |
-| Embeddings | `bge-small-en-v1.5` via `sentence-transformers`, running locally | Used for document-chunk and course-description search. Downloaded at image build time. |
+| Embeddings | `bge-small-en-v1.5` via `sentence-transformers`, running locally | Used for document-chunk search only. Course search uses course codes, topic tags and full text. Downloaded at image build time. |
 | Calendar export | `icalendar` | Generates `.ics` files from confirmed events only. |
 | HTTP client | `httpx` | Used only by the ingestion script to pull the configured term from the Class Roster API. The running app makes no outbound HTTP calls. |
 | Lint and type check | `ruff` (lint and format), `mypy` | Run before every pull request. |
@@ -28,7 +28,7 @@ Because the models are small and local, the app compensates in code rather than 
 - Temperature is 0 for routing, rewriting, and tool selection.
 - `qwen3` models produce a "thinking" trace by default. The wrapper turns thinking off for routing and tool selection to keep latency low, and the trace records whether it was on.
 - Small models can call a tool with the wrong arguments or skip a needed call. The agent loop treats a failed validation as a tool result the model can see and correct, and the eight-call budget still applies.
-- All hard rules (conflicts, credits, prerequisites, citation validity) are enforced by Python, never by the model. The model only derives the inputs to those rules (rule trees, tags, workload signals) during ingestion, and every derived item carries a confidence. Anything below the configured threshold, or anything that fails validation, is stored as uncertain and makes `check_prereqs` return `needs_confirmation` rather than `met`.
+- All hard rules (conflicts, credits, prerequisites, citation validity) are enforced by Python, never by the model. The model only derives the inputs to those rules (rule trees, tags, workload signals) during ingestion, and every derived item carries a confidence. Anything below the configured threshold, or anything that fails validation or the deterministic trust gate (including its independent check of the and/or structure), is stored as uncertain and makes `check_prereqs` return `needs_confirmation` rather than `met`.
 
 Layout of the application code (matches the README):
 
@@ -38,6 +38,7 @@ app/
   service.py    # handle_message(): single entry point the UI calls
   llm.py        # the only module that talks to Ollama
   config.py     # Pydantic settings from .env; refuses to start on the placeholder password
+  startup.py    # container entry point: checks settings, waits for the database, migrates, seeds, starts Streamlit
   errors.py     # top-level error handler and user-facing errors
   embeddings.py # loads bge-small once and embeds text
   models/       # shared Pydantic data models (no logic), so the solver and checker share data, not code
@@ -63,8 +64,8 @@ tests/          # unit and integration tests
 - **Docker Compose** runs two services:
   - `db`: PostgreSQL 16 with the `pgvector` extension and a named volume so data persists between runs.
   - `app`: the Streamlit app, the agents, the Python tools, the OR-Tools solver, and the local embedding model, in one container. It is served at `http://localhost:8501`, bound to `localhost` only.
-- The `app` container reaches Ollama on the host at `http://host.docker.internal:11434` (set as `OLLAMA_HOST`). This works out of the box on macOS and Windows (Docker Desktop). On Linux, the `app` service adds `extra_hosts: ["host.docker.internal:host-gateway"]`, and the Ollama server is started with `OLLAMA_HOST=172.17.0.1` (the Docker bridge address) so containers can reach it without exposing it to the wider network. Alternatively, Linux teammates can run the app natively with `uv run streamlit run app/ui/chat.py` against Ollama on `localhost`.
-- **Ingestion** (`uv run python -m app.ingest --term FA26 --subjects CS,MATH`) runs once per term, needs internet, and requires Ollama. It pulls the term from the Class Roster API through the `CourseSource` adapter, saves the raw export in `data/`, and derives prerequisite rules, topic tags, workload signals, and requirement categories with the agent model (temperature 0, Pydantic-validated, cached by a hash of the input text and model name). No step needs hand-curated data. Supporting another term or institution means changing `TERM` and `SUBJECTS` in `.env`, or adding a `CourseSource` adapter, and re-running ingestion.
+- The `app` container reaches Ollama on the host at `http://host.docker.internal:11434`. Docker Compose sets this as `OLLAMA_HOST` for the container, overriding `.env`, because that address does not resolve on the host itself. Commands run on the host, such as ingestion, use `OLLAMA_HOST=http://localhost:11434` from `.env`. This works out of the box on macOS and Windows (Docker Desktop). On Linux, the `app` service adds `extra_hosts: ["host.docker.internal:host-gateway"]`, and the Ollama server is started with `OLLAMA_HOST=172.17.0.1` (the Docker bridge address) so containers can reach it without exposing it to the wider network. Alternatively, Linux teammates can run the app natively with `uv run streamlit run app/ui/chat.py` against Ollama on `localhost`.
+- **Ingestion** (`uv run python -m app.ingest --term FA26 --subjects CS,MATH`) runs once per term, needs internet, and requires Ollama. It pulls the term from the Class Roster API through the `CourseSource` adapter, saves the raw export in `data/` without instructor names or NetIDs, and derives prerequisite rules, topic tags, workload signals, and requirement categories with the agent model (temperature 0, Pydantic-validated, cached by a hash of the input text and model name). No step needs hand-curated data. Supporting another term or institution means changing `COURSE_TERM` and `SUBJECTS` in `.env`, or adding a `CourseSource` adapter, and re-running ingestion.
 - A seed script runs on first start and loads the cached export and ingestion outputs into Postgres. It is idempotent, so rerunning it never duplicates rows.
 - The app does not call Class Roster at runtime during the demo.
 - **Internet is needed only for setup and ingestion** (installing Ollama, pulling models, building the Docker image, and running ingestion once per term). Once those are done, the demo needs no internet connection and sends no data to any third party.
@@ -83,23 +84,22 @@ cp .env.example .env
 docker compose up --build
 ```
 
-`.env.example` contains the following variables. The only sensitive value is the local database password: `.env.example` holds a placeholder, each teammate sets their own value in `.env` (never committed), Docker Compose passes it to the `db` service as `POSTGRES_PASSWORD`, and the app refuses to start while the placeholder is still set.
+`.env.example` contains the following variables. The only sensitive value is the local database password: `.env.example` holds a placeholder, each teammate sets their own value in `.env` (never committed), Docker Compose passes it to the `db` service as `POSTGRES_PASSWORD` and builds the app's `DATABASE_URL` from it, and the app refuses to start while the placeholder is still set.
 
 ```text
-OLLAMA_HOST=http://host.docker.internal:11434
+OLLAMA_HOST=http://localhost:11434   # for host runs; Compose sets host.docker.internal for the container
 AGENT_MODEL=qwen3:8b
 ROUTER_MODEL=llama3.2:3b
 OLLAMA_NUM_CTX=8192
-TERM=FA26
+COURSE_TERM=FA26   # not TERM, which every shell already sets
 SUBJECTS=CS,MATH
 TODAY_OVERRIDE=2026-10-14   # optional; unset means the real date in America/New_York
-REQUIREMENTS_DOC=data/requirements/cs-major-checklist.pdf
+REQUIREMENTS_DOC=data/requirements/cs-major-checklist.pdf   # unused for now: requirement categories are deferred (DEC-28)
 TOPIC_TAGS=ml,ai,systems,theory,security,graphics,hci,pl,data
 DERIVE_CONFIDENCE_THRESHOLD=0.8
 DEFAULT_CREDIT_RANGE=12-18     # used when the student gives no credit range
 TERM_START=                 # optional; overrides the week-one anchor derived at ingestion
-POSTGRES_PASSWORD=change-me  # placeholder; set your own value in .env
-DATABASE_URL=postgresql://coursepilot:${POSTGRES_PASSWORD}@db:5432/coursepilot
+POSTGRES_PASSWORD=change-me  # placeholder; set your own (letters and digits only) in .env. Compose builds DATABASE_URL from it
 ```
 
 ## 3. Test Framework

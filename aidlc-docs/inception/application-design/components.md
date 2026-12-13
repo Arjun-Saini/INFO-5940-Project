@@ -43,7 +43,7 @@ Components marked 🔒 hold security-critical logic, which NFR-SEC-11 requires t
 
 | ID | Tool | Module | Owner | Agent | Purpose | Serves |
 |---|---|---|---|---|---|---|
-| T-1 | `search_courses` | `courses.py` | DATA | Planner | Query plus filters, returning up to 10 courses with sections and tags. Hybrid search: full-text plus pgvector over descriptions | US-02, 03 |
+| T-1 | `search_courses` | `courses.py` | DATA | Planner | Query plus filters, returning up to 10 courses with sections and tags. Search by course code, topic tag and full text. No semantic search over descriptions yet: no Tier 1 requirement needs it (U0 design decision 8, 2026-12-13) | US-02, 03 |
 | T-2 | `check_prereqs` | `prereqs.py` | DATA | Planner | Maps the none, trusted, uncertain and missing statuses to a result, evaluating trusted trees with three-valued logic (technical-environment.md §6.2) | US-04 |
 | T-3 | `check_requirements` | `requirements.py` | DATA | Planner | Progress and gaps for each category. Uncertain categories return `needs_confirmation`. **Tier 2** | US-06 |
 | T-4 | `solve_schedule` | `solve_tool.py` (tool wrapper) | DATA | Planner | Input is `ConstraintChanges` only, and the implementation calls **SV-2**. The model never passes raw solver inputs | US-07, MS-02 |
@@ -85,9 +85,9 @@ Every model-callable tool receives `(args, ctx: AgentContext)`. Its input model 
 
 | ID | Component | Module | Owner | Purpose | Serves |
 |---|---|---|---|---|---|
-| FN-1 | Settings 🔒 | `app/config.py` | SHARED | Pydantic settings loaded from the environment (models, `num_ctx`, `TERM`, `SUBJECTS`, `TOPIC_TAGS`, thresholds, `DEFAULT_CREDIT_RANGE`, `TODAY_OVERRIDE`, `TERM_START`, `REQUIREMENTS_DOC`, `DATABASE_URL`). **Refuses to start while `POSTGRES_PASSWORD` is the placeholder** (NFR-SEC-09) | All |
+| FN-1 | Settings 🔒 | `app/config.py` | SHARED | Pydantic settings loaded from the environment (models, `num_ctx`, `COURSE_TERM`, `SUBJECTS`, `TOPIC_TAGS`, thresholds, `DEFAULT_CREDIT_RANGE`, `TODAY_OVERRIDE`, `TERM_START`, `REQUIREMENTS_DOC`, `DATABASE_URL`). **Refuses to start while `POSTGRES_PASSWORD` is the placeholder** (NFR-SEC-09) | All |
 | FN-2 | LLM wrapper | `app/llm.py` | SHARED | `chat` and `chat_structured` (technical-environment.md §6.4). Sets `num_ctx`, temperature 0, and whether thinking is on, and reports token counts. The only module that imports `ollama` | All model use |
-| FN-3 | Embeddings | `app/embeddings.py` | SHARED | Loads the `bge-small-en-v1.5` model once per process and provides `embed(texts)` | T-1, T-5, SV-3 |
+| FN-3 | Embeddings | `app/embeddings.py` | SHARED | Loads the `bge-small-en-v1.5` model once per process and provides `embed_passages(texts)` and `embed_query(text)`. Used only for course materials, not for course search | T-5, SV-3 |
 | FN-4 | Database | `app/db/connection.py`, `migrations/*.sql`, `migrate.py` | SHARED | Connection pool and an ordered plain-SQL migration runner (Q8:A) | All repositories |
 | FN-5 | Repositories | `app/db/{courses,derived,sessions,documents,events,traces}_repo.py` | Each area owns its repo | Typed functions that return Pydantic models. All SQL is parameterized | All persistence |
 | FN-6 | Session state | `app/state.py` | PLAN | The `SessionState` model (with a schema version), `load_state` and `save_state` as one `jsonb` document (Q3:A), and the running summary trigger (Tier 2) | US-01, 09, 13 |

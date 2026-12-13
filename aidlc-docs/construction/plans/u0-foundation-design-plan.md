@@ -11,7 +11,8 @@
 - [x] NFR Design: `nfr-design/`
 - [x] Check Security Baseline and PBT rules
 - [x] Check the impact on requirements and user stories: `requirements-impact-questions.md`
-- [ ] Team approval, with a review from at least one teammate other than Arjun
+- [x] Team approval, with a review from at least one teammate other than Arjun (2026-12-13, reviewed by the whole team)
+- [x] Carry decisions 1 to 3 into `technical-environment.md` and decision 8 into the application design
 
 ## Question categories considered
 

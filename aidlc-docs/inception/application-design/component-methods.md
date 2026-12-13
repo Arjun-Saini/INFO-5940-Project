@@ -126,7 +126,8 @@ Every function creates a `Trace`, runs inside `errors.top_level(trace)`, validat
 | `config.get_settings()` | `Settings` | FN-1. Cached. Refuses to start on the placeholder password |
 | `llm.chat(model, messages, tools=None, *, think: bool, trace)` | `LLMResult` | FN-2 |
 | `llm.chat_structured(model, messages, schema: type[T], *, think: bool, trace)` | `T` | FN-2. Retries once, then raises `StructuredOutputError` |
-| `embeddings.embed(texts: list[str])` | `list[list[float]]` | FN-3 |
+| `embeddings.embed_passages(texts: list[str])` / `embeddings.embed_query(text: str)` | `list[list[float]]` / `list[float]` | FN-3. Separate because bge models need an instruction on queries only. Materials search only |
+| `startup.main()` | exit code | Checks settings, waits for the database, migrates, seeds, then starts Streamlit (U0 design decision 3) |
 | `db.connection.get_conn()` (context manager) | `psycopg.Connection` | FN-4. Rolls back on error |
 | `db.migrate.run()` | `None` | FN-4 |
 | `state.load_state(session_id)` / `state.save_state(session_id, state)` | `SessionState` / `None` | FN-6 |

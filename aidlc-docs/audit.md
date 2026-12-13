@@ -421,3 +421,33 @@ Also, Ollama (qwen3:8b, llama3.2:3b) and Docker Desktop are installed and runnin
 **Context**: CONSTRUCTION - U0 gate 1 (Functional Design, NFR Requirements, NFR Design)
 
 ---
+
+## Construction - U0 Design Approval
+**Timestamp**: 2026-12-13T18:30:48Z
+**User Input**: "First, commit and push. Then, Continue to Next Stage: the team approves the U0 design. Reviewed by the whole team. Two requests with the approval:
+
+Decision 8 drops course embeddings, but components.md T-1 (and FN-3) still say search_courses uses full-text plus pgvector. Carry this change back to the application design files so the design matches the code.
+Decisions 1–3 change technical-environment.md (§1: app/startup.py; §2: OLLAMA_HOST=http://localhost:11434 for host runs with Compose setting host.docker.internal, and DATABASE_URL built by Compose). Please update it.
+
+We also answered all 5 questions in requirements-impact-questions.md (all A). Please apply them to the requirements, user stories, technical-environment.md and README."
+**Status**: Approved. Reviewers: the whole team (Arjun Saini, Saifei Liao, Sai Kanchan Javalkar, Elise Shannon Carpenter)
+**AI Response**: "Committed the earlier work as df25e11 and pushed it to the new branch u0/foundation. Application design: T-1 no longer uses pgvector, FN-3 serves T-5 and SV-3 only, and the embeddings methods and startup.main were updated. technical-environment.md: startup.py, OLLAMA_HOST, DATABASE_URL, embeddings use, COURSE_TERM. Added DEC-29 (corequisite text), DEC-30 (twins and completed courses) and DEC-31 (instructor details), and applied them to the requirements, stories and README. Impact Question 4 waits for the real ingestion run."
+**Context**: CONSTRUCTION - U0 gate 1 approved
+
+---
+
+## Construction - U0 Code Generation Plan and Approval Prompt
+**Timestamp**: 2026-12-13T18:32:28Z
+**AI Response**: "Created construction/plans/u0-foundation-code-generation-plan.md with 15 steps, the shared contract changes and the done criteria. Requirements impact check: the plan needs no further change to requirements.md or stories.md. Approval prompt: approve the U0 code generation plan, or request changes, with reviewer names."
+**Context**: CONSTRUCTION - U0 gate 2 (Code Generation Part 1)
+
+---
+
+## Construction - U0 Code Generation Plan Approval
+**Timestamp**: 2026-12-13T19:45:15Z
+**User Input**: "Approve: the team approves the U0 code generation plan, including the Section.enroll_group shared contract change. Yes, commit and push the latest document changes to u0/foundation, then start U0 code generation. Note for later: DocumentMeta and EventAudit models for the new tables will be added in U4."
+**Status**: Approved by the team. Individual reviewers were not named
+**AI Response**: "Recorded the U4 note in the U0 domain entities and the state file. Committing and pushing to u0/foundation, then starting Part 2. Requirements impact check: none."
+**Context**: CONSTRUCTION - U0 gate 2 approved
+
+---

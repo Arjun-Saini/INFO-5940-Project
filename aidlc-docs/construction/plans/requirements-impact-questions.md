@@ -56,3 +56,13 @@ B) Update only `requirements.md` and `stories.md`
 X) Other (please describe after [Answer]: tag below)
 
 [Answer]: A — Update all four, so the documents match the code (`COURSE_TERM`) and the README reflects DEC-26 to DEC-28.
+
+## Applied 2026-12-13
+
+| Question | Applied to |
+|---|---|
+| 1:A | DEC-29, DEC-19, FR-ING-02, NFR-TEST-05(d), US-04, US-17, US-18, README section 7 |
+| 2:A | DEC-30, FR-ELG-03, FR-ELG-08, NFR-TEST-05(a), US-03, README section 7 |
+| 3:A | DEC-31, FR-ING-01, US-17, technical-environment.md section 2, README section 7 |
+| 4:A | Nothing yet. The demo script is updated after the real ingestion run, in U1 |
+| 5:A | `COURSE_TERM` in requirements.md, stories.md, technical-environment.md and README, plus the application design so it matches. DEC-26 to DEC-28 in the README |

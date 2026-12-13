@@ -24,7 +24,7 @@
   Each story has a primary owner area and, if it crosses areas, a secondary one.
 - **Acceptance criteria**: Given / When / Then for behavior, plus a **UI checklist** where needed.
 - **Fixed settings in every example** unless a story says otherwise:
-  - `TERM=FA26` and `TODAY_OVERRIDE=2026-10-14` (a Wednesday)
+  - `COURSE_TERM=FA26` and `TODAY_OVERRIDE=2026-10-14` (a Wednesday)
   - the default `TOPIC_TAGS` and `DERIVE_CONFIDENCE_THRESHOLD=0.8`
   - a derived week-one anchor of **Wednesday, 2026-08-26**
 
@@ -121,6 +121,9 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 - **Given** Jordan asks only for "2 ML electives and no Friday classes" (8 credits, below the default minimum of 12), **when** the solver runs, **then** it fills at least 4 more credits from eligible ingested courses in the fill pool (DEC-27). It never uses an `unmet` or excluded course. The fill courses are ranked by soft preferences, and the panel labels them **solver-chosen** (DEC-22).
 - **Given** Jordan has completed CS 4820, **when** the solver picks fill courses, **then** it never adds a 5000-level or higher course, an independent study, internship, project-only or seminar course, or CS 5820 (the cross-listed twin of CS 4820) (DEC-27).
 - **Given** Jordan names an eligible 5000-level course explicitly, **when** the solver runs, **then** that course is allowed, because the fill pool limits only solver-chosen courses.
+- **Given** any request, even one that names both CS 4820 and CS 5820, **when** the solver runs, **then** no schedule contains two cross-listed courses. If the student named both, no schedule is feasible (DEC-30).
+- **Given** a completed course that Jordan did not name, **when** the solver runs, **then** it is never scheduled, even if it is in a topic set (DEC-30).
+- **Given** a schedule with two cross-listed courses, or a completed course the student did not name (simulated in a test), **when** the separate checker runs, **then** the schedule fails and is not displayed.
 - **Given** a solver result contains a solver-chosen course outside the fill pool (simulated in a test), **when** the separate checker runs, **then** the schedule fails and is not displayed.
 - **Given** a solver-chosen course (for example MATH 4710), **when** Jordan pins it, **then** it becomes an explicit inclusion. **When** Jordan excludes it, **then** it becomes an explicit exclusion. Either way the schedules are re-solved, and every other choice is kept where feasible.
 - **[Deferred, DEC-28]** **Given** requirement categories exist, **when** fill courses are ranked, **then** courses that close a remaining CS electives gap rank above courses that don't.
@@ -148,7 +151,8 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 - **Given** the same rule and a student with MATH 1910 only, **when** it runs, **then** it returns `unmet`.
 - **Given** CS 4410's catalog text "CS 3410 or permission of instructor" failed the trust gate (unexpressible wording), **when** it runs for **any** student, **then** it returns `needs_confirmation`, and the reason names the failed check ("wording not expressible: 'permission of instructor'").
 - **Given** a course whose prerequisite text mixes "and" and "or" without a clear grouping (for example "CS 3780 or CS 5780 and CS 2110"), **when** it runs for **any** student, **then** it returns `needs_confirmation`, and the reason says the and/or structure could not be verified (DEC-26).
-- **Given** a course whose prerequisite field the catalog returned **empty**, **when** it runs, **then** it returns `met` with the reason "no prerequisites listed".
+- **Given** CS 3110 lists "CS 2110 or equivalent" as its prerequisite and CS 2800 as a corequisite, **when** it runs for **any** student, **then** it returns `needs_confirmation`, and the reason shows the corequisite wording (DEC-29).
+- **Given** a course whose prerequisite field the catalog returned **empty**, with no corequisite text, **when** it runs, **then** it returns `met` with the reason "no prerequisites listed".
 - **Given** a course whose prerequisite field the catalog **did not return**, **when** it runs, **then** it returns `needs_confirmation` with the reason "prerequisite data not provided by the catalog".
 - **Given** a property test adds completed courses to any student, **when** a result was `met`, **then** it stays `met`. A **none** status is always `met`, and an uncertain or missing status is always `needs_confirmation` (NFR-TEST-05(c)).
 
@@ -389,9 +393,9 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 | 1 | P4 | DATA | FR-ING-01, 02, 11, 13; NFR-PORT-02; NFR-SEC-01; NFR-USE-01 |
 
 **Acceptance criteria**
-- **Given** `TERM=FA26` and `SUBJECTS=CS`, **when** the developer runs `uv run python -m app.ingest --term FA26 --subjects CS`, **then** the Class Roster `CourseSource` adapter pulls every course and section, and the raw export is saved in `data/`.
-- **Given** each course, **when** it is stored, **then** it has the course ID, cross-listings, title, description, credits, components, sections, meeting times, section start and end dates, and prerequisite text. Any field the API didn't return is marked **missing**.
-- **Given** a course's prerequisite field was returned empty, or reads "None", **when** it is classified, **then** its status is **none**, with no model call. **Given** the field reads "None, but CS 2110 recommended", **then** it is **not** none, because it contains a course code.
+- **Given** `COURSE_TERM=FA26` and `SUBJECTS=CS`, **when** the developer runs `uv run python -m app.ingest --term FA26 --subjects CS`, **then** the Class Roster `CourseSource` adapter pulls every course and section, and the raw export is saved in `data/` with no instructor names or NetIDs (DEC-31).
+- **Given** each course, **when** it is stored, **then** it has the course ID, cross-listings, title, description, credits, components, sections, meeting times, section start and end dates, and prerequisite text joined with any separate corequisite text (DEC-29). Any field the API didn't return is marked **missing**.
+- **Given** a course's prerequisite field was returned empty, or reads "None", and there is no corequisite text, **when** it is classified, **then** its status is **none**, with no model call. **Given** the field reads "None, but CS 2110 recommended", **then** it is **not** none, because it contains a course code.
 - **Given** most FA26 lecture sections start on 2026-08-26, **when** ingestion finishes, **then** the term's derived anchor is 2026-08-26. If `TERM_START` is set, it overrides the derived anchor.
 - **Given** cached ingestion outputs, **when** the seed script runs twice, **then** the database has no duplicate rows.
 - **Given** a fresh clone, **when** a teammate follows the README (pull models, copy `.env`, run ingestion, `docker compose up --build`), **then** the app runs with no manual database edits, and the database port is not published to the host.
@@ -410,6 +414,7 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 - **Given** "CS 2110 or equivalent, and MATH 1920" (model score 0.93), **when** it is derived, **then** the tree is `and(course_or_equiv(CS 2110), course(MATH 1920))`, and it is **trusted**.
 - **Given** the model returns only `course_or_equiv(CS 2110)` for that text (it dropped MATH 1920), **when** the trust gate runs, **then** check (a) fails ("MATH 1920 in source, not in rule"), and the rule is stored as **uncertain**.
 - **Given** "CS 3410 or permission of instructor", **when** the gate runs, **then** check (c) fails, and the rule is uncertain.
+- **Given** a course with any text in the separate corequisite field, **when** it is ingested, **then** that text is joined to the prerequisite text, and the rule is uncertain (DEC-29).
 - **Given** "Corequisite: CS 2800", **when** the gate runs, **then** check (c) fails ("corequisite"), and the rule is uncertain.
 - **Given** "CS 2110 and CS 2800", **when** the model returns `or(CS 2110, CS 2800)`, **then** check (f) fails ("and/or structure does not match the source"), and the rule is uncertain, even though both course codes match (DEC-26).
 - **Given** "CS 3780 or CS 5780 and CS 2110", **when** the gate runs, **then** check (f) fails because the grouping is ambiguous, whatever tree the model returns.
@@ -448,7 +453,7 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 **Acceptance criteria**
 - **Given** ingestion is interrupted after 120 of 300 courses, **when** it is re-run, **then** only the uncached courses are processed, and progress is shown.
 - **Given** a run finishes, **when** it reports, **then** the summary lists the courses ingested, rules trusted vs. uncertain, uncertain tags and failures.
-- **Given** `TERM=SP27` and `SUBJECTS=CS,MATH`, **when** ingestion runs, **then** no code or data file is edited by hand.
+- **Given** `COURSE_TERM=SP27` and `SUBJECTS=CS,MATH`, **when** ingestion runs, **then** no code or data file is edited by hand.
 - **Given** `AGENT_MODEL=qwen3:4b` on a laptop with 8 GB of memory, **when** the app and ingestion run, **then** they work without code changes. The cache key includes the model name, so 8B outputs aren't reused.
 
 ---
@@ -642,7 +647,7 @@ Nothing is unmapped.
 
 This is the end-to-end demo conversation. It uses only Tier 1 stories, in order. The data is illustrative, so replace course codes, sections and syllabus text with values checked against the FA26 ingestion and the demo syllabus before rehearsing.
 
-**Setup (P4, before the demo):** US-17 and US-18 are done. Ingestion has run with `TERM=FA26`, `SUBJECTS=CS` and `TODAY_OVERRIDE=2026-10-14`, and the app is started with `docker compose up --build`.
+**Setup (P4, before the demo):** US-17 and US-18 are done. Ingestion has run with `COURSE_TERM=FA26`, `SUBJECTS=CS` and `TODAY_OVERRIDE=2026-10-14`, and the app is started with `docker compose up --build`.
 
 | # | Story | Student action or message | Expected result |
 |---|---|---|---|

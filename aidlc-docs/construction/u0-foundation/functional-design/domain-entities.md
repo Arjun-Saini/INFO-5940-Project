@@ -24,6 +24,8 @@
 | `event_audit` | `id` | `event_id`, `at`, `before`, `after` |
 | `sections` (changed) | | adds `enroll_group` |
 
+U0 adds the `documents` and `event_audit` tables only. Their Pydantic models, `DocumentMeta` and `EventAudit`, are added in U4 (team note, 2026-12-13).
+
 Requirement categories and workload signals get no tables, because they are deferred (DEC-28) or Tier 2.
 
 ## Testable Properties
