@@ -6,6 +6,7 @@ This lives in `app.models`, not `app.agents`, because tools need it and must not
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
@@ -36,8 +37,10 @@ class ToolError(BaseModel):
 class ToolFailure(Exception):
     """Raised by a tool to return a ToolError."""
 
-    def __init__(self, kind: ToolErrorKind, message: str) -> None:
+    def __init__(self, kind: ToolErrorKind, message: str, *, rejected: Sequence[str] = ()) -> None:
         super().__init__(message)
+        # What the separate checker found, for the trace only (FR-ELG-08).
+        self.rejected = list(rejected)
         self.error = ToolError(kind=kind, message=message)
 
 

@@ -2,8 +2,8 @@
 
     uv run python -m tests.live.chat
 
-Needs Ollama with the two models. Does not need Postgres. Courses come from the test catalog and
-schedules from a stand-in solver, so neither is real.
+Needs Ollama with the two models. Does not need Postgres. The courses in data/ and the solver are
+the real ones.
 """
 
 from __future__ import annotations
@@ -21,7 +21,6 @@ from app.errors import UserFacingError  # noqa: E402
 from app.models.planning import Schedule  # noqa: E402
 from app.tracing import get_logger  # noqa: E402
 from tests.fakes import catalog  # noqa: E402
-from tests.fakes.planning import FakeSolver  # noqa: E402
 from tests.fakes.storage import Storage  # noqa: E402
 
 SESSION = "terminal"
@@ -33,10 +32,10 @@ Type a message, or:
   /done CS 2110, MATH 1920   set your completed courses
   /help, /quit
 
-Try:  I need 2 ML electives and no Friday classes, and I also want to take CS 4820.
-      /find   then   /keep A   then   swap out the 8am
-      What are the prereqs for CS 4780?
-      What's the late policy for CS 4780?
+Try:  I need 2 ML electives and no Friday classes, and I also want to take CS 3700.
+      /find   then   /keep A   then   keep it under 13 credits
+      Can I take CS 4320?
+      What's the late policy for CS 3780?
 """
 
 
@@ -91,8 +90,7 @@ def main() -> int:
     storage = Storage()
     with pytest.MonkeyPatch.context() as patch:
         storage.install(patch)
-        catalog.install(patch)
-        FakeSolver().install(patch)
+        catalog.install(patch, real=True)
         print(HELP)
         while True:
             try:

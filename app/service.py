@@ -159,12 +159,18 @@ def _solve(
 ) -> PlanResponse:
     trace.agent = "planner"
     context = state.context().model_copy(update={"interpretation": interpretation})
-    result = planning.solve_with_checks(interpretation, changes, context)
+    with trace.span("solve_with_checks") as span:
+        try:
+            result = planning.solve_with_checks(interpretation, changes, context)
+        except ToolFailure as failure:
+            span.set(rejected=failure.rejected)
+            raise
+        span.set(kind=result.kind, count=len(result.schedules), rejected=result.rejected)
     if result.schedules:
         state.candidates = result.schedules
     return PlanResponse(
         trace_id=trace.trace_id,
-        reply=planner.explain(result, trace=trace),
+        reply=planner.explain(result),
         result=result,
         interpretation=interpretation,
     )

@@ -46,14 +46,14 @@ C4 is the largest change. The alternative is to keep the model and accept that s
 ## Steps
 
 - [x] **Step 1. Design documents.** Carry C1 to C8 into `business-rules.md` and `business-logic-model.md` before writing code
-- [ ] **Step 2. Planning.** `app/agents/planner.py`, `app/service.py`: C1, C2, C8. *US-02, US-03, DEC-38*
-- [ ] **Step 3. Refining.** `app/tools/grounding.py`, `app/tools/solve_tool.py`, refine prompt: C3, C6, C7. *US-07, FR-REF-01, MS-02*
-- [ ] **Step 4. Answers.** `planner.py`, `app/router.py`: C4, C5. Enrollment notes are included in the comparison. *US-03, US-04, DEC-34*
-- [ ] **Step 5. Trace.** Schedules that the checker rejected are added to the trace. *FR-ELG-08*
-- [ ] **Step 6. Offline tests.** One for each finding, using the exact model replies that caused it, plus a property test that adding to a plan never loses an earlier limit. *PBT-03*
-- [ ] **Step 7. Live tests on the real solver.** `tests/live/` uses the FA26 data and the real solver: the demo from step 1 to 6, and each finding above. `tests/live/chat.py` uses them too, so the team can try it in a terminal
-- [ ] **Step 8. Run everything.** `pytest`, database tests, live tests twice, `ruff`, `mypy`, `pip-audit`, `gitleaks`. Then the demo in the containers
-- [ ] **Step 9. Documentation.** U3 code summary, README section 2 if needed, and the exact schedules for steps 4 and 6 of the demo script. Then the requirements impact check
+- [x] **Step 2. Planning.** `app/agents/planner.py`, `app/service.py`: C1, C2, C8. *US-02, US-03, DEC-38*
+- [x] **Step 3. Refining.** `app/tools/grounding.py`, `app/tools/solve_tool.py`, refine prompt: C3, C6, C7. *US-07, FR-REF-01, MS-02*
+- [x] **Step 4. Answers.** `planner.py`, `app/router.py`: C4, C5. Enrollment notes are included in the comparison. *US-03, US-04, DEC-34*
+- [x] **Step 5. Trace.** Schedules that the checker rejected are added to the trace. *FR-ELG-08*
+- [x] **Step 6. Offline tests.** One for each finding, using the exact model replies that caused it, plus a property test that adding to a plan never loses an earlier limit. *PBT-03*
+- [x] **Step 7. Live tests on the real solver.** `tests/live/` uses the FA26 data and the real solver: the demo from step 1 to 6, and each finding above. `tests/live/chat.py` uses them too, so the team can try it in a terminal
+- [x] **Step 8. Run everything.** `pytest`, database tests, live tests twice, `ruff`, `mypy`, `pip-audit`, `gitleaks`. Then the demo in the containers
+- [x] **Step 9. Documentation.** U3 code summary, README section 2 if needed, and the exact schedules for steps 4 and 6 of the demo script. Then the requirements impact check
 
 ## Done when
 
@@ -73,6 +73,9 @@ Checked again at approval against the wording of `requirements.md` and `stories.
 
 | # | Step | Decision | Why | Requirements impact |
 |---|---|---|---|---|
+| G1 | 3 | When the model uses an unknown argument name, the error lists the valid names | The model guessed names and ran out of retries (F7). Nothing more is accepted than before | None. MS-02 and BR-02 are unchanged |
+| G2 | 3, 4 | **New finding F9, new rule BR-24.** After a refinement, Python writes what changed, as C4 already does for the comparison | "Keep it under 13 credits" was answered "CS 3780 was dropped, CS 4321 was added" in 3 of 3 tries. CS 3780 was still there, and CS 4320 was the one replaced. The reply also left out that CS 4321 needs a corequisite check | None. FR-REF-01 to 03 and US-07 say what may change, not who writes the reply. FR-ELG-05 (show what to confirm) is now met here too |
+| G3 | 4 | **New finding F10, C5 and BR-18 changed.** Python writes the answer to "Can I take CS 4320?" from the prerequisite result. C5 had the model answer from that result | The eligibility part was right, but with a no-Friday plan the model added a false claim in 6 of 6 tries, such as "CS 4414 does not have any sections that meet on Friday" (both discussions do). A prompt rule against it was tried first and changed nothing (6 of 6) | None. US-04 asks for the result, the catalog text and the reason, and now always gets them |
 
 ## Rules during generation
 

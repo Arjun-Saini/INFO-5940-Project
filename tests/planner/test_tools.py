@@ -133,8 +133,9 @@ def test_contracts_receive_session_data_from_the_context_not_the_model(monkeypat
 
 
 def test_solve_checks_everything_before_solving(solver):
+    asked = CONTEXT.model_copy(update={"request": "add CS 9999"})
     fails("missing_info", solve_schedule, SolveScheduleInput(), CONTEXT)
-    fails("unknown_id", solve_schedule, SolveScheduleInput(add_courses=["CS 9999"]), CONTEXT)
+    fails("unknown_id", solve_schedule, SolveScheduleInput(add_courses=["CS 9999"]), asked)
     fails(
         "missing_info",
         solve_schedule,
@@ -144,7 +145,8 @@ def test_solve_checks_everything_before_solving(solver):
     bare = AgentContext(session_id="s")
     fails("missing_info", solve_schedule, SolveScheduleInput(no_class_days=["Fri"]), bare)
     both = SolveScheduleInput(add_courses=["CS 4320"], drop_courses=["CS 4320"])
-    fails("invalid_args", solve_schedule, both, CONTEXT)
+    asked = CONTEXT.model_copy(update={"request": "add CS 4320, no, drop it"})
+    fails("invalid_args", solve_schedule, both, asked)
     assert solver.calls == []
 
 

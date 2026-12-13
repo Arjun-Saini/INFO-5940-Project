@@ -9,8 +9,9 @@ from __future__ import annotations
 import re
 from collections.abc import Sequence
 from datetime import time
+from typing import Literal
 
-from app.models.courses import DAYS, normalize_day
+from app.models.courses import DAYS, find_course_ids, normalize_day
 
 _DAY = re.compile(r"\b(mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:days?)?\b", re.I)
 _TIME_LIMIT = re.compile(
@@ -49,6 +50,27 @@ def stated_credits(text: str) -> set[float]:
     if "credit" not in text.lower():
         return set()
     return {n for n in map(float, re.findall(r"\d+(?:\.\d+)?", text)) if 1 <= n <= 30}
+
+
+_ASKS_FOR = {
+    "add": re.compile(r"\b(add|include|also|want|take|taking|plus|put|instead|replace)\b", re.I),
+    "drop": re.compile(
+        r"\b(drop|remove|delete|without|skip|cut|lose|exclude|replace|instead|get rid of|"
+        r"take out|leave out|don'?t want|no longer want)\b",
+        re.I,
+    ),
+}
+
+
+def stated_courses(values: Sequence[str], text: str, action: Literal["add", "drop"]) -> list[str]:
+    """The courses among `values` that the student asked to add or drop.
+
+    If the message has course codes, only those. Otherwise it must at least ask for that kind of
+    change, because a student may name a course loosely ("drop the NLP class").
+    """
+    if named := find_course_ids(text):
+        return [c for c in values if c in named]
+    return list(values) if _ASKS_FOR[action].search(text) else []
 
 
 def mentions_workload(text: str) -> bool:

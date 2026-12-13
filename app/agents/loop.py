@@ -142,6 +142,8 @@ def _run_tool(
                     f"{'.'.join(map(str, e['loc'])) or 'arguments'}: {e['msg']}"
                     for e in exc.errors()[:5]
                 )
+                if any(e["type"] == "extra_forbidden" for e in exc.errors()):
+                    problems += f". The arguments are: {', '.join(tool.input_model.model_fields)}"
                 raise ToolFailure("invalid_args", problems) from exc
             output = tool.fn(args, context)
             if not isinstance(output, tool.output_model):
@@ -150,6 +152,8 @@ def _run_tool(
             return ToolRecord(call.name, output=output)
         except ToolFailure as failure:
             span.error = failure.error.kind
+            if failure.rejected:
+                span.set(rejected=failure.rejected)
             return ToolRecord(call.name, error=failure.error)
         except Exception as exc:
             span.error = type(exc).__name__

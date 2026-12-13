@@ -28,7 +28,6 @@ def plan(model):
 
 
 def solve(model, interpretation):
-    model.replies = [say("Three options.")]
     return service.solve_confirmed(SESSION, interpretation)
 
 
@@ -61,7 +60,7 @@ def test_refining_after_keeping(model, solver):
     model.route("refine_schedule")
     model.replies = [call("solve_schedule", replace_sections=["CS 4780-001"]), say("Swapped.")]
     response = service.handle_message(SESSION, "swap out the 8am")
-    assert response.reply == "Swapped."
+    assert "moves CS 4780-001 LEC" in response.reply
     assert response.schedules[0].sections[0].section_id == "CS 4780-002"
     state = load_state(SESSION)
     assert state.candidates == response.schedules
@@ -93,7 +92,7 @@ def test_a_clarifying_question_and_its_answer(model, solver, storage):
 
     model.replies = [call("solve_schedule", replace_sections=["CS 4780-001"]), say("Swapped.")]
     answer = service.handle_message(SESSION, "the first one")
-    assert answer.reply == "Swapped."
+    assert answer.schedules and "CS 4780-002" in answer.reply
     assert load_state(SESSION).pending is None
 
 
@@ -202,7 +201,6 @@ def test_an_edited_interpretation_is_checked(solver):
 
 def test_pinning_and_excluding(model, solver):
     solve(model, plan(model).interpretation)
-    model.replies = [say("ok")]
     service.apply_changes(SESSION, ConstraintChanges(pin=["CS 4320"], exclude=["CS 4782"]))
     saved = load_state(SESSION).interpretation
     assert saved.inclusions == ["CS 4820", "CS 4320"] and saved.exclusions == ["CS 4782"]

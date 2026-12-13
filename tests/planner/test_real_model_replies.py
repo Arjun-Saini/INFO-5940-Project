@@ -48,10 +48,10 @@ def test_promising_to_retry_is_not_an_answer(model, solver, kept):
         call("solve_schedule", **COPIED),
         say("Let me try again with the correct parameters."),
         call("solve_schedule", replace_sections=["CS 4780-001"]),
-        say("Moved CS 4780 to 1:25 PM."),
+        say("Done"),
     ]
     reply = service.handle_message(SESSION, "swap out the 8am").reply
-    assert reply == "Moved CS 4780 to 1:25 PM."
+    assert "moves CS 4780-001 LEC" in reply
 
 
 def test_a_model_that_never_corrects_itself_still_stops(model, solver, kept):
@@ -105,7 +105,9 @@ def test_limits_nobody_asked_for_are_ignored(model, solver, kept, storage):
 def test_limits_the_student_asked_for_are_kept(model, solver, kept, message, arguments):
     model.route("refine_schedule")
     model.replies = [call("solve_schedule", **arguments), say("Done.")]
-    assert service.handle_message(SESSION, message).reply == "Done."
+    before = load_state(SESSION).interpretation
+    assert service.handle_message(SESSION, message).schedules
+    assert load_state(SESSION).interpretation != before
 
 
 def test_empty_text_for_an_optional_argument_means_left_out(model, solver, kept):
@@ -114,7 +116,7 @@ def test_empty_text_for_an_optional_argument_means_left_out(model, solver, kept)
         call("solve_schedule", replace_sections=["CS 4780-001"], no_class_before=""),
         say("Moved."),
     ]
-    assert service.handle_message(SESSION, "swap out the 8am").reply == "Moved."
+    assert service.handle_message(SESSION, "swap out the 8am").schedules
 
 
 def test_a_plan_has_no_midnight_limits(model):

@@ -98,7 +98,9 @@ def solve_with_checks(
         rules = sorted({entry.split(": ")[1] for entry in rejected})
         get_logger("planning").error("the checker rejected a schedule: %s", ", ".join(rules))
         if not passed:  # a bug in the solver or the checker, so never "no schedule exists"
-            raise ToolFailure("failed", "Every schedule failed the separate check.")
+            raise ToolFailure(
+                "failed", "Every schedule failed the separate check.", rejected=rejected
+            )
     return solved.model_copy(
         update={
             "schedules": [

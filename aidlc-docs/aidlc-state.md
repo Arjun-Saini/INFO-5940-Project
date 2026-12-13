@@ -4,10 +4,10 @@
 - **Project Name**: CoursePilot
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-24T11:35:03Z
-- **Current Stage**: CONSTRUCTION, U3 Planner, Router, Memory: connect the real solver and finish Tier 1 (code in progress)
+- **Current Stage**: CONSTRUCTION, between units: U0 to U3 Tier 1 complete. Next is U4 Materials and Deadlines, Tier 1, not started
 
 ## Workspace State
-- **Existing Code**: Yes, since 2026-12-10 (`app/`, `tests/`): U3 and the U0 pieces it needs
+- **Existing Code**: Yes, since 2026-12-10 (`app/`, `tests/`): U0 to U3, Tier 1
 - **Programming Languages**: Python 3.12, SQL (PostgreSQL migrations)
 - **Build System**: uv with `pyproject.toml` (hatchling) and `uv.lock`. Docker Compose for the app and database
 - **Project Structure**: One Python package, `app/` (agents, db, models, tools, ui, router, service, startup), with `tests/`. The chat page is a placeholder. Course ingestion (`app/ingest/`) is built, with real FA26 CS data in `data/`
@@ -33,9 +33,30 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Last Completed**: U2 Tier 1 code approved by the team (2026-12-13), including connecting the real solver. U0, U1 and U2 are merged into `main`
-- **Next Stage**: The rest of U3, then U4, Tier 1 only, with three gates per unit. U5 and Build and Test come after. The U3 code review gate is still open (Saifei)
-- **Status**: Resumed 2026-12-13 by the DATA owner to complete Tier 1 of U0 to U3. Three gates per unit: design, code plan, code review. Every approval is a team decision, and U0 needs at least one other reviewer. Requirement categories are deferred (DEC-28). The 5 requirements impact prompts are answered and applied (DEC-29 to DEC-31). Questions 7 to 13 are answered and applied (DEC-33 to DEC-39). The demo script uses checked FA26 data, except the exact schedules, which wait for the real solver
+- **Last Completed**: U3 Tier 1 code approved by the team (2026-12-13), including decisions G1 to G3. U0 to U3 are merged into `main`
+- **Next Stage**: U4 Tier 1, functional design and NFR design. Start from the first unchecked item under "Remaining Tier 1 Work"
+- **Status**: Paused 2026-12-13 after U3, at the team's request. Three gates per unit: design, code plan, code review. Every approval is a team decision. Requirement categories are deferred (DEC-28). Questions 7 to 13 and the requirements impact prompts are answered and applied (DEC-29 to DEC-39). The demo script uses checked FA26 data, including the exact schedules. The syllabus details wait for U4
+
+## Remaining Tier 1 Work
+The next session starts at the first unchecked item. Final deadline: December 16, 2026.
+
+- [x] U0 Foundation
+- [x] U1 Course Ingestion
+- [x] U2 Eligibility and Solver
+- [x] U3 Planner, Router, Memory
+- [ ] **U4 gate 1, design.** Functional design and NFR design, written to `aidlc-docs/construction/u4-materials-and-deadlines/`. Ask the team which syllabus the demo uses (`cs3780-syllabus.pdf` in the demo script)
+- [ ] U4 gate 2, code generation plan. Commit it to a new branch from `main`
+- [ ] U4 gate 3, code review
+- [ ] U5 UI and Evaluation, Tier 1: code plan, then code review (no design stage)
+- [ ] Build and Test
+- [ ] Decide on Tier 2 for U1 to U3. Mark what stays unbuilt as deferred in `requirements.md` and `stories.md`
+
+**Notes for U4**
+- The functions to fill in are listed under "For teammates" in `construction/u3-planner-router-memory/code/summary.md`. Until then they answer `unavailable`.
+- Add the `DocumentMeta` and `EventAudit` models. The tables already exist (U0).
+- Add `pymupdf` and `icalendar` to `pyproject.toml`, and run `pip-audit` again.
+- Fill in the syllabus text, dates and pages in steps 7 to 14 of the demo script in `stories.md`, from the chosen syllabus. Ask the team before editing that file (team standing rule 1).
+- To see the app work without a UI: `uv run python -m tests.live.chat`.
 
 ## Stage Progress
 ### 🔵 INCEPTION PHASE
@@ -68,7 +89,7 @@ Each coding-agent session reads this table first. Updates follow the one-at-a-ti
 | U1 Course Ingestion | DATA | Tier 2 | Update | — | Update | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
 | U2 Eligibility and Solver | DATA | Tier 1 | Yes (approved) | — | Skip | Approved | Complete. The real solver is connected |
 | U2 Eligibility and Solver | DATA | Tier 2 | Update | — | Skip | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
-| U3 Planner, Router, Memory | PLAN | Tier 1 and refinement | Yes (approved) | — | Yes (approved, light) | Generated | Real solver connected, 19 of 19 live tests pass with it. Plan for the remaining work (`u3-real-solver-code-generation-plan.md`) approved 2026-12-13, code in progress. Branch `u3/real-solver` |
+| U3 Planner, Router, Memory | PLAN | Tier 1 and refinement | Yes (approved) | — | Yes (approved, light) | Approved | Complete. Runs on the real solver and FA26 data, 29 of 29 live tests pass |
 | U3 Planner, Router, Memory | PLAN | Tier 2 (+3) | Update | — | Light | Yes | Refinement and topic switching built. Remaining: summarizer, routing and memory evaluation suites (on hold until all Tier 1 work and Build and Test are done) |
 | U4 Materials and Deadlines | MAT | Tier 1 | Yes | — | Yes | Yes | Not started. Adds the `DocumentMeta` and `EventAudit` models for the tables U0 creates |
 | U4 Materials and Deadlines | MAT | Tier 2 | Update | — | Update | Yes | Not started |

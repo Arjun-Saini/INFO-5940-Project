@@ -21,6 +21,7 @@
 | A refinement never drops a constraint it did not mention | Invariant | PBT-03 |
 | Adding to a plan never loses an earlier limit the message does not mention | Invariant | PBT-03 |
 | Every course and credit count in the comparison matches the schedules | Invariant | PBT-03 |
+| The changes listed after a refinement, applied to the starting schedule, give the new schedule | Invariant | PBT-03 |
 | No course is both pinned and excluded after a refinement | Invariant | PBT-03 |
 | Normalizing a course code twice equals normalizing it once | Idempotence | advisory |
 | Routed course IDs always appear in the message, recent turns or state | Invariant | PBT-03 |

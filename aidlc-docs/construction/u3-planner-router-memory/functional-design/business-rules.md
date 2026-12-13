@@ -19,9 +19,10 @@
 | BR-15 | Traces hold tool names, arguments, result kinds, timings and tokens. Never document text or tool results | FR-TRC-03 |
 | BR-16 | A tool whose owner has not built it returns `unavailable`, and the agent says so. It never returns made-up results | NFR-SEC-15 |
 | BR-17 | A reply after a rejected tool call is sent back to the model, at most twice. Saying "let me try again" is not an answer | FR-AGT-02, live testing |
-| BR-18 | Catalog questions that name a course are looked up by Python before the model is asked, together with this student's prerequisite result. The model answers from both | Live testing, US-04 |
+| BR-18 | Catalog questions that name a course are looked up by Python before the model is asked, together with this student's prerequisite result. The model answers from both. If the question is whether the student can take the course, Python writes the answer from the prerequisite result and no model is used. It says that the schedule and limits were not checked | Live testing, US-04, NFR-COR-02 |
 | BR-19 | If the student already has a plan, a new planning message adds to it. A new limit on the same thing replaces the old one, and the latest mention of a course wins. "Start over" or "new schedule" clears the plan first. The panel shows the whole plan before anything is solved | FR-REF-02, live testing |
 | BR-20 | Topic courses start selected only if their tag is trusted and their level is 1000 to 4000 | DEC-38 |
 | BR-21 | Python writes the comparison of the schedules from the results. No model is used | Live testing |
 | BR-22 | A change is made to the schedule the message names, else the kept one, else schedule A. This holds for chat and for buttons | US-03, FR-REF-01 |
 | BR-23 | Schedules that the separate checker rejected are recorded in the trace, also when it rejected all of them | FR-ELG-08 |
+| BR-24 | When a refinement finds schedules, Python writes the whole reply: what each schedule changes compared with the one the student started from, then what to confirm and the enrollment notes (as in BR-21). The model's own text is not shown | Live testing, FR-ELG-05, NFR-SEC-15 |

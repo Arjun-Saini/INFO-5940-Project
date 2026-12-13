@@ -629,3 +629,44 @@ Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the 
 **Context**: CONSTRUCTION - U3 code plan approved
 
 ---
+
+## Construction - U3 Design Decisions During Code Generation (G1, G2)
+**Timestamp**: 2026-12-13T22:20:33Z
+**User Input**: (none, continues the request logged under "U3 Code Generation Plan Approval (2 of 2)")
+**AI Response**: "The new code passes the 10 new live tests on the real solver, but reading the replies showed a new problem, F9: after a refinement, the model described the change wrongly in 3 of 3 tries. Recorded G1 (errors list valid argument names) and G2 (Python writes the refinement reply, BR-24) in the design documents and the plan before writing the code. Requirements impact check: compared with FR-REF-01 to 03, FR-ELG-05, FR-PLN-06 and US-07, no update to requirements.md or stories.md needed."
+**Context**: CONSTRUCTION - U3 code generation, team standing rules 1 and 2. G2 goes beyond the approved C4, so it is pointed out at the code review gate
+
+---
+
+## Construction - U3 Design Decision During Code Generation (G3)
+**Timestamp**: 2026-12-13T22:33:00Z (to the nearest few minutes)
+**User Input**: (none, continues the request logged under "U3 Code Generation Plan Approval (2 of 2)")
+**AI Response**: "The demo run in the containers showed F10: a correct eligibility answer also claimed that a Friday class fits a no-Friday limit. Recorded G3 (BR-18 extended: catalog answers do not comment on the schedule or limits) in the business rules and the plan before changing the prompt. Requirements impact check: compared with US-04 and NFR-SEC-15, no update to requirements.md or stories.md needed."
+**Context**: CONSTRUCTION - U3 code generation, team standing rules 1 and 2
+
+---
+
+## Construction - U3 Design Decision During Code Generation (G3 revised)
+**Timestamp**: 2026-12-13T22:35:00Z (to the nearest few minutes)
+**User Input**: (none, continues the request logged under "U3 Code Generation Plan Approval (2 of 2)")
+**AI Response**: "The prompt rule from the first version of G3 did not work: the false claim appeared in 6 of 6 eligibility questions before and after it. Revised G3 in the business rules, the logic model and the plan before changing the code: Python writes the answer to eligibility questions. This replaces the second half of the approved C5, so it is pointed out at the code review gate. Requirements impact check: compared with US-04, FR-ELG-01 and NFR-COR-02, no update to requirements.md or stories.md needed."
+**Context**: CONSTRUCTION - U3 code generation, team standing rules 1 and 2
+
+---
+
+## Construction - U3 Code Review Approval Prompt
+**Timestamp**: 2026-12-13T22:46:03Z
+**User Input**: (none, approval prompt. Continues the request logged under "U3 Code Generation Plan Approval (2 of 2)")
+**AI Response**: "Finished steps 2 to 9. 529 offline and database tests pass, 29 of 29 live tests pass in 3 of 3 runs, and steps 1 to 6 of the demo ran in the containers with the real models, solver and data. ruff, mypy, pip-audit and gitleaks are clean. F1 to F8 no longer happen. F9 and F10 were found and fixed, and G2 and G3 go beyond the approved C4 and C5. Requirements impact check: no change to requirements.md. stories.md changed only in the demo script, where steps 4 and 6 now name the exact schedules, as agreed under Impact Question 4. Asked Saifei and the team to review the code, and whether to commit, push and merge."
+**Context**: CONSTRUCTION - U3 gate 3 (code review). Nothing committed since the plan
+
+---
+
+## Construction - U3 Code Review Approval
+**Timestamp**: 2026-12-13T22:49:45Z
+**User Input**: "Continue to Next Stage: the U3 code is approved by the team, including G1, G2 and G3. This closes the open U3 code review gate; mark U3 Tier 1 complete in aidlc-state.md. Add the two known limits (model-written answers to other course questions, and mixed requests without a course code) to the README's limitations. Then commit, push u3/real-solver, merge it into main and push. Stop there: do not start U4. Update aidlc-state.md so the next session (U4, Tier 1) can pick up from the first unchecked item."
+**Status**: Approved by the team, including G1 to G3. Individual reviewers were not named. The U3 code review gate is closed
+**AI Response**: "Marked U3 Tier 1 complete, added the two limits to the README, and added a checklist of the remaining Tier 1 work to aidlc-state.md. Committing, pushing u3/real-solver, merging into main and pushing. Stopping before U4. Requirements impact check: no impact, the README limits and the state file describe approved behavior."
+**Context**: CONSTRUCTION - U3 gate 3 approved. U3 Tier 1 complete. Session paused before U4
+
+---

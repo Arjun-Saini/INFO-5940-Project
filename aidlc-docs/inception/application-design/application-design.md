@@ -221,7 +221,7 @@ Every function creates a `Trace`, runs inside `errors.top_level(trace)`, validat
 |---|---|---|---|
 | `interpret(text, state, *, trace)` | | `Interpretation` | Phase 1, run with `INTERPRET_SPEC`, so it **cannot call `solve_schedule`**. Applies `DEFAULT_CREDIT_RANGE` when no range is given and maps topic phrases to `TOPIC_TAGS` |
 | `refine(text, decision, state, *, trace)` | | `PlanResponse` | Refinement loop, run with `REFINE_SPEC`, that resolves the reference into `ConstraintChanges` and calls the `solve_schedule` tool (Follow-up 1:A) |
-| `explain(result: SolveResult)` | | `str` | Compares the schedules after phase 2. Written by Python, so it is always true (U3 BR-21) |
+| `explain(result: SolveResult, before: Schedule \| None = None)` | | `str` | Compares the schedules after phase 2, or with `before`, says what each one changes. Written by Python, so it is always true (U3 BR-21, BR-24) |
 | `INTERPRET_SPEC` | | `AgentSpec` | Allowlist: `search_courses` **only** (AD-11) |
 | `REFINE_SPEC` | | `AgentSpec` | Allowlist: `search_courses`, `check_prereqs`, `check_requirements`, `solve_schedule` |
 
@@ -362,7 +362,7 @@ Each flow below is listed as numbered steps, which is also the text alternative 
 1. **[model]** `route_message` returns `refine_schedule`. If the reference is ambiguous (two 8 AM sections), return a clarifying question and stop.
 2. **[model]** `planner.refine` runs the agent loop with `REFINE_SPEC`. The model resolves the reference and calls `solve_schedule(ConstraintChanges(replace_sections=[CS 4780-001]))`.
 3. The tool validates the arguments and runs F2a. The result goes back to the model.
-4. **[model]** The finalizer writes the reply. The loop allows at most 8 calls in total.
+4. Python writes the reply from the old and new schedules (U3 BR-24). The loop allows at most 8 calls in total.
 
 #### F4: Pin or exclude a solver-chosen course
 `apply_changes(session_id, ConstraintChanges(pin=[…]) or (exclude=[…]))` → F2a → `explain` → `PlanResponse`.

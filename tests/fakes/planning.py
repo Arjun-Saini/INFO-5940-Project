@@ -59,3 +59,14 @@ class FakeSolver:
 
     def install(self, patch: pytest.MonkeyPatch) -> None:
         patch.setattr(planning, "solve_with_checks", self.solve)
+
+
+class Watched:
+    """The real solver, recording what it was asked."""
+
+    def __init__(self, real) -> None:
+        self.real, self.calls = real, []
+
+    def __call__(self, interpretation, changes, ctx) -> SolveResult:
+        self.calls.append((interpretation, changes, ctx))
+        return self.real(interpretation, changes, ctx)

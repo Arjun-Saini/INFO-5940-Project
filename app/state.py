@@ -63,7 +63,9 @@ class SessionState(BaseModel):
         self._unsaved.append(turn)
 
     def context(self, request: str = "", working_schedule: Schedule | None = None) -> AgentContext:
-        """What tools may know about this session."""
+        """What tools may know about this session. A change is made to the schedule given, else the
+        kept one, else schedule A (BR-22)."""
+        first = self.candidates[0] if self.candidates else None
         return AgentContext(
             session_id=self.session_id,
             request=request,
@@ -71,7 +73,7 @@ class SessionState(BaseModel):
             completed_courses=self.completed_courses,
             reported_equivalents=self.reported_equivalents,
             interpretation=self.interpretation,
-            working_schedule=working_schedule or self.active_schedule,
+            working_schedule=working_schedule or self.active_schedule or first,
         )
 
     def snapshot(self) -> SessionSnapshot:

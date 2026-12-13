@@ -7,7 +7,6 @@ from datetime import time
 import pytest
 
 from app.agents import materials, planner
-from app.errors import LLMUnavailableError
 from app.models.agent import ToolFailure
 from app.models.chat import RouteDecision, RouteDetails
 from app.models.events import IcsFile, NothingToExport
@@ -175,8 +174,8 @@ SWAP = call("solve_schedule", replace_sections=["CS 4780-001"])
 
 
 def test_swapping_a_section(model, trace, solver):  # US-07
-    result = refine(model, trace, SWAP, say("Moved CS 4780 to 1:25 PM."))
-    assert result.changed and result.reply == "Moved CS 4780 to 1:25 PM."
+    result = refine(model, trace, SWAP, say("Done"))
+    assert result.changed and "moves CS 4780-001 LEC" in result.reply
     assert [s.section_id for s in result.result.schedules[0].sections][0] == "CS 4780-002"
     _, changes, ctx = solver.calls[0]
     assert changes.replace_sections == ["CS 4780-001"]
@@ -240,23 +239,17 @@ def test_the_schedule_named_in_the_message_is_used(model, trace, solver):
 # --- Explain
 
 
-def test_explaining_uses_no_tools_and_only_the_facts(model, trace):
-    model.replies = [say("A is lighter.")]
-    result = SolveResult(kind="schedules", schedules=canned())
-    assert planner.explain(result, trace=trace) == "A is lighter."
-    assert model.seen[0]["tools"] == []
-    assert "CS 4782" in model.seen[0]["messages"][-1]["content"]
-
-
-def test_schedules_are_still_described_if_the_model_is_down(model, trace):
-    model.replies = [LLMUnavailableError("down")]
-    reply = planner.explain(SolveResult(kind="schedules", schedules=canned()), trace=trace)
-    assert "Schedule A" in reply and "To confirm: CS 4782" in reply
+def test_schedules_are_compared_without_the_model(model):  # BR-21
+    reply = planner.explain(SolveResult(kind="schedules", schedules=canned()))
+    assert "I found 3 schedules. All of them have CS 4820." in reply
+    assert "**Schedule A**, 12 credits: CS 4780, CS 4740 and CS 4820." in reply
+    assert '- CS 4782 (B, C): "CS 4780 or permission of instructor"' in reply
+    assert model.seen == []
 
 
 @pytest.mark.parametrize("kind, part", [("timeout", "ran out of time"), ("infeasible", "relax")])
-def test_failures_are_explained_without_the_model(model, trace, kind, part):
-    assert part in planner.explain(SolveResult(kind=kind), trace=trace)
+def test_failures_are_explained_without_the_model(model, kind, part):
+    assert part in planner.explain(SolveResult(kind=kind))
     assert model.seen == []
 
 

@@ -206,6 +206,8 @@ uv export --locked --no-dev --format cyclonedx1.5 -o /tmp/sbom.json
 **Known planning limitations.**
 - The Class Roster does not mark CS 2112 as overlapping CS 2110, although they cover similar topics. A student who completed CS 2110 can still be offered CS 2112, and can exclude it.
 - A student early in the program can be offered an advanced course such as CS 4787 as `needs_confirmation`, because its prerequisite text is ambiguous and CoursePilot does not guess. Schedules with fewer such courses rank first. Check the condition shown with the course before enrolling.
+- The model writes the answers to general course questions, such as "What is CS 4820 about?", so a detail can be wrong. Check it against the Class Roster. Python writes the schedule comparisons, the changes after a refinement, and the answers to "Can I take ...?".
+- If one message names a course by code and another only by description, such as "replace CS 2850 with the NLP class", only the course with a code is changed. Give both codes, or ask for one change at a time.
 
 **Known security limitations.** Streamlit cannot set custom HTTP security headers, so the app relies on being reachable only from your own machine. The database is not encrypted by the app, so turn on your laptop's disk encryption (FileVault or BitLocker).
 

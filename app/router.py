@@ -62,6 +62,8 @@ Examples:
 "Move my 8am lecture and keep Fridays free" -> refine_schedule
 "no classes before 9am please" (they have a schedule) -> refine_schedule
 "what are the prereqs for CS 4780?" -> ask_course_info, catalog
+"can I take CS 4780?" -> ask_course_info, catalog
+"am I eligible for CS 4780?" -> ask_course_info, catalog
 "what's the late policy for CS 4780?" -> ask_course_info, materials
 "when is homework 3 due?" -> ask_deadline
 "what's due this week?" -> ask_deadline
