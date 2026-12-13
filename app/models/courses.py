@@ -70,6 +70,8 @@ class Section(BaseModel):
     section_id: SectionId
     course_id: CourseId
     component: str = Field(max_length=10)  # LEC, DIS, LAB, ...
+    # A student takes all of a course's components from one enrollment group.
+    enroll_group: int = Field(1, ge=1)
     meetings: list[Meeting] = Field(default_factory=list, max_length=20)
     start_date: date | None = None
     end_date: date | None = None

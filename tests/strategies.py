@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-from datetime import time
+from datetime import UTC, time
 
 from hypothesis import strategies as st
 
 from app.models.chat import ClarifyOption, PendingClarification, RouteDecision, RouteDetails
 from app.models.courses import DAYS
+from app.models.derived import DerivedRecordEnvelope, PrereqRecord, PrereqRule, RecordStatus
 from app.models.planning import (
     ConstraintChanges,
     CreditRange,
@@ -117,4 +118,53 @@ states = st.builds(
     pending=st.none() | pending,
     summary=st.text(max_size=100),
     turns=st.lists(st.builds(Turn, user=text, assistant=text), max_size=4),
+)
+
+# --- Prerequisites
+
+leaves = st.builds(PrereqRule, op=st.sampled_from(["course", "course_or_equiv"]), course=course_ids)
+rules = st.recursive(
+    leaves,
+    lambda children: st.builds(
+        PrereqRule,
+        op=st.sampled_from(["and", "or"]),
+        children=st.lists(children, min_size=2, max_size=3),
+    ).filter(lambda rule: rule.depth() <= 5),
+    max_leaves=12,
+)
+scores = st.floats(0, 1)
+_checks = st.lists(text, min_size=1, max_size=3)
+prereq_records = st.one_of(
+    st.builds(
+        PrereqRecord,
+        course_id=course_ids,
+        status=st.sampled_from([RecordStatus.NONE, RecordStatus.MISSING]),
+        source_text=st.text(max_size=30),
+    ),
+    st.builds(
+        PrereqRecord,
+        course_id=course_ids,
+        status=st.just(RecordStatus.TRUSTED),
+        rule=rules,
+        source_text=text,
+        model_score=scores,
+        failed_checks=st.just([]),
+    ),
+    st.builds(
+        PrereqRecord,
+        course_id=course_ids,
+        status=st.just(RecordStatus.UNCERTAIN),
+        rule=st.none() | rules,
+        source_text=text,
+        model_score=st.none() | scores,
+        failed_checks=_checks,
+    ),
+)
+envelopes = st.builds(
+    DerivedRecordEnvelope[PrereqRecord],
+    input_hash=st.from_regex(r"[0-9a-f]{64}", fullmatch=True),
+    model=st.just("qwen3:8b"),
+    prompt_version=st.just("v1"),
+    created_at=st.datetimes(timezones=st.just(UTC)),
+    payload=prereq_records,
 )

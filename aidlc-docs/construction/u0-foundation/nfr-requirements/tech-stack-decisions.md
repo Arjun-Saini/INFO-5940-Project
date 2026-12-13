@@ -4,7 +4,7 @@ The stack is fixed by technical-environment.md. U0 adds these packages from its 
 
 | Item | Version | Notes |
 |---|---|---|
-| `sentence-transformers` | Pinned in `uv.lock` | Large, because it brings PyTorch. The image uses the CPU-only build |
+| `sentence-transformers` | Pinned in `uv.lock` | Large, because it brings PyTorch. **Changed during code generation, 2026-12-13:** the image uses PyPI's build, which includes unused NVIDIA libraries, because the CPU-only build is not on PyPI and NFR-SEC-10 allows only PyPI. See impact Question 6 |
 | `streamlit` | 1.40 or later, pinned in `uv.lock` | Needed for the container to start |
 | Embedding model | `BAAI/bge-small-en-v1.5` at `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a` | MIT license. Downloaded when the image is built |
 | Postgres image | `pgvector/pgvector:0.8.1-pg16` | All database tests pass on it |

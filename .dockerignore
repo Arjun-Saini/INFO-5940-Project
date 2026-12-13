@@ -1,0 +1,7 @@
+# Nothing is sent to the build except what is listed here, so .env can never reach an image.
+*
+!pyproject.toml
+!uv.lock
+!app
+!.streamlit
+**/__pycache__

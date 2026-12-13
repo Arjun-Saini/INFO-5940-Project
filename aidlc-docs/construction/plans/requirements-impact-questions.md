@@ -66,3 +66,16 @@ X) Other (please describe after [Answer]: tag below)
 | 3:A | DEC-31, FR-ING-01, US-17, technical-environment.md section 2, README section 7 |
 | 4:A | Nothing yet. The demo script is updated after the real ingestion run, in U1 |
 | 5:A | `COURSE_TERM` in requirements.md, stories.md, technical-environment.md and README, plus the application design so it matches. DEC-26 to DEC-28 in the README |
+
+# Round 2: U0 code generation
+
+## Question 6
+PyPI's Linux build of PyTorch brings in several gigabytes of NVIDIA libraries that CoursePilot never uses. Measured on 2026-12-13: the image is 10.3 GB, and building it nearly filled a laptop that had 26 GB free. The CPU-only build is published on PyTorch's official index (`download.pytorch.org/whl/cpu`), but NFR-SEC-10 says packages come only from PyPI. Which should the image use?
+
+A) Allow PyTorch's official index for the `torch` package only, still pinned and hash-checked in `uv.lock`, and amend NFR-SEC-10 (recommended: a much smaller image and faster builds)
+
+B) Keep PyPI only. No requirement change, but a much larger image
+
+X) Other (please describe after [Answer]: tag below)
+
+[Answer]: A — Allow PyTorch's official CPU index (`download.pytorch.org/whl/cpu`) for the `torch` package only, pinned and hash-checked in `uv.lock`, and amend NFR-SEC-10 with that single exception and its reason. A 10 GB image that nearly fills a laptop disk would stop teammates from running the product, which the assignment requires each of us to do. The official PyTorch index is the publisher's own source, and every other package still comes only from PyPI.

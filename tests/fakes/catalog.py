@@ -1,16 +1,18 @@
-"""The fixture catalog, standing in for app.db.courses_repo."""
+"""The fixture catalog, standing in for app.db.courses_repo and derived_repo."""
 
 from __future__ import annotations
 
 import json
 import re
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
 import pytest
 
-from app.db import courses_repo
+from app.db import courses_repo, derived_repo
 from app.models.courses import Course, find_course_ids
+from app.models.derived import PrereqRecord, RecordStatus, TermInfo
 
 FIXTURE = Path(__file__).parents[1] / "fixtures" / "catalog" / "courses.json"
 
@@ -19,6 +21,22 @@ FIXTURE = Path(__file__).parents[1] / "fixtures" / "catalog" / "courses.json"
 def all_courses() -> dict[str, Course]:
     courses = json.loads(FIXTURE.read_text())["courses"]
     return {c["course_id"]: Course.model_validate(c) for c in courses}
+
+
+@lru_cache
+def all_prereqs() -> dict[str, PrereqRecord]:
+    records = json.loads(FIXTURE.with_name("prereqs.json").read_text())["records"]
+    return {r["course_id"]: PrereqRecord.model_validate(r) for r in records}
+
+
+TERM = TermInfo(term="FA26", anchor=date(2026, 8, 26), anchor_source="derived")
+
+
+def _prereqs(course_ids) -> dict[str, PrereqRecord]:
+    missing = RecordStatus.MISSING
+    return {
+        c: all_prereqs().get(c) or PrereqRecord(course_id=c, status=missing) for c in course_ids
+    }
 
 
 def section(section_id: str):
@@ -53,5 +71,8 @@ def _search(query, *, level=None, credits=None, limit=50) -> list[Course]:
 
 def install(patch: pytest.MonkeyPatch) -> None:
     patch.setattr(courses_repo, "get_course", all_courses().get)
+    patch.setattr(courses_repo, "all_courses", lambda: list(all_courses().values()))
+    patch.setattr(derived_repo, "get_prereqs", _prereqs)
+    patch.setattr(derived_repo, "get_term", lambda: TERM)
     patch.setattr(courses_repo, "courses_with_tag", _with_tag)
     patch.setattr(courses_repo, "search", _search)

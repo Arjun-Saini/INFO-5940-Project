@@ -1,0 +1,25 @@
+{
+"note": "Illustrative test data. Not real Cornell course data. Do not load it into the app.",
+"records": [
+{"course_id": "CS 1110", "status": "none"},
+{"course_id": "CS 2110", "status": "trusted", "source_text": "CS 1110 or equivalent", "model_score": 0.95, "rule": {"op": "course_or_equiv", "course": "CS 1110"}},
+{"course_id": "CS 2800", "status": "none"},
+{"course_id": "CS 3110", "status": "trusted", "source_text": "CS 2110", "model_score": 0.95, "rule": {"op": "course", "course": "CS 2110"}},
+{"course_id": "CS 3410", "status": "trusted", "source_text": "CS 2110", "model_score": 0.95, "rule": {"op": "course", "course": "CS 2110"}},
+{"course_id": "CS 4110", "status": "trusted", "source_text": "CS 3110 and CS 2800", "model_score": 0.95, "rule": {"op": "and", "children": [{"op": "course", "course": "CS 3110"}, {"op": "course", "course": "CS 2800"}]}},
+{"course_id": "CS 4220", "status": "trusted", "source_text": "MATH 2940", "model_score": 0.95, "rule": {"op": "course", "course": "MATH 2940"}},
+{"course_id": "CS 4300", "status": "trusted", "source_text": "CS 2110", "model_score": 0.95, "rule": {"op": "course", "course": "CS 2110"}},
+{"course_id": "CS 4320", "status": "trusted", "source_text": "CS 2110 and CS 2800", "model_score": 0.95, "rule": {"op": "and", "children": [{"op": "course", "course": "CS 2110"}, {"op": "course", "course": "CS 2800"}]}},
+{"course_id": "CS 4410", "status": "uncertain", "source_text": "CS 3410 or permission of instructor", "model_score": 0.9, "rule": {"op": "course", "course": "CS 3410"}, "failed_checks": ["wording not expressible: 'permission of instructor'"]},
+{"course_id": "CS 4620", "status": "trusted", "source_text": "CS 2110", "model_score": 0.95, "rule": {"op": "course", "course": "CS 2110"}},
+{"course_id": "CS 4670", "status": "trusted", "source_text": "CS 2110 and MATH 2940", "model_score": 0.95, "rule": {"op": "and", "children": [{"op": "course", "course": "CS 2110"}, {"op": "course", "course": "MATH 2940"}]}},
+{"course_id": "CS 4700", "status": "trusted", "source_text": "CS 2110", "model_score": 0.95, "rule": {"op": "course", "course": "CS 2110"}},
+{"course_id": "CS 4740", "status": "trusted", "source_text": "CS 2110", "model_score": 0.95, "rule": {"op": "course", "course": "CS 2110"}},
+{"course_id": "CS 4780", "status": "trusted", "source_text": "CS 2110 or equivalent, and MATH 1920", "model_score": 0.95, "rule": {"op": "and", "children": [{"op": "course_or_equiv", "course": "CS 2110"}, {"op": "course", "course": "MATH 1920"}]}},
+{"course_id": "CS 4782", "status": "uncertain", "source_text": "CS 4780 or permission of instructor", "model_score": 0.9, "rule": {"op": "course", "course": "CS 4780"}, "failed_checks": ["wording not expressible: 'permission of instructor'"]},
+{"course_id": "CS 4786", "status": "trusted", "source_text": "CS 2110 and MATH 2940", "model_score": 0.95, "rule": {"op": "and", "children": [{"op": "course", "course": "CS 2110"}, {"op": "course", "course": "MATH 2940"}]}},
+{"course_id": "CS 4820", "status": "trusted", "source_text": "CS 2110 and CS 2800", "model_score": 0.95, "rule": {"op": "and", "children": [{"op": "course", "course": "CS 2110"}, {"op": "course", "course": "CS 2800"}]}},
+{"course_id": "CS 4830", "status": "uncertain", "source_text": "CS 2800 or permission of instructor", "model_score": 0.9, "rule": {"op": "course", "course": "CS 2800"}, "failed_checks": ["wording not expressible: 'permission of instructor'"]},
+{"course_id": "CS 4999", "status": "missing"}
+]
+}

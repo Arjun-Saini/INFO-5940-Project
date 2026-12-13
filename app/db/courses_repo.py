@@ -1,7 +1,7 @@
 """Course catalog reads, for the configured term.
 
-Ingestion (U1) owns the write side. Semantic search will be added inside `search` once ingestion
-stores embeddings, so callers will not change.
+Ingestion (U1) owns the write side. Search uses course codes, topic tags and full text, not
+embeddings (U0 design decision 8).
 """
 
 from __future__ import annotations
@@ -18,7 +18,8 @@ SELECT c.course_id, c.title, c.description, c.cross_listings, c.credits_min, c.c
        c.prereq_text,
        COALESCE((SELECT jsonb_agg(jsonb_build_object(
                             'section_id', s.section_id, 'course_id', s.course_id,
-                            'component', s.component, 'meetings', s.meetings,
+                            'component', s.component, 'enroll_group', s.enroll_group,
+                            'meetings', s.meetings,
                             'start_date', s.start_date, 'end_date', s.end_date)
                         ORDER BY s.section_id)
                  FROM sections s
@@ -33,6 +34,8 @@ FROM courses c
 """
 
 _BY_ID = _SELECT + "WHERE c.term = %(term)s AND c.course_id = %(course_id)s"
+
+_ALL = _SELECT + "WHERE c.term = %(term)s ORDER BY c.course_id"
 
 _BY_TAG = (
     _SELECT
@@ -76,6 +79,10 @@ def _fetch(query: str, params: dict[str, Any]) -> list[Course]:
 
 def get_course(course_id: str) -> Course | None:
     return next(iter(_fetch(_BY_ID, {"course_id": course_id})), None)
+
+
+def all_courses() -> list[Course]:
+    return _fetch(_ALL, {})
 
 
 def courses_with_tag(tag: str) -> list[Course]:

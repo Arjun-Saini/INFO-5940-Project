@@ -13,7 +13,7 @@ U3's `nfr-design-patterns.md` already covers argument validation, parameterized 
 | Fail closed | Startup stops on bad settings, a failed migration or invalid course data. A missing record gives `needs_confirmation` | SECURITY-15 |
 | Two layers on trust | The "trusted needs a rule and no failed checks" rule is in Pydantic and in the database | SECURITY-11 |
 | Auditable changes | `event_audit` stores the time and the before and after values. There are no accounts, so the session is the actor | SECURITY-13 |
-| Offline at runtime | Model hub access is switched off in the image | TC-07 |
+| Offline at runtime | Model hub access is switched off in the image. Streamlit's address is set, so it does not look up the public IP address at startup | TC-07 |
 
 ## Known limitations, to be stated in the README
 

@@ -21,11 +21,18 @@ class Settings(BaseSettings):
     ollama_num_ctx: int = Field(8192, ge=2048)
     model_timeout_s: float = Field(120.0, gt=0)
 
+    # Pinned to one commit, so every machine embeds text the same way.
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_revision: str = Field(
+        "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a", pattern=r"^[0-9a-f]{40}$"
+    )
+
     course_term: str = Field("FA26", pattern=r"^(FA|WI|SP|SU)\d{2}$")
     topic_tags: Annotated[tuple[str, ...], NoDecode] = (
         "ml", "ai", "systems", "theory", "security", "graphics", "hci", "pl", "data",
     )  # fmt: skip
     router_confidence_threshold: float = Field(0.6, ge=0, le=1)
+    solver_time_limit_s: float = Field(5.0, gt=0, le=60)
     default_credit_range: str = Field("12-18", pattern=r"^\d{1,2}-\d{1,2}$")
     rewrite_enabled: bool = True
 

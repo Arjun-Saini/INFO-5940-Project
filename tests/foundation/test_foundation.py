@@ -55,7 +55,8 @@ def test_the_example_env_file_works_once_a_password_is_set(monkeypatch, tmp_path
     example = (ROOT / ".env.example").read_text()
     (tmp_path / ".env").write_text(example.replace("change-me", "real"))
     settings = Settings(_env_file=tmp_path / ".env")
-    assert ":real@db:5432" in settings.database_url.get_secret_value()
+    assert settings.postgres_password.get_secret_value() == "real"
+    assert settings.ollama_host == "http://localhost:11434"  # reachable from this machine
 
 
 # --- Errors

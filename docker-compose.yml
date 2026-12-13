@@ -1,0 +1,37 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16@sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337
+    environment:
+      POSTGRES_USER: coursepilot
+      POSTGRES_DB: coursepilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    # No ports: only the app container can reach the database.
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "coursepilot"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      # The container's own addresses, replacing the ones in .env.
+      OLLAMA_HOST: http://host.docker.internal:11434
+      DATABASE_URL: postgresql://coursepilot:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/coursepilot
+    extra_hosts: ["host.docker.internal:host-gateway"] # needed on Linux
+    ports:
+      - "127.0.0.1:8501:8501" # this machine only
+    volumes:
+      - ./data:/app/data:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  db-data:

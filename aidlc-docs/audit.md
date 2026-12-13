@@ -451,3 +451,22 @@ We also answered all 5 questions in requirements-impact-questions.md (all A). Pl
 **Context**: CONSTRUCTION - U0 gate 2 approved
 
 ---
+
+## Construction - U0 Code Generation Complete and Approval Prompt
+**Timestamp**: 2026-12-13T20:05:01Z
+**User Input**: (none; Part 2 executed after plan approval)
+**AI Response**: "Executed all 15 steps of u0-foundation-code-generation-plan.md. 308 offline and database tests and 19 live tests pass; ruff, mypy, pip-audit and gitleaks are clean. Ran the app in containers from a clean copy: placeholder password refused, database not published, non-root, embeddings work offline, and a message in the browser got a routed reply. Two decisions were made during generation and documented before coding continued: G1 (PyPI's PyTorch build, because NFR-SEC-10 allows only PyPI) and G2 (Streamlit's address is set, because it contacted an outside service at startup). Requirements impact check: G1 raised Question 6 in requirements-impact-questions.md, not applied; G2 has no impact. Security Baseline: 01, 03, 04, 05, 09, 10, 11, 13 and 15 compliant; 02, 06, 07, 08, 12 and 14 N/A. PBT-02, 03, 07, 08 and 09 compliant. Approval prompt: Request Changes / Continue to Next Stage."
+**Context**: CONSTRUCTION - U0 gate 3 (code review)
+
+---
+
+## Construction - U0 Code Review Approval
+**Timestamp**: 2026-12-13T20:07:23Z
+**User Input**: "Continue to Next Stage: the U0 code is approved by the team. Commit and push it to u0/foundation. We answered Question 6 in requirements-impact-questions.md with A; apply it (CPU-only torch from PyTorch's official index, pinned and hash-checked, with NFR-SEC-10 amended and the README's disk-space note updated), then rebuild the image and report its new size.
+
+Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the rest of U3 (connect the real solver, rerun the live tests), and U4 Materials and Deadlines, Tier 1 only for each. Keep every gate: design, code plan, then code review per unit. U5 and Build and Test come after."
+**Status**: Approved by the team. Individual reviewers were not named
+**AI Response**: "Committing and pushing the U0 code, applying Question 6:A, rebuilding the image, then starting the U1 design."
+**Context**: CONSTRUCTION - U0 gate 3 approved; U0 complete
+
+---

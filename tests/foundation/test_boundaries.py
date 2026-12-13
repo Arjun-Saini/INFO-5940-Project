@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -45,6 +46,8 @@ def in_package(package: str) -> set[str]:
         ("psycopg", in_package("app.db")),  # R3
         ("httpx", in_package("app.ingest.sources")),  # R9
         ("eval", set()),  # R8
+        ("sentence_transformers", {"app.embeddings"}),
+        ("streamlit", in_package("app.ui")),
     ],
 )
 def test_library_is_used_only_where_allowed(library, allowed):
@@ -81,6 +84,21 @@ def test_prohibited_calls_are_absent():  # SECURITY-13, NFR-SEC-03
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
                 assert node.func.id not in {"eval", "exec", "print"}, name
         assert "pickle" not in imports(path), name
+
+
+def test_pages_never_render_raw_html():  # SECURITY-05
+    for name in in_package("app.ui"):
+        assert "unsafe_allow_html" not in FILES[name].read_text(), name
+
+
+def test_web_settings():  # SECURITY-04, SECURITY-09, TC-07
+    config = tomllib.loads((ROOT / ".streamlit" / "config.toml").read_text())
+    assert config["server"]["address"] == "localhost"
+    assert config["server"]["enableXsrfProtection"] and config["server"]["enableCORS"]
+    assert config["server"]["maxUploadSize"] == 20
+    assert config["client"]["showErrorDetails"] == "none"
+    # Both of these would contact the internet otherwise.
+    assert config["browser"] == {"serverAddress": "localhost", "gatherUsageStats": False}
 
 
 SPECS = [*ALL_SPECS, MATERIALS_SPEC]

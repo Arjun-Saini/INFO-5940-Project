@@ -163,17 +163,44 @@ For open-ended answers, a different model will score correctness, groundedness, 
 
 Ollama will run natively on each laptop (so it can use the GPU or Apple Silicon) and serve the models at `localhost:11434`. Docker Compose will run two services. `db` will run PostgreSQL with pgvector and a persistent volume. `app` will run Streamlit, the agents, the Python tools, and the local embedding model, and will reach Ollama on the host at `host.docker.internal:11434`. The embedding model will be downloaded during the image build. An ingestion command runs once per term to pull the course catalog and derive rules, tags, and workload signals with the local model; a first-start seed script then loads those cached outputs and can be rerun without duplicating records.
 
-The planned local setup is:
+The local setup is:
 
 ```bash
 # Install Ollama from https://ollama.com/download, then:
 ollama pull qwen3:8b
 ollama pull llama3.2:3b
 
-cp .env.example .env   # local settings only (term, subjects, models); no API keys
-uv run python -m app.ingest   # once per term; needs internet and Ollama
+cp .env.example .env          # then set your own POSTGRES_PASSWORD (letters and digits only)
+uv run python -m app.ingest   # not built yet; once per term, needs internet and Ollama
 docker compose up --build
 ```
+
+If you created `.env` before December 13, copy the new `OLLAMA_HOST` from `.env.example` and delete the `DATABASE_URL` line. Docker Compose now builds it from the password. The first build currently needs about 20 GB of free disk space, because the image includes NVIDIA libraries that PyTorch brings in.
+
+For development:
+
+```bash
+uv sync
+uvx pre-commit@4.7.0 install          # scans every commit for secrets
+uv run python -m app.embeddings       # downloads the embedding model once
+uv run pytest                         # fast offline tests
+uv run pytest -m live                 # needs Ollama
+uv run ruff check . && uv run mypy app
+
+# Database tests, against a throwaway server (bash or zsh)
+PW=$(openssl rand -hex 12)
+docker run -d --rm --name coursepilot-test-db -e POSTGRES_PASSWORD=$PW \
+  -p 127.0.0.1:55432:5432 pgvector/pgvector:0.8.1-pg16
+TEST_DATABASE_URL=postgresql://postgres:$PW@127.0.0.1:55432/postgres uv run pytest
+docker stop coursepilot-test-db
+
+# Before a pull request: known vulnerabilities, and a software bill of materials
+uv export --locked --no-dev --no-emit-project --format requirements.txt -o /tmp/requirements.txt
+uvx pip-audit@2.10.1 -r /tmp/requirements.txt --disable-pip --require-hashes
+uv export --locked --no-dev --format cyclonedx1.5 -o /tmp/sbom.json
+```
+
+**Known security limitations.** Streamlit cannot set custom HTTP security headers, so the app relies on being reachable only from your own machine. The database is not encrypted by the app, so turn on your laptop's disk encryption (FileVault or BitLocker).
 
 The app will be available at `http://localhost:8501`. The `.env` file will be excluded from version control. Internet is needed only for setup (installing Ollama, pulling models, building the image); the demo itself runs offline. The 8B model needs roughly 8 GB of free memory.
 

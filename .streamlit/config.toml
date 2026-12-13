@@ -1,0 +1,14 @@
+[server]
+address = "localhost"  # the container overrides this; its port is published on 127.0.0.1 only
+headless = true
+enableXsrfProtection = true
+enableCORS = true  # true means cross-origin requests are refused
+maxUploadSize = 20  # MB
+
+[browser]
+serverAddress = "localhost"  # without this, Streamlit asks an outside service for our public IP
+gatherUsageStats = false
+
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"
