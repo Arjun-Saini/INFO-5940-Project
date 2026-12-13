@@ -103,19 +103,20 @@ Every function creates a `Trace`, runs inside `errors.top_level(trace)`, validat
 
 | Method | Input | Output | Purpose |
 |---|---|---|---|
-| `CourseSource.fetch(term: str, subjects: list[str])` (protocol) | | `RawExport` | IN-1 |
-| `ClassRosterSource.fetch(...)` | | `RawExport` | `httpx`, with Pydantic validation of every response |
+| `CourseSource.fetch(term: str, subjects: list[str])` (protocol) | | `CatalogExport` | IN-1 |
+| `ClassRosterSource.fetch(...)` | | `CatalogExport` | `httpx`, with Pydantic validation of every response |
 | `prereq_status.classify(field: PrereqField)` | present and text, or absent | `Literal["none", "text", "missing"]` | IN-2, pure |
-| `derive.prereq_rule(course: Course)` | | `PrereqRecord` | IN-3 → IN-4 |
-| `derive.topic_tags(course: Course, vocabulary: list[str])` | | `list[TopicTag]` | IN-3 |
+| `derive.prereq_rule(source_text: str)` | | `RuleDraft` | IN-3. The trust gate judges it when the seed runs |
+| `derive.topic_tags(source_text: str, vocabulary: list[str])` | | `TagDraft` | IN-3 |
 | `derive.workload(course: Course)` | | `WorkloadSignal` | IN-3, Tier 2 |
 | `derive.requirement_categories(doc_text: str)` | | `list[RequirementCategory]` | IN-3 → IN-4, Tier 2 |
-| `trust_gate.check_rule(rule: PrereqRule, source_text: str, score: float)` | | `GateResult` | IN-4, checks (a)–(f), pure |
+| `trust_gate.check_rule(rule: PrereqRule \| None, source_text: str, score: float, threshold: float)` | | `GateResult` | IN-4, checks (a)–(f), pure |
 | `trust_gate.check_category(category, source_text, score)` | | `GateResult` | IN-4, pure |
-| `cache.get(key: CacheKey)` / `cache.put(key, envelope)` | | `DerivedRecordEnvelope \| None` | IN-5 |
+| `cache.load(term: str)` / `cache.save(file: DerivedFile)` | | `DerivedFile` / `None` | IN-5. One file per term, `data/derived/<term>.json`, listed by course. Saved after each result |
+| `cache.input_hash(kind, text, model, prompt_version)` | | `str` | IN-5. A saved result is reused only if its hash matches |
 | `anchor.derive(sections: list[Section], override: date \| None)` | | `date` | IN-6 |
 | `main(argv)` | `--term`, `--subjects` | exit code | IN-7 |
-| `seed.load(data_dir: Path)` | | `SeedReport` | IN-8. Idempotent upserts, re-validation and gate re-check |
+| `seed.load(data_dir: Path)` | | `SeedReport` | IN-8. Replaces the term's rows in one transaction. Re-validates both files and runs the whole trust gate, because trust is never stored in the files |
 
 ---
 

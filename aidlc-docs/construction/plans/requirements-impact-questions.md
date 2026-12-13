@@ -81,3 +81,62 @@ X) Other (please describe after [Answer]: tag below)
 [Answer]: A — Allow PyTorch's official CPU index (`download.pytorch.org/whl/cpu`) for the `torch` package only, pinned and hash-checked in `uv.lock`, and amend NFR-SEC-10 with that single exception and its reason. A 10 GB image that nearly fills a laptop disk would stop teammates from running the product, which the assignment requires each of us to do. The official PyTorch index is the publisher's own source, and every other package still comes only from PyPI.
 
 **Applied 2026-12-13:** DEC-32, NFR-SEC-10, tech-stack-decisions.md, `pyproject.toml`, `uv.lock`, README. No user story is affected. The image is now 2.33 GB.
+
+# Round 3: U1 design
+
+Found by profiling the real FA26 CS catalog on 2026-12-13. `requirements.md` and `stories.md` have not been changed.
+
+## Question 7
+15 of the 86 CS courses have sections at Cornell Tech in New York City, and 10 of those (for example CS 5785 and CS 5787) are taught only there. Nothing in the requirements stops a schedule from giving an Ithaca student a class in New York. "2 ML electives" could pick one, because they get the `ml` tag. What should ingestion do?
+
+A) Keep only sections in Ithaca. Skip the 10 courses that have none left, and list them in the run's report (recommended). Adds a decision and changes FR-ING-01, FR-ING-02 and US-17, which say every course and section is pulled
+
+B) Keep everything, and show the location on each section
+
+X) Other (please describe after [Answer]: tag below)
+
+[Answer]: A — Keep only Ithaca sections, skip the courses that have none left, and list them in the run report. Our users are Ithaca undergraduates, and a schedule that puts a class in New York City would be wrong even though every rule passed.
+
+## Question 8
+31 CS courses have an enrollment note in a separate field, and 28 of those limit or prioritize who can enroll, such as "Enrollment limited to: Computer Science majors" (CS 3700, CS 4820) or "Enrollment limited to: Doctor of Philosophy (PhD) students" (CS 6172). The app does not ask for a student's major or year, so it cannot check them. Today they would be dropped, and a student could be shown as eligible with no warning. What should happen?
+
+A) Save the note and show it as written with the course. It does not change eligibility or what the solver picks (recommended). Adds to FR-ING-02, FR-ELG-05, US-03 and US-17, and Elise shows the note in U5
+
+B) Same as A, and these courses also give `needs_confirmation`. Safer, but CS 4820 and others would be ranked lower even for CS majors
+
+C) Ignore the field
+
+X) Other (please describe after [Answer]: tag below)
+
+[Answer]: A — Save the enrollment note and show it as written with the course, without changing eligibility or the solver's choices. We don't ask for major or year, and our personas are CS majors, so making CS 4820 and similar courses `needs_confirmation` (B) would penalize exactly the students we serve. Showing the note means nobody is told they are eligible with no warning.
+
+## Question 9
+6 CS courses list "forbidden overlaps", courses that cannot both count for credit. For example, CS 3780 lists ECE 3200, ORIE 3741 and STSCI 3740, and CS 1110 lists CS 1112. DEC-30 covers only cross-listed courses, so a schedule could hold CS 1110 and CS 1112 together. What should happen?
+
+A) Save the list and treat it like cross-listing in DEC-30: never both in a schedule, and never one the student has already covered by completing the other, unless they name it (recommended). Changes DEC-30, FR-ING-02, FR-ELG-03, FR-ELG-08, NFR-TEST-05(a), US-03 and US-17
+
+B) Ignore the field
+
+X) Other (please describe after [Answer]: tag below)
+
+[Answer]: A — Treat forbidden overlaps like cross-listing in DEC-30: never both in a schedule, and never one the student has already covered by completing the other, unless they name it. A schedule with CS 1110 and CS 1112 together breaks a real catalog rule, so it should be a hard rule in both the solver and the checker.
+
+## Question 10
+FR-ING-07(a) compares course codes "after normalizing cross-listings", so a rule could use CS 5780 where the text says CS 3780. With the structure check added in DEC-26, comparing codes exactly as written is simpler and stricter, and no real text needs the looser version. Should the requirement change?
+
+A) Yes, compare codes exactly as written (recommended). Changes FR-ING-07(a) only
+
+B) No, accept a cross-listed twin in the rule
+
+X) Other (please describe after [Answer]: tag below)
+
+[Answer]: A — Compare course codes exactly as written. With the structure check from DEC-26, this is simpler and stricter, and no real FA26 text needs the looser version.
+
+**Applied 2026-12-13:**
+
+| Question | Applied to |
+|---|---|
+| 7:A | DEC-33, FR-ING-01, US-17, README section 7 |
+| 8:A | DEC-34, FR-ING-02, FR-ELG-05, US-03 (with a UI item for U5), US-17, README section 7 |
+| 9:A | DEC-35, FR-ING-02, FR-ELG-03, FR-ELG-08, NFR-TEST-05(a), US-03, US-17, README section 7 |
+| 10:A | DEC-36, FR-ING-07(a) |

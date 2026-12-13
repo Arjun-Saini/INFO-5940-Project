@@ -104,7 +104,7 @@ Every model-callable tool receives `(args, ctx: AgentContext)`. Its input model 
 | IN-2 | Prerequisite status classifier 🔒 | `prereq_status.py` | DATA | Classifies each prerequisite field as none, text or missing (FR-ING-02), in Python only, using `NO_PREREQ_PATTERNS` | US-17, 18 |
 | IN-3 | Deriver | `derive.py` | DATA | Model calls for rule trees, topic tags, workload cues and requirement categories. Untrusted text is wrapped in delimiters, and outputs are validated with Pydantic | US-18, 19, MS-01 |
 | IN-4 | Trust gate 🔒 | `trust_gate.py` | DATA | Deterministic checks (a)–(f) from FR-ING-07, with the `UNEXPRESSIBLE_PHRASES` constant. Pure functions, so they can be **re-run by the seed script** (see the misuse case "edited committed cache") | US-18, 19 |
-| IN-5 | Cache | `cache.py` | DATA | Stores derived records in `data/` (committed, Q5:A), keyed by a hash of (input text, model, prompt version). Makes runs resumable | US-18, 20 |
+| IN-5 | Cache | `cache.py` | DATA | Stores derived records in `data/` (committed, Q5:A), in one file per term, listed by course. A result is reused only if the hash of its input text, model and prompt version matches. Makes runs resumable | US-18, 20 |
 | IN-6 | Anchor deriver | `anchor.py` | DATA | Finds the most common lecture start date, with `TERM_START` overriding it | US-17 |
 | IN-7 | Ingestion CLI | `__main__.py` | DATA | `python -m app.ingest`: progress display and end-of-run summary | US-17, 20 |
 | IN-8 | Seed loader | `seed.py` | DATA | Idempotent load of `data/` into Postgres at first start. Re-validates each record's schema and re-runs the deterministic trust gate checks | US-17 |
@@ -263,19 +263,20 @@ Every function creates a `Trace`, runs inside `errors.top_level(trace)`, validat
 
 | Method | Input | Output | Purpose |
 |---|---|---|---|
-| `CourseSource.fetch(term: str, subjects: list[str])` (protocol) | | `RawExport` | IN-1 |
-| `ClassRosterSource.fetch(...)` | | `RawExport` | `httpx`, with Pydantic validation of every response |
+| `CourseSource.fetch(term: str, subjects: list[str])` (protocol) | | `CatalogExport` | IN-1 |
+| `ClassRosterSource.fetch(...)` | | `CatalogExport` | `httpx`, with Pydantic validation of every response |
 | `prereq_status.classify(field: PrereqField)` | present and text, or absent | `Literal["none", "text", "missing"]` | IN-2, pure |
-| `derive.prereq_rule(course: Course)` | | `PrereqRecord` | IN-3 → IN-4 |
-| `derive.topic_tags(course: Course, vocabulary: list[str])` | | `list[TopicTag]` | IN-3 |
+| `derive.prereq_rule(source_text: str)` | | `RuleDraft` | IN-3. The trust gate judges it when the seed runs |
+| `derive.topic_tags(source_text: str, vocabulary: list[str])` | | `TagDraft` | IN-3 |
 | `derive.workload(course: Course)` | | `WorkloadSignal` | IN-3, Tier 2 |
 | `derive.requirement_categories(doc_text: str)` | | `list[RequirementCategory]` | IN-3 → IN-4, Tier 2 |
-| `trust_gate.check_rule(rule: PrereqRule, source_text: str, score: float)` | | `GateResult` | IN-4, checks (a)–(f), pure |
+| `trust_gate.check_rule(rule: PrereqRule \| None, source_text: str, score: float, threshold: float)` | | `GateResult` | IN-4, checks (a)–(f), pure |
 | `trust_gate.check_category(category, source_text, score)` | | `GateResult` | IN-4, pure |
-| `cache.get(key: CacheKey)` / `cache.put(key, envelope)` | | `DerivedRecordEnvelope \| None` | IN-5 |
+| `cache.load(term: str)` / `cache.save(file: DerivedFile)` | | `DerivedFile` / `None` | IN-5. One file per term, `data/derived/<term>.json`, listed by course. Saved after each result |
+| `cache.input_hash(kind, text, model, prompt_version)` | | `str` | IN-5. A saved result is reused only if its hash matches |
 | `anchor.derive(sections: list[Section], override: date \| None)` | | `date` | IN-6 |
 | `main(argv)` | `--term`, `--subjects` | exit code | IN-7 |
-| `seed.load(data_dir: Path)` | | `SeedReport` | IN-8. Idempotent upserts, re-validation and gate re-check |
+| `seed.load(data_dir: Path)` | | `SeedReport` | IN-8. Replaces the term's rows in one transaction. Re-validates both files and runs the whole trust gate, because trust is never stored in the files |
 
 ---
 
@@ -410,7 +411,7 @@ Either through chat (`handle_message`, then **[model]** router returns `export_c
 1. `ClassRosterSource.fetch`, validated, and the raw export is saved to `data/`.
 2. For each course:
    - `prereq_status.classify`.
-   - If the status is `text`: check the cache, and on a miss **[model]** `derive.prereq_rule`, then `trust_gate.check_rule`, then `cache.put`.
+   - If the status is `text`: check the cache, and on a miss **[model]** `derive.prereq_rule`, then `cache.save`. `trust_gate.check_rule` runs for the report only. Its result is not saved.
    - Topic tags the same way. Workload signals the same way (Tier 2).
 3. **[model]** Requirement categories from `REQUIREMENTS_DOC`, then `trust_gate.check_category` (Tier 2).
 4. `anchor.derive`.
@@ -419,8 +420,8 @@ Either through chat (`handle_message`, then **[model]** router returns `export_c
 #### F12: Seed at startup
 `seed.load(data/)` →
 1. Validate each envelope against its Pydantic schema.
-2. **Re-run the deterministic checks (a), (b), (c) and (e) of `trust_gate`** on every trusted rule. A failure downgrades the rule to uncertain and is logged.
-3. Idempotent upserts. Return `SeedReport`.
+2. **Run every check of `trust_gate`**, (a) to (f), on every rule. Only a rule that passes is loaded as trusted.
+3. Replace the term's rows in one transaction. Return `SeedReport`.
 
 #### F13: Evaluation (P4)
 `python -m eval.run` → each suite calls `app.service` (end to end) or the tools directly (unit-level suites) with a fixed `TODAY_OVERRIDE` → the report records counts, metrics, configuration, tokens and latency.

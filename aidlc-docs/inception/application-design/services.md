@@ -99,7 +99,7 @@ Either through chat (`handle_message`, then **[model]** router returns `export_c
 1. `ClassRosterSource.fetch`, validated, and the raw export is saved to `data/`.
 2. For each course:
    - `prereq_status.classify`.
-   - If the status is `text`: check the cache, and on a miss **[model]** `derive.prereq_rule`, then `trust_gate.check_rule`, then `cache.put`.
+   - If the status is `text`: check the cache, and on a miss **[model]** `derive.prereq_rule`, then `cache.save`. `trust_gate.check_rule` runs for the report only. Its result is not saved.
    - Topic tags the same way. Workload signals the same way (Tier 2).
 3. **[model]** Requirement categories from `REQUIREMENTS_DOC`, then `trust_gate.check_category` (Tier 2).
 4. `anchor.derive`.
@@ -108,8 +108,8 @@ Either through chat (`handle_message`, then **[model]** router returns `export_c
 ### F12: Seed at startup
 `seed.load(data/)` →
 1. Validate each envelope against its Pydantic schema.
-2. **Re-run the deterministic checks (a), (b), (c) and (e) of `trust_gate`** on every trusted rule. A failure downgrades the rule to uncertain and is logged.
-3. Idempotent upserts. Return `SeedReport`.
+2. **Run every check of `trust_gate`**, (a) to (f), on every rule. Only a rule that passes is loaded as trusted.
+3. Replace the term's rows in one transaction. Return `SeedReport`.
 
 ### F13: Evaluation (P4)
 `python -m eval.run` → each suite calls `app.service` (end to end) or the tools directly (unit-level suites) with a fixed `TODAY_OVERRIDE` → the report records counts, metrics, configuration, tokens and latency.

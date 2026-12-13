@@ -124,6 +124,8 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 - **Given** any request, even one that names both CS 4820 and CS 5820, **when** the solver runs, **then** no schedule contains two cross-listed courses. If the student named both, no schedule is feasible (DEC-30).
 - **Given** a completed course that Jordan did not name, **when** the solver runs, **then** it is never scheduled, even if it is in a topic set (DEC-30).
 - **Given** a schedule with two cross-listed courses, or a completed course the student did not name (simulated in a test), **when** the separate checker runs, **then** the schedule fails and is not displayed.
+- **Given** CS 1110 and CS 1112, which the catalog lists as forbidden overlaps, **when** the solver runs, **then** no schedule contains both. If Jordan has completed CS 1110, CS 1112 is never scheduled unless Jordan names it. The separate checker fails any schedule that breaks either rule (DEC-35).
+- **Given** a course with an enrollment note, for example "Enrollment limited to: Computer Science majors", **when** a schedule containing it is shown, **then** the note appears as written. It does not change the course's prerequisite status or the ranking (DEC-34).
 - **Given** a solver result contains a solver-chosen course outside the fill pool (simulated in a test), **when** the separate checker runs, **then** the schedule fails and is not displayed.
 - **Given** a solver-chosen course (for example MATH 4710), **when** Jordan pins it, **then** it becomes an explicit inclusion. **When** Jordan excludes it, **then** it becomes an explicit exclusion. Either way the schedules are re-solved, and every other choice is kept where feasible.
 - **[Deferred, DEC-28]** **Given** requirement categories exist, **when** fill courses are ranked, **then** courses that close a remaining CS electives gap rank above courses that don't.
@@ -135,6 +137,7 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 
 **UI checklist**
 - [ ] Each schedule shows a weekly calendar view, total credits, total workload [Tier 2 value], preferences met, and outstanding conditions.
+- [ ] Each course with an enrollment note shows it as written (DEC-34).
 - [ ] The schedules can be compared side by side, labeled A, B and C.
 
 ---
@@ -393,8 +396,9 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 | 1 | P4 | DATA | FR-ING-01, 02, 11, 13; NFR-PORT-02; NFR-SEC-01; NFR-USE-01 |
 
 **Acceptance criteria**
-- **Given** `COURSE_TERM=FA26` and `SUBJECTS=CS`, **when** the developer runs `uv run python -m app.ingest --term FA26 --subjects CS`, **then** the Class Roster `CourseSource` adapter pulls every course and section, and the raw export is saved in `data/` with no instructor names or NetIDs (DEC-31).
-- **Given** each course, **when** it is stored, **then** it has the course ID, cross-listings, title, description, credits, components, sections, meeting times, section start and end dates, and prerequisite text joined with any separate corequisite text (DEC-29). Any field the API didn't return is marked **missing**.
+- **Given** `COURSE_TERM=FA26` and `SUBJECTS=CS`, **when** the developer runs `uv run python -m app.ingest --term FA26 --subjects CS`, **then** the Class Roster `CourseSource` adapter pulls every course and section, and the raw export is saved in `data/` with only Ithaca sections (DEC-33) and no instructor names or NetIDs (DEC-31).
+- **Given** a course with no Ithaca section, for example one taught only at Cornell Tech, **when** ingestion runs, **then** the course is skipped and listed in the run's report (DEC-33).
+- **Given** each course, **when** it is stored, **then** it has the course ID, cross-listings, title, description, credits, components, sections, meeting times, section start and end dates, prerequisite text joined with any separate corequisite text (DEC-29), the enrollment note (DEC-34) and forbidden overlaps (DEC-35). Any field the API didn't return is marked **missing**.
 - **Given** a course's prerequisite field was returned empty, or reads "None", and there is no corequisite text, **when** it is classified, **then** its status is **none**, with no model call. **Given** the field reads "None, but CS 2110 recommended", **then** it is **not** none, because it contains a course code.
 - **Given** most FA26 lecture sections start on 2026-08-26, **when** ingestion finishes, **then** the term's derived anchor is 2026-08-26. If `TERM_START` is set, it overrides the derived anchor.
 - **Given** cached ingestion outputs, **when** the seed script runs twice, **then** the database has no duplicate rows.

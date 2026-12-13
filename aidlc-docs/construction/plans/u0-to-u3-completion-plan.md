@@ -11,7 +11,7 @@
 - [x] Check the live Class Roster API for FA26
 - [x] Collect and check the answers below (2026-12-13; no contradictions. Ollama and Docker confirmed ready after Question 6 was answered)
 - [x] Carry Questions 4, 5 and 7 back to the requirements and user stories (DEC-26 to DEC-28)
-- [ ] **U0 remaining**: project-wide NFR requirements, NFR design, missing tables, `derived` models, embeddings, Docker and Compose, dependency scanner, SBOM and `gitleaks` setup
+- [x] **U0 remaining**: project-wide NFR requirements, NFR design, missing tables, `derived` models, embeddings, Docker and Compose, dependency scanner, SBOM and `gitleaks` setup
 - [ ] **U1**: functional design, NFR design, code plan, code and tests, real FA26 ingestion run
 - [ ] **U2**: functional design, code plan, code and tests, against the fixture catalog and then U1's data (IP-1)
 - [ ] **U3 remaining**: connect the real solver (IP-2), rerun the live tests, then close the open code review gate

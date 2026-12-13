@@ -477,3 +477,20 @@ Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the 
 **Context**: CONSTRUCTION - U0 follow-up
 
 ---
+
+## Construction - U1 Design Complete and Approval Prompt
+**Timestamp**: 2026-12-13T20:20:54Z
+**User Input**: (none; continuing the request logged under "U0 Code Review Approval")
+**AI Response**: "Generated the U1 Tier 1 functional design and NFR design, plus u1-course-ingestion-design-plan.md with 7 decisions to review. Based on a profile of the 86 real FA26 CS courses and a prototype outside the repository: Python can parse 19 of 50 prerequisite texts, and the model's rule matches 16 of those. Requirements impact check: Questions 7 (Cornell Tech sections), 8 (enrollment limits), 9 (forbidden overlaps) and 10 (exact course codes) added to requirements-impact-questions.md. requirements.md and stories.md not changed. Security Baseline: 01, 03, 05, 10, 11, 13 and 15 compliant by design; 04 and 09 unchanged; 02, 06, 07, 08, 12 and 14 N/A. PBT-02, 03, 07, 08 and 09 compliant by design. Approval prompt: Request Changes / Continue to Next Stage."
+**Context**: CONSTRUCTION - U1 gate 1 (design)
+
+---
+
+## Construction - U1 Design Approval
+**Timestamp**: 2026-12-13T20:25:50Z
+**User Input**: "Continue to Next Stage: the U1 design is approved by the team. We answered Questions 7 to 10 in requirements-impact-questions.md (all A); carry them into the affected documents, along with decisions 1 and 2 into component-methods.md. First rerun the database and live tests on the rebuilt CPU-only image and report the results. Then merge u0/foundation into main (it is approved) and push main, create u1/ingestion from main, commit these documents there, and push."
+**Status**: Approved by the team. Individual reviewers were not named
+**AI Response**: "Tests inside the rebuilt CPU-only image (2.33 GB, torch 2.15.0+cpu), with the locked development packages added on top: 308 of 308 offline and database tests and 19 of 19 live tests pass. Fast-forwarded main to u0/foundation (3df8777) and pushed it. Created u1/ingestion from main. Applied Questions 7 to 10 as DEC-33 to DEC-36 in requirements.md, stories.md and README.md. Carried decisions 1 and 2 into component-methods.md, and into application-design.md, services.md and components.md, which repeat the same content. Requirements impact check: the only requirement and story changes are the ones the team approved in Questions 7 to 10. Decisions 1 and 2 have no further impact."
+**Context**: CONSTRUCTION - U1 gate 1 approved. Next: U1 code generation plan
+
+---
