@@ -140,3 +140,50 @@ X) Other (please describe after [Answer]: tag below)
 | 8:A | DEC-34, FR-ING-02, FR-ELG-05, US-03 (with a UI item for U5), US-17, README section 7 |
 | 9:A | DEC-35, FR-ING-02, FR-ELG-03, FR-ELG-08, NFR-TEST-05(a), US-03, US-17, README section 7 |
 | 10:A | DEC-36, FR-ING-07(a) |
+
+# Round 4: U2 design
+
+Questions 11 and 12 carry the team's proposals from the U1 review (2026-12-13). Each lists the exact requirement changes. `requirements.md` and `stories.md` have not been changed.
+
+## Question 11
+CS 5700, CS 5789 and CS 5820 list no prerequisites, but their cross-listed twins (CS 3700, CS 4789 and CS 4820) do. The requirements say a course with none listed is always `met`. The team proposed `needs_confirmation` with the twin's text as the reason, never `met`. Should the requirements change to say so?
+
+A) Yes (recommended, the team's proposal). Adds a decision and changes DEC-19, FR-ING-08, NFR-COR-02, NFR-TEST-05(c) and US-04. The limit is that twins in subjects we do not ingest cannot be seen
+
+B) No, keep `met` for every course with none listed
+
+X) Other (please describe after [Answer]: tag below)
+
+[Answer]: A — Yes. A course with no prerequisites listed while its twin has some is far more likely a catalog gap than a truly open course, and giving `met` would be a false `met` through the back door (NFR-COR-02). Showing the twin's text as the reason tells the student exactly what to check. The limit (twins in subjects we don't ingest) should be stated in the requirements and README.
+
+## Question 12
+DEC-16 pre-selects every course with a trusted topic tag, whatever its level. For `ml`, 8 of the 12 pre-selected courses are level 5000 or higher. The team proposed pre-selecting only levels 1000 to 4000, as in DEC-27. Should the requirements change to say so?
+
+A) Yes (recommended, the team's proposal). Higher-level courses are listed, unselected, and can be selected. Changes DEC-16, US-02 and step 2 of the demo script, where CS 3780, CS 4744, CS 4787 and CS 4789 stay pre-selected. The code change is in the planner, so Saifei approves it with the rest of U3
+
+B) No, keep pre-selecting every trusted tag
+
+X) Other (please describe after [Answer]: tag below)
+
+[Answer]: A — Yes. Pre-selection should follow the same 1000–4000 rule as solver fill (DEC-27), because our users are undergraduates; the prototype showed all 3 demo schedules picking PhD-level CS 6758 otherwise. Higher-level courses stay listed and can be selected. Saifei approves the planner change with the rest of U3.
+
+## Question 13
+Rules use course codes exactly as written (DEC-36). Suppose a rule asks for CS 3780 and the student completed CS 5780, its cross-listed twin. The requirements do not cover this, and read literally the result is `unmet`, which would hide the course. What should it be?
+
+A) `needs_confirmation`, with a reason that names both courses (recommended). It never claims eligibility, and it does not rule out a student who probably qualifies. Adds a decision and changes FR-ELG-01 and US-04
+
+B) `met`, because cross-listed courses are the same class
+
+C) `unmet`
+
+X) Other (please describe after [Answer]: tag below)
+
+[Answer]: A — `needs_confirmation`, naming both courses. Completing a cross-listed twin very likely satisfies the rule, so `unmet` would wrongly hide the course, but we compare codes exactly (DEC-36) and never claim eligibility we haven't verified, so `met` is not allowed either.
+
+**Applied 2026-12-13:**
+
+| Question | Applied to |
+|---|---|
+| 11:A | DEC-37, DEC-19, FR-ING-08, NFR-COR-02, NFR-TEST-05(c), US-04, README section 7 and known limitations |
+| 12:A | DEC-38, DEC-16, US-02, demo script steps 2 and 4, README section 7. The code change waits for Saifei, with the rest of U3 |
+| 13:A | DEC-39, FR-ELG-01, NFR-TEST-05(c), US-04, README section 7 |

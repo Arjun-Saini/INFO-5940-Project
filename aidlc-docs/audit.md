@@ -544,3 +544,20 @@ Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the 
 **Context**: CONSTRUCTION - U1 gate 3 approved; U1 complete
 
 ---
+
+## Construction - U2 Design Complete and Approval Prompt
+**Timestamp**: 2026-12-13T21:01:38Z
+**User Input**: (none; continuing the request logged under "U1 Code Review Approval")
+**AI Response**: "Committed the U1 code and FA26 data (49a54f8), pushed u1/ingestion, fast-forwarded and pushed main, and created u2/solver. Generated the U2 Tier 1 functional design and u2-eligibility-and-solver-design-plan.md with 8 decisions to review. Both open points are in the design: ELG-04 (twins with different prerequisite text) and TOP-01 (topic pre-selection by level, built with the rest of U3 because it changes Saifei's code). A prototype outside the repository solved the demo request on real FA26 data. Requirements impact check: Questions 11 (twin prerequisites), 12 (topic pre-selection) and 13 (completing a cross-listed twin) added to requirements-impact-questions.md. requirements.md and stories.md not changed. Security Baseline: 05, 10, 11 and 15 compliant by design; 01, 03, 04, 09 and 13 unchanged; 02, 06, 07, 08, 12 and 14 N/A. PBT-02, 03, 07, 08 and 09 compliant by design. Approval prompt: Request Changes / Continue to Next Stage."
+**Context**: CONSTRUCTION - U2 gate 1 (design)
+
+---
+
+## Construction - U2 Design Approval
+**Timestamp**: 2026-12-13T21:03:49Z
+**User Input**: "Continue to Next Stage: the U2 functional design is approved by the team. We answered Questions 11 to 13 in requirements-impact-questions.md (all A); carry them into the requirements and stories, and note the limit on twins in subjects we don't ingest in the README. Yes, commit and push these documents to u2/solver, then prepare the U2 code generation plan."
+**Status**: Approved by the team. Individual reviewers were not named
+**AI Response**: "Applied Questions 11 to 13 as DEC-37 to DEC-39 in requirements.md, stories.md (including the demo script) and README.md, with the limit on twins in subjects we don't ingest. Carried the shared model changes into component-methods.md, application-design.md and services.md. Requirements impact check: the only requirement and story changes are the approved ones. Committing and pushing, then preparing the code plan."
+**Context**: CONSTRUCTION - U2 gate 1 approved
+
+---

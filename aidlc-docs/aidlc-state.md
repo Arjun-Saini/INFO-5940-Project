@@ -4,7 +4,7 @@
 - **Project Name**: CoursePilot
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-24T11:35:03Z
-- **Current Stage**: CONSTRUCTION, U2 Eligibility and Solver, Tier 1 design
+- **Current Stage**: CONSTRUCTION, U2 Eligibility and Solver, Tier 1 code generation plan
 
 ## Workspace State
 - **Existing Code**: Yes, since 2026-12-10 (`app/`, `tests/`): U3 and the U0 pieces it needs
@@ -33,9 +33,9 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Last Completed**: U1 code review approved by the team (2026-12-13). U0 and U1 are merged into `main`
+- **Last Completed**: U2 Tier 1 design approved by the team (2026-12-13). U0 and U1 are merged into `main`
 - **Next Stage**: U1, U2, the rest of U3, then U4, Tier 1 only, with three gates per unit. U5 and Build and Test come after. The U3 code review gate is still open (Saifei)
-- **Status**: Resumed 2026-12-13 by the DATA owner to complete Tier 1 of U0 to U3. Three gates per unit: design, code plan, code review. Every approval is a team decision, and U0 needs at least one other reviewer. Requirement categories are deferred (DEC-28). The 5 requirements impact prompts are answered and applied (DEC-29 to DEC-31). Questions 7 to 10 are answered and applied (DEC-33 to DEC-36). The demo script uses checked FA26 data, except the exact schedules, which wait for the real solver
+- **Status**: Resumed 2026-12-13 by the DATA owner to complete Tier 1 of U0 to U3. Three gates per unit: design, code plan, code review. Every approval is a team decision, and U0 needs at least one other reviewer. Requirement categories are deferred (DEC-28). The 5 requirements impact prompts are answered and applied (DEC-29 to DEC-31). Questions 7 to 13 are answered and applied (DEC-33 to DEC-39). The demo script uses checked FA26 data, except the exact schedules, which wait for the real solver
 
 ## Stage Progress
 ### 🔵 INCEPTION PHASE
@@ -66,7 +66,7 @@ Each coding-agent session reads this table first. Updates follow the one-at-a-ti
 | U0 Foundation | All (one integrator) | Tier 1 | Minimal (approved) | Project-wide (approved) | Yes (approved) | Approved | Complete |
 | U1 Course Ingestion | DATA (+UX wk 1) | Tier 1 | Yes (approved) | — | Yes (approved) | Approved | Complete. Real FA26 CS data in `data/` |
 | U1 Course Ingestion | DATA | Tier 2 | Update | — | Update | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
-| U2 Eligibility and Solver | DATA | Tier 1 | Yes | — | Skip | Yes | Not started |
+| U2 Eligibility and Solver | DATA | Tier 1 | Yes (approved) | — | Skip | Yes | Code generation plan next. Branch `u2/solver` |
 | U2 Eligibility and Solver | DATA | Tier 2 | Update | — | Skip | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
 | U3 Planner, Router, Memory | PLAN | Tier 1 and refinement | Yes (approved) | — | Yes (approved, light) | Generated | Awaiting code review by Saifei. Live rerun 2026-12-13: 19 of 19 pass |
 | U3 Planner, Router, Memory | PLAN | Tier 2 (+3) | Update | — | Light | Yes | Refinement and topic switching built. Remaining: summarizer, routing and memory evaluation suites (on hold until all Tier 1 work and Build and Test are done) |

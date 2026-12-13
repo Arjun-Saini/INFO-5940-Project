@@ -26,7 +26,7 @@ Each flow below is listed as numbered steps, which is also the text alternative 
 ### F1: Chat planning request (phase 1), demo step 2
 `handle_message` →
 1. `load_state`. **[model]** `route_message` returns `plan_schedule`.
-2. **[model]** `planner.interpret` runs the agent loop with **`INTERPRET_SPEC`, whose only allowed tool is `search_courses`**. Phase 1 therefore cannot produce schedules before the student confirms the panel (AD-11). It may call `search_courses` to resolve course and topic names. It returns an `Interpretation`, applying `DEFAULT_CREDIT_RANGE` if no range was given and filling `topic_sets` from tags: trusted tags pre-selected, uncertain tags listed but unselected (DEC-16).
+2. **[model]** `planner.interpret` runs the agent loop with **`INTERPRET_SPEC`, whose only allowed tool is `search_courses`**. Phase 1 therefore cannot produce schedules before the student confirms the panel (AD-11). It may call `search_courses` to resolve course and topic names. It returns an `Interpretation`, applying `DEFAULT_CREDIT_RANGE` if no range was given and filling `topic_sets` from tags: trusted tags at levels 1000 to 4000 pre-selected, the rest listed but unselected (DEC-16, DEC-38).
 3. Save `Interpretation` in state, `save_state`, `record_trace`.
 4. Return `ChatResponse(interpretation=…)`. The UI renders the editable panel.
 
@@ -40,7 +40,7 @@ Each flow below is listed as numbered steps, which is also the text alternative 
 ### F2a: `planning.solve_with_checks` (SV-2), shared by F2, F3 and F4
 1. Apply `ConstraintChanges`, if any, to the current `Interpretation`.
 2. Gather candidates from `courses_repo`: courses in topic sets and inclusions, plus fill candidates (eligible ingested courses in the DEC-27 fill pool, minus exclusions) (DEC-22).
-3. For each candidate, call `check_prereqs` to build an `EligibilityMap`. `unmet` courses are dropped, and `needs_confirmation` courses are kept with a penalty.
+3. For each candidate, get its prerequisite result from `prereqs.evaluate_all`. `unmet` courses are dropped, and `needs_confirmation` courses are kept with a penalty.
 4. `solver.solve(problem, time_limit_s)` returns schedules, an infeasible result, or a timeout result.
 5. `checker.check` runs on every schedule. Failing schedules are dropped, and each drop is recorded in the trace.
 6. Mark the fill courses as `solver_chosen` and return the `SolveResult`.
