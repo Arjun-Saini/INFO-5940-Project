@@ -808,3 +808,20 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - U4 Tier 1, gate 3 (code review), approval prompt. Final requirements impact check (standing rule 1): FR-MAT-01 to 04, 06 to 09, FR-DL-01, 02, 04, 06, 07, US-11, US-12, US-14, US-15, MS-01 to MS-03 compared with the code. No change to requirements.md or stories.md needed.
 
 ---
+
+## Construction - U4 Code Review Approval (Gate 3)
+**Timestamp**: 2026-12-15T16:43:58Z
+**User Input**: "Approve, continue to U5"
+**Status**: Approved by Sai (MAT owner): the U4 Tier 1 code, with decisions G1 to G11
+**AI Response**: "Started to prepare the U5 code generation plan. Stopped by the next message before any U5 file was read or written."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 3 approved
+
+---
+
+## Construction - U5 Is Not Part of Sai's Work
+**Timestamp**: 2026-12-15T16:43:58Z
+**User Input**: "wait im not doing U5, my part is just U4"
+**AI Response**: "Stopped. U5 stays with Elise (UX owner), who can start from the 'For U5' section of the U4 code summary. Updated aidlc-state.md. Still open for U4: the Google Calendar import, a docker compose build by a teammate, and the merge into main. Requirements impact check: no impact."
+**Context**: CONSTRUCTION - U4 Tier 1, after gate 3
+
+---
