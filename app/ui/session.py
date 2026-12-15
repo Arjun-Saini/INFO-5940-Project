@@ -8,6 +8,7 @@ storing them needs no Streamlit call, and a slow answer is never lost.
 from __future__ import annotations
 
 import logging
+import threading
 import traceback
 import uuid
 from collections.abc import Callable
@@ -34,6 +35,8 @@ class Store:
     notices: dict[Place, tuple[str, str]] = field(default_factory=dict)
     # Why the schedules on screen no longer match what was asked, if they don't.
     outdated: str | None = None
+    # What the student is looking at. The plan folds away while they chat (G5).
+    focus: Literal["chat", "plan"] = "plan"
     # Read once, then again after a change. None or missing means "read it".
     _snapshot: SessionSnapshot | None = None
     _catalog: CourseCatalog | None = None
@@ -41,6 +44,11 @@ class Store:
     details: dict[str, CourseDetails] = field(default_factory=dict)
     reviews: dict[str, list[ReviewRow]] = field(default_factory=dict)
     export: IcsFile | NothingToExport | None = None
+    # Questions being answered, also by a run the student has left (G8).
+    waiting: list[str] = field(default_factory=list)
+    # Held by an action that changes the session. The service saves the whole session when an
+    # action ends, so two at once would undo each other's changes (G9).
+    turn: threading.RLock = field(default_factory=threading.RLock)
 
     @property
     def snapshot(self) -> SessionSnapshot:
@@ -74,8 +82,11 @@ class Store:
 
     def attempt[T](self, place: Place, action: Callable[[], T]) -> T | None:
         """Run a service action. If it fails, its message is shown at `place` on the next run."""
+        if self.waiting:
+            st.toast("CoursePilot is finishing your last question. This comes next.")
         try:
-            return action()
+            with self.turn:
+                return action()
         except service.UserFacingError as exc:
             self.notices[place] = ("error", str(exc))
             return None

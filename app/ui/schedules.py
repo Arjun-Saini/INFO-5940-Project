@@ -32,13 +32,18 @@ def show(page: Store) -> None:
     options = page.snapshot.candidates
     if not options:
         return
-    st.subheader("Schedules")
-    if page.outdated:
-        st.warning(f"{page.outdated} Choose Find schedules to update them.")
-    for column, schedule in zip(st.columns(3), options, strict=False):
-        with column, st.container(border=True):
-            _card(page, schedule)
-    _week(options)
+    is_open = page.focus == "plan"
+    labels = " and ".join(", ".join(s.label for s in options).rsplit(", ", 1))
+    name = f"Schedules {labels}" if len(options) > 1 else "Schedule A"
+    with st.expander(
+        f"**{name}**", expanded=is_open, key=f"schedules-{is_open}-{len(page.history)}"
+    ):
+        if page.outdated:
+            st.warning(f"{page.outdated} Choose Find schedules to update them.")
+        for column, schedule in zip(st.columns(3), options, strict=False):
+            with column, st.container(border=True, gap="small"):
+                _card(page, schedule)
+        _week(options)
 
 
 # --- Cards -------------------------------------------------------------------------------------
@@ -74,11 +79,14 @@ def _card(page: Store, schedule: Schedule) -> None:
     if schedule.conditions:
         courses = ", ".join(c.course_id for c in schedule.conditions)
         st.markdown(f"To confirm before you enroll: {courses}")
+    _keep(page, schedule, kept)
     details = _details(page, schedule)
     for course_id in schedule.course_ids:
-        st.divider()
-        _course(page, schedule, details[course_id])
-    st.divider()
+        with st.container(gap="xsmall"):
+            _course(page, schedule, details[course_id])
+
+
+def _keep(page: Store, schedule: Schedule, kept: bool) -> None:
     if st.button(
         "This is your schedule" if kept else "Keep this schedule",
         key=f"schedule-{schedule.label}-keep",
@@ -130,13 +138,14 @@ def _times(section: Section) -> str:
 
 def _prerequisites(course: CourseDetails) -> None:
     found = course.prereqs
-    if course.rule_uncertain:
-        st.badge(NOT_VERIFIED, color="orange", icon=":material/help:")
-    st.markdown(f"**Why:** {text.plain(found.reason)}")
-    if found.rule_text:
-        st.markdown(f"**Rule:** {text.plain(found.rule_text)}")
     source = text.plain(found.source_text) or "The catalog gives no prerequisite text."
     st.markdown(f"**Catalog text:** {source}")
+    if found.rule_text:
+        st.markdown(f"**Rule:** {text.plain(found.rule_text)}")
+    if course.rule_uncertain:
+        # Not a badge: a badge is cut off in a narrow card.
+        st.markdown(f":orange[:material/help: {NOT_VERIFIED}]")
+    st.caption(f"Why: {text.plain(found.reason)}")
 
 
 # --- Weekly calendar ---------------------------------------------------------------------------

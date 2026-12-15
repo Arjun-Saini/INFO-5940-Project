@@ -11,9 +11,14 @@ from app.ui.session import guarded, store
 def chat_page() -> None:
     page = store()
     sidebar.show(page)
-    conversation.show(page)
-    panel.show(page)
-    schedules.show(page)
+    message = conversation.ask(page)
+    talk, plan = st.container(), st.container()
+    # The plan is drawn first, so that it is already folded while the answer is awaited.
+    with plan:
+        panel.show(page)
+        schedules.show(page)
+    with talk:
+        conversation.show(page, message)
 
 
 def deadlines_page() -> None:
@@ -22,7 +27,7 @@ def deadlines_page() -> None:
     deadlines.show(page)
 
 
-st.set_page_config(page_title="CoursePilot", layout="wide")
+st.set_page_config(page_title="CoursePilot", layout="wide", initial_sidebar_state=340)
 current = st.navigation(
     [
         st.Page(lambda: guarded(chat_page), title="Plan and ask", url_path="chat", default=True),

@@ -58,6 +58,7 @@ def _completed(page: Store) -> None:
         key="completed-courses",
         on_change=save,
         placeholder="Search by code or title",
+        select_all=False,  # otherwise Enter picks every match instead of the first
     )
 
 
@@ -111,7 +112,7 @@ def _upload(page: Store) -> None:
         return
     course_id = st.selectbox("Course", kept.course_ids, key="upload-course")
     file = st.file_uploader("Syllabus (PDF with text, up to 20 MB)", type="pdf", key="upload-file")
-    if st.button("Upload", key="upload-submit", disabled=file is None) and file and course_id:
+    if st.button("Add document", key="upload-submit", disabled=file is None) and file and course_id:
         with st.spinner("Reading the document..."):
             name, data = file.name, file.getvalue()
             document = page.attempt(

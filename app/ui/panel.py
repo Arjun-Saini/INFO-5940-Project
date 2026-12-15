@@ -33,8 +33,15 @@ def show(page: Store) -> None:
     if plan is None:
         return
     seed("panel", plan.model_dump_json(), _values(plan))
+    settled = bool(page.snapshot.candidates) and not page.outdated
+    is_open = page.focus == "plan" and not settled
     with (
-        st.expander("**How I read your request**", expanded=True, key="panel"),
+        # Streamlit keeps an expander as the student left it, unless its key changes.
+        st.expander(
+            "**How I read your request**",
+            expanded=is_open,
+            key=f"panel-{is_open}-{len(page.history)}",
+        ),
         st.form("panel-form", border=False, enter_to_submit=False),
     ):
         for topic in plan.unmatched_topics:
@@ -82,7 +89,9 @@ def _values(plan: Interpretation) -> dict[str, Any]:
 
 def _hard(page: Store, plan: Interpretation) -> None:
     days, earliest, latest = st.columns([2, 1, 1])
-    days.multiselect("No classes on", DAYS, key="panel-no-days", placeholder="Any day is fine")
+    days.multiselect(
+        "No classes on", DAYS, key="panel-no-days", placeholder="Any day is fine", select_all=False
+    )
     _time(earliest, "Nothing before", "panel-earliest", plan.hard.earliest_start)
     _time(latest, "Nothing after", "panel-latest", plan.hard.latest_end)
 
@@ -105,6 +114,7 @@ def _hard(page: Store, plan: Interpretation) -> None:
             key=key,
             format_func=lambda c: f"{c} {titles.get(c, '')}".strip(),
             placeholder="Search by code or title",
+            select_all=False,
         )
 
 
@@ -112,9 +122,11 @@ def _time(column: Any, label: str, key: str, current: time | None) -> None:
     options = sorted({*TIMES, *([current] if current else [])})
     column.selectbox(
         label,
-        [None, *options],
+        options,
+        index=None,
         key=key,
-        format_func=lambda t: format_time(t) if t else "No limit",
+        format_func=format_time,
+        placeholder="No limit",
     )
 
 
@@ -137,7 +149,7 @@ def _soft(plan: Interpretation) -> None:
 
 
 def _topic(topic: TopicSet, index: int) -> None:
-    st.markdown(f"**{text.plain(topic.tag)} courses** (hard limit)")
+    st.markdown(f"**{_topic_name(topic.tag)} courses** (hard limit)")
     st.number_input(
         "How many to take from the checked courses (0 removes this limit)",
         0,
@@ -151,15 +163,21 @@ def _topic(topic: TopicSet, index: int) -> None:
             st.checkbox(
                 _course_label(course),
                 key=f"panel-topic-{index}-{course.course_id}",
-                help=text.plain(course.justification or "No explanation was recorded."),
+                help=f"**{text.plain(course.title)}**: "
+                + text.plain(course.justification or "No explanation was recorded."),
             )
 
 
 def _course_label(course: TopicCourse) -> str:
+    """The title comes last, because Streamlit cuts off what does not fit on one line."""
     match = f"{course.confidence:.0%} match"
     if course.uncertain:
         match = f"**uncertain**, {match}"
-    return f"{course.course_id} {text.plain(course.title)} ({match})"
+    return f"{course.course_id} ({match}) {text.plain(course.title)}"
+
+
+def _topic_name(tag: str) -> str:
+    return text.plain(tag.upper() if len(tag) <= 3 else tag.replace("_", " ").capitalize())
 
 
 def _edited(plan: Interpretation) -> Interpretation:
@@ -220,4 +238,5 @@ def solved(page: Store, response: PlanResponse | None) -> None:
     )
     page.snapshot = None
     page.details.clear()
+    page.focus = "plan"
     page.outdated = None if response.result.schedules else NO_NEW_SCHEDULES

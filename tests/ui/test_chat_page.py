@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import threading
 from datetime import time
+from time import sleep
 
 import pytest
 
@@ -11,7 +13,9 @@ from app.models.chat import ChatResponse
 from app.models.events import IcsFile
 from app.models.materials import Citation
 from app.models.planning import EnrollmentNote, SolveResult, TopicCourse, TopicSet
-from app.state import load_state
+from app.state import load_state, save_state
+from app.ui import conversation
+from app.ui.session import Store
 from tests.fakes import catalog, session
 from tests.fakes import materials as fake
 from tests.fakes.llm import say
@@ -59,15 +63,6 @@ def test_an_error_is_shown_and_the_page_keeps_working(replies):
     queue += [ChatResponse(trace_id="", intent="out_of_scope", reply="No model.", error=True)]
     page = send(chat(), "hello")
     assert page.error[0].value.replace("\\", "") == "No model."
-
-
-def test_an_unexpected_error_shows_no_details(monkeypatch):
-    def broken(*_):
-        raise RuntimeError("secret detail")
-
-    monkeypatch.setattr(service, "handle_message", broken)
-    page = send(chat(), "hello")
-    assert "Something went wrong" in page.error[0].value and "secret" not in shown(page)
 
 
 def test_the_database_being_down_is_explained(monkeypatch):
@@ -215,7 +210,9 @@ def test_topic_courses_show_confidence_reason_and_uncertainty():
     sure, unsure = (page.checkbox(key=f"panel-topic-0-{c}") for c in ("CS 4780", "CS 4786"))
     assert "97% match" in sure.label and "uncertain" not in sure.label
     assert "**uncertain**, 62% match" in unsure.label and unsure.value is False
-    assert sure.help == "Why CS 4780"
+    assert "Why CS 4780" in sure.help
+    # Long titles are cut off on screen, so the label must come before them.
+    assert unsure.label.index("uncertain") < unsure.label.index("Title of")
 
 
 def test_every_edit_reaches_the_solver(solver):
@@ -287,7 +284,7 @@ def test_three_cards_side_by_side_with_prerequisites_for_every_course():
     assert labels.count("Prerequisites met") == 7 and labels.count("Prerequisites to confirm") == 2
     assert "**Rule:** (CS 2110 or equivalent) and MATH 1920" in text
     assert "**Catalog text:** CS 2110 or equivalent, and MATH 1920" in text
-    assert "**Why:** CS 2110 completed; MATH 1920 completed" in text
+    assert "Why: CS 2110 completed; MATH 1920 completed" in text
     assert text.count("Derived automatically, not verified") == 2  # CS 4782, in B and C
 
 
@@ -341,3 +338,93 @@ def test_a_new_plan_marks_the_old_schedules(replies):
     replies[1].append(answer(interpretation=state.interpretation))
     page = send(chat(state), "actually, no Mondays")
     assert "These schedules are from before your last change." in shown(page)
+
+
+def folded(page):
+    return {e.label: not e.proto.expanded for e in page.main.expander if e.label.startswith("**")}
+
+
+PANEL, OPTIONS = "**How I read your request**", "**Schedules A, B and C**"
+
+
+def test_the_plan_folds_while_chatting_and_opens_for_planning(replies, solver):  # G5
+    state = session.planned()
+    page = chat(state)
+    assert folded(page) == {PANEL: True, OPTIONS: False}
+    replies[1].append(answer("48 hours"))
+    assert folded(send(page, "late policy?")) == {PANEL: True, OPTIONS: True}
+    replies[1].append(answer(interpretation=state.interpretation))
+    assert folded(send(page, "no Mondays")) == {PANEL: False, OPTIONS: False}
+    assert folded(click(page, "panel-find")) == {PANEL: True, OPTIONS: False}
+
+
+def test_a_time_limit_can_be_cleared(solver):
+    state = session.planned()
+    state.interpretation.hard.latest_end = time(17, 20)  # not one of the half-hour choices
+    page = chat(state)
+    assert page.selectbox(key="panel-latest").value == time(17, 20)
+    page.selectbox(key="panel-latest").set_value(None)
+    click(page, "panel-find")
+    assert solver.calls[0][0].hard.latest_end is None
+
+
+def test_a_question_left_unfinished_stays_on_the_page(replies):  # G8
+    page = chat()
+    page.session_state["store"].waiting.append("late policy?")
+    page.run()
+    assert "late policy?" in shown(page) and "Still working on this" in shown(page)
+    page.session_state["store"].waiting.clear()
+    assert "Still working on this" not in shown(page.run())
+
+
+def test_a_change_waits_for_the_answer_so_neither_is_lost(monkeypatch):  # G9
+    """The service saves the whole session when an action ends."""
+    save_state(session.planned())
+    store, started = Store(session_id=SESSION), threading.Event()
+
+    def slow(session_id, text):
+        with service._request("handle_message", session_id) as (_, state):
+            started.set()
+            sleep(0.3)
+            state.current_course = "CS 4780"
+        return answer()
+
+    monkeypatch.setattr(service, "handle_message", slow)
+    answering = threading.Thread(target=conversation._send, args=(store, "late policy?"))
+    answering.start()
+    assert started.wait(5)
+    store.attempt("plan", lambda: service.keep_schedule(SESSION, "A"))
+    answering.join()
+    state = load_state(SESSION)
+    assert state.current_course == "CS 4780" and state.active_schedule.label == "A"
+    assert store.waiting == [] and len(store.history) == 2
+
+
+def test_an_answer_makes_the_deadline_page_read_again(replies):
+    """A question about a due date can find a document's deadlines for the first time."""
+    replies[1].append(answer("Friday"))
+    page = chat()
+    store = page.session_state["store"]
+    store.reviews["doc"], store.export = [], "old"
+    send(page, "when is HW3 due?")
+    assert store.reviews == {} and store.export is None
+
+
+def test_new_schedules_read_their_course_details_again(solver):
+    page = chat(session.planned())
+    store = page.session_state["store"]
+    old = store.details["CS 4740"]
+    click(page, "panel-find")
+    assert store.details["CS 4740"] is not old
+
+
+def test_an_unexpected_error_is_logged_without_its_message(monkeypatch, caplog):  # NFR-SEC-15
+    def fail(session_id, text):
+        raise RuntimeError(text)
+
+    monkeypatch.setattr(service, "handle_message", fail)
+    page = send(chat(), "private words")
+    assert "Something went wrong" in page.error[0].value
+    assert "private words" not in page.error[0].value
+    assert "RuntimeError" in caplog.text and "private words" not in caplog.text
+    assert page.session_state["store"].waiting == []

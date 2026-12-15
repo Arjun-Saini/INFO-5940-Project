@@ -20,13 +20,19 @@ WELCOME = (
 HEIGHT = 420  # with a plan below, the conversation scrolls in its own box
 
 
-def show(page: Store) -> None:
-    # Streamlit keeps this box at the bottom of the window, wherever it is called.
+def ask(page: Store) -> str | None:
+    """The message box. Streamlit keeps it at the bottom of the window, wherever it is called."""
     message = st.chat_input(
         "Ask about schedules or your course materials",
         max_chars=MAX_MESSAGE_CHARS,
         key="chat-message-input",
     )
+    if message:
+        page.focus = "chat"
+    return message
+
+
+def show(page: Store, message: str | None) -> None:
     planning = page.snapshot.interpretation is not None and len(page.history) > 2
     with st.container(height=HEIGHT if planning else "content", border=planning, autoscroll=True):
         if not page.history:
@@ -36,6 +42,12 @@ def show(page: Store) -> None:
                 _student(entry)
             else:
                 _answer(entry, number)
+        for earlier in page.waiting:
+            _student(earlier)
+            with st.chat_message("assistant"):
+                st.caption("Still working on this...")
+        if page.waiting and not message:
+            _watch(page, len(page.history))
         if message:
             _student(message)
             with st.chat_message("assistant"), st.spinner("Thinking..."):
@@ -43,14 +55,28 @@ def show(page: Store) -> None:
             st.rerun()
 
 
+@st.fragment(run_every=2)
+def _watch(page: Store, seen: int) -> None:
+    """Show the answer of a run the student left, once it is there."""
+    if not page.waiting or len(page.history) > seen:
+        st.rerun()
+
+
 def _send(page: Store, message: str) -> None:
-    response = service.handle_message(page.session_id, message)
-    page.history += [message, response]
-    page.snapshot = None
-    if response.interpretation:
-        # A refinement that found schedules returns them. Otherwise the old ones stay on screen.
-        page.outdated = None if response.schedules else GOALS_CHANGED
-    page.materials_changed()
+    """No Streamlit calls here: one would stop this run if the student has clicked elsewhere."""
+    page.waiting.append(message)
+    try:
+        with page.turn:
+            response = service.handle_message(page.session_id, message)
+            page.history += [message, response]
+            page.snapshot = None
+            if response.interpretation:
+                # A refinement that found schedules returns them. Otherwise the old ones stay.
+                page.outdated = None if response.schedules else GOALS_CHANGED
+                page.focus = "plan"
+            page.materials_changed()
+    finally:
+        page.waiting.remove(message)
 
 
 def _student(message: str) -> None:

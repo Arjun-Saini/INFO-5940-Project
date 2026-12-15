@@ -12,3 +12,11 @@ gatherUsageStats = false
 [client]
 showErrorDetails = "none"
 toolbarMode = "minimal"
+
+# Streamlit's default red makes ordinary selections look like errors. White text on these blues
+# has a contrast of at least 4.5 to 1.
+[theme.light]
+primaryColor = "#1b64be"
+
+[theme.dark]
+primaryColor = "#2b74d0"
