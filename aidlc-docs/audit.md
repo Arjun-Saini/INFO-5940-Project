@@ -759,3 +759,28 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - U4 Tier 1, gate 2 (code generation plan), approval prompt
 
 ---
+
+## Construction - U4 Code Generation Plan Approval
+**Timestamp**: 2026-12-15T15:43:44Z
+**User Input**: "Approve, all A"
+**Status**: Approved by Sai (MAT owner): the code generation plan, design decisions D10 to D16, and Questions 1 to 3 answered A (Homebrew Postgres for the database tests, download bge-small once, one pushed commit per finished step)
+**AI Response**: "Starting code generation at step 1. Requirements impact check: no impact."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 2 approved
+
+---
+
+## Construction - U4 Design Decisions During Code Generation (G1 to G8)
+**Timestamp**: 2026-12-15T15:47:06Z
+**User Input**: (none, continues the request logged under "U4 Code Generation Plan Approval")
+**AI Response**: "Working the rules through against the real interfaces before coding showed eight details the approved design leaves open or gets wrong. Updated business-rules.md, logical-components.md and the plan's decision table before writing the code. Requirements impact check: compared with FR-MAT-02, 04, 06, 07, 09, FR-DL-01, 02, 04, 06, US-12 and US-14. No update to requirements.md or stories.md needed."
+**Context**: CONSTRUCTION - U4 code generation, team standing rules 1 and 2
+
+---
+
+## Construction - U4 Test Database Set Up Differently From Question 1
+**Timestamp**: 2026-12-15T15:49:07Z
+**User Input**: (none, continues the request logged under "U4 Code Generation Plan Approval")
+**AI Response**: "Homebrew could not install Postgres: /usr/local/lib/python3.12/site-packages is not writable and the fix needs sudo, which was not run. Used Miniconda, already on the Mac, to put postgresql 16.16 and pgvector in a throwaway folder outside the repository. Nothing was installed system-wide except the Homebrew update itself. This is the app's Postgres version. Baseline: all 592 offline and database tests pass. Requirements impact check: no impact."
+**Context**: CONSTRUCTION - U4 code generation, step 1
+
+---

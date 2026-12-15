@@ -49,6 +49,8 @@ def in_package(package: str) -> set[str]:
         ("sentence_transformers", {"app.embeddings"}),
         ("streamlit", in_package("app.ui")),
         ("ortools", {"app.tools.solver"}),
+        ("pymupdf", {"app.tools.uploads", "app.tools.documents"}),
+        ("icalendar", {"app.tools.export"}),
     ],
 )
 def test_library_is_used_only_where_allowed(library, allowed):

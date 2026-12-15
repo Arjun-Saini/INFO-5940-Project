@@ -3,6 +3,7 @@
 **Design**: `u4-materials-and-deadlines-design-plan.md` (answers Q1 to Q12, decisions D1 to D16), `construction/u4-materials-and-deadlines/` (BR-01 to BR-47)
 **Owner**: Sai (MAT). **Deadline**: December 16, 2026
 **Branch**: `u4/materials-design`, from `main` (ea90e4a)
+**Approval**: Sai, 2026-12-15: "Approve, all A", for this plan, D10 to D16 and Questions 1 to 3 (audit.md)
 **Gate**: this is gate 2. Gate 3 is the code review after the last step
 **This plan is the single source of truth for U4 code generation.**
 
@@ -29,7 +30,7 @@ B) Install nothing. A teammate with Docker runs the database tests on the pushed
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 2
 The bge-small embedding model is not on this Mac. It is needed for a real upload and search; the offline tests use a fake. May it be downloaded once from Hugging Face with the README's command, `uv run python -m app.embeddings`?
@@ -40,7 +41,7 @@ B) No. Real search is checked on a teammate's machine
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 3
 When is the code committed and pushed?
@@ -51,13 +52,13 @@ B) Nothing is committed until the code review is approved, as for U3
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ---
 
 ## Steps
 
-- [ ] **Step 1. Dependencies and layer rules.** Add `pymupdf` and `icalendar` to `pyproject.toml` and `uv.lock`. Run `pip-audit`. In `tests/foundation/test_boundaries.py`, allow `pymupdf` only in `app/tools/uploads.py` and `documents.py`, and `icalendar` only in `app/tools/export.py`
+- [x] **Step 1. Dependencies and layer rules.** Add `pymupdf` and `icalendar` to `pyproject.toml` and `uv.lock`. Run `pip-audit`. In `tests/foundation/test_boundaries.py`, allow `pymupdf` only in `app/tools/uploads.py` and `documents.py`, and `icalendar` only in `app/tools/export.py`
 - [ ] **Step 2. Models, errors, migration and service signatures.** New models in `app/models/materials.py` and `events.py`; `UploadRejected` in `app/errors.py`; `app/db/migrations/0401_materials.sql`. The six service actions exist with their final signatures and answer "isn't available yet", so U5 can start. Tests: JSON round-trips of the new models (PBT-02), the migration
 - [ ] **Step 3. Dates, DT-1 (US-14).** New `app/tools/dates.py`: wording parser, anchor precedence, week arithmetic, equivalent formats (BR-18, 23, 24, 31, 32). Tests: the demo dates, the override example, and the DT-1 properties (PBT-02, 03)
 - [ ] **Step 4. Sample syllabus (Q1).** `scripts/make_sample_syllabus.py` writes `tests/fixtures/materials/cs3780-syllabus.pdf` and the test-only MS-01 version (BR-44). Tests: 6 pages, the Late Policy on p. 3, the Schedule on p. 5, no prelim room, "Sample" on every page
@@ -104,4 +105,11 @@ Not in this plan: query rewriting (US-13), "What's due this week?" (US-16) and t
 
 | # | Decision | Why | Requirements impact |
 |---|---|---|---|
-| | (none yet) | | |
+| G1 | `pymupdf` is kept below version 2 (1.28.2 is locked) | Version 2 always installs a layout model and `onnxruntime`, which U4 does not use | None |
+| G2 | An answer that cites nothing is valid only if it says the information was not found. "one" in an answer is not checked as a number | The approved BR-17 would have shown "Yes, the exam is open book" as verified without a source | None: FR-MAT-06 and FR-MAT-09 already say this |
+| G3 | Table cells on one baseline are joined. Headers are removed only near the page edges. A line with a date is never a heading | A bold "Prelim 1: Thursday of Week 8" would have become a heading, and its deadline would never be found | None |
+| G4 | Full-text search joins the words with OR | With AND, "CS 3780 Homework 3" finds nothing unless the passage repeats the course code | None: FR-MAT-04 does not set this |
+| G5 | Ambiguous dates and times are not guessed (two dates, "7:30" without AM or PM). A year written in the syllabus wins over the term's | A wrong time in a calendar is worse than an all-day entry the student can edit | None |
+| G6 | Names repeated in one document are not compared for conflicts. A confirmed row can be picked. Override changes skip dates the student typed | Weekly quizzes would all conflict. Without the second rule a conflict with a confirmed row could not be settled its way. The third follows Q6: a date the student checked does not change by itself | None |
+| G7 | At most 40 chunks per document go to the model | 500 chunks would take most of an hour | None. Listed as a known limit |
+| G8 | New module `app/tools/review.py` | The service may not use the database directly (component-dependency.md) | None |
