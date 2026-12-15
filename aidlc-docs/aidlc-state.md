@@ -4,7 +4,7 @@
 - **Project Name**: CoursePilot
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-24T11:35:03Z
-- **Current Stage**: CONSTRUCTION, U5 UI and Evaluation, Tier 1: code generation plan written on branch `u5/ui`, approved 2026-12-15 (gate 2). Code generated 2026-12-15 (G1 to G9), code review approved 2026-12-15 (gate 3). Not yet pushed or merged. U4 Tier 1 is merged into `main` (pull request 1, commit `68d1866`, 2026-12-15)
+- **Current Stage**: CONSTRUCTION, U5 UI and Evaluation, Tier 1: code generation plan written on branch `u5/ui`, approved 2026-12-15 (gate 2). Code generated 2026-12-15 (G1 to G9), code review approved 2026-12-15 (gate 3). Pull request 2 opened 2026-12-15, not merged. U4 Tier 1 is merged into `main` (pull request 1, commit `68d1866`, 2026-12-15)
 
 ## Workspace State
 - **Existing Code**: Yes, since 2026-12-10 (`app/`, `tests/`): U0 to U4, Tier 1, and U3 Tier 2
@@ -47,8 +47,8 @@ The next session starts at the first unchecked item. Final deadline: December 16
 - [x] **U4 gate 1, design.** Approved by the team 2026-12-15 (D1 to D9). Functional design and NFR design, written to `aidlc-docs/construction/u4-materials-and-deadlines/`. Ask the team which syllabus the demo uses (`cs3780-syllabus.pdf` in the demo script)
 - [x] U4 gate 2, code generation plan. Approved 2026-12-15. Commit it to a new branch from `main`
 - [x] U4 gate 3, code review. Approved 2026-12-15. Merged into `main` 2026-12-15 (pull request 1, `68d1866`). Container check done 2026-12-15 on Elise's Mac: the image built from the merged code starts, applies all four migrations, loads 76 courses and reaches Ollama. Still open: Google Calendar import (Sai, plan step 15), no result recorded yet
-- [x] U5 UI and Evaluation, Tier 1: code plan and code review (no design stage). Approved 2026-12-15. Still open: push, pull request and merge
-- [ ] Build and Test
+- [x] U5 UI and Evaluation, Tier 1: code plan and code review (no design stage). Approved 2026-12-15. Pull request 2 opened 2026-12-15. Still open: review of D1 and the merge
+- [ ] Build and Test: run for Tier 1 on 2026-12-15, waiting for approval. See `construction/build-and-test/build-and-test-summary.md`
 - [ ] Decide on Tier 2 for U1 to U3. Mark what stays unbuilt as deferred in `requirements.md` and `stories.md`
 
 **Notes for U4**
@@ -94,4 +94,4 @@ Each coding-agent session reads this table first. Updates follow the one-at-a-ti
 | U4 Materials and Deadlines | MAT | Tier 1 | Yes (approved 2026-12-15) | — | Yes (approved 2026-12-15) | Approved 2026-12-15 | Gate 2 (code plan): `construction/plans/u4-materials-and-deadlines-code-generation-plan.md`, approved 2026-12-15 with D10 to D16. Code generated 2026-12-15 (G1 to G11), code review approved 2026-12-15, merged into `main` 2026-12-15 (pull request 1, `68d1866`): `construction/u4-materials-and-deadlines/code/summary.md`. Container check done 2026-12-15. Open: Google Calendar import by hand. Plan: `construction/plans/u4-materials-and-deadlines-design-plan.md`. Adds migration 0401 (`anchor_overrides`, `documents.deadlines_extracted_at`). Requirements changes 1 and 2 (upload limits, re-uploads) approved and applied |
 | U4 Materials and Deadlines | MAT | Tier 2 | Update | — | Update | Yes | Not started |
 | U5 UI and Evaluation | UX | Tier 1 | Skip | — | Skip | Approved 2026-12-15 | Started 2026-12-15 on `u5/ui`. Plan: `construction/plans/u5-ui-and-evaluation-code-generation-plan.md`, questions answered 2026-12-15 (all A), 11 steps, approved 2026-12-15 (gate 2). Code generated and code review approved 2026-12-15 (gate 3), not yet merged: `construction/u5-ui-and-evaluation/code/summary.md` |
-| U5 UI and Evaluation | UX | Tier 2 | Minimal (evaluation harness) | — | Skip | Yes | Not started |
+| U5 UI and Evaluation | UX | Tier 2 | Minimal (evaluation harness) | — | Skip | Yes | Questions asked 2026-12-15, waiting for answers: `construction/plans/u5-tier2-code-generation-plan.md` |

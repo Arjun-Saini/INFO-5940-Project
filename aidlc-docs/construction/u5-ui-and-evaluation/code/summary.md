@@ -33,7 +33,7 @@ Also changed: `.streamlit/config.toml` (theme color), `pyproject.toml` and `uv.l
 | Deliberate bugs | 14 planted, 11 caught. Tests were added for the other 3, and all 14 are caught now |
 | Demo steps 1 to 13 in the browser, 1440 by 900 | Every result as in the demo script. Steps 1 to 9 in light mode. Steps 10 to 13 in dark mode, with a different kept schedule |
 | Links, HTML, images, formulas and icon codes in a message | Shown as plain text: no link, image or formula on the page |
-| Live model tests (47) | **Not run for U5.** No model code or prompt changed |
+| Live model tests | 47 of 47 passed, in two runs. See `construction/build-and-test/build-and-test-summary.md` |
 | Screen reader, phones, other browsers | **Not checked** |
 
 **What the browser check found, all fixed:**

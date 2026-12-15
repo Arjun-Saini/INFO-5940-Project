@@ -907,3 +907,29 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - U5 Tier 1, before the pull request
 
 ---
+
+## Construction - U5 Branch Published and Pull Request Opened
+**Timestamp**: 2026-12-15T21:08:15Z
+**User Input**: "(screenshot of GitHub Desktop) I'm confused which do I press?"; "this doesn't have tier 2 yet, and is still failing tests. so what should I add as a comment"; "how can I check if my commits went through and what to do next?"; "now check"; "if I'm not done yet with part 5, can I wait on the pull request?"; "what does a pull request do"; "write condensed colloqial version of update for pull request"; "ok, I've done the pull request let's continue now"
+**AI Response**: "Explained how to publish with GitHub Desktop and wrote the pull request text. Elise published u5/ui (10 commits, up to 6805d04) and opened pull request 2 into main. It covers Tier 1 only. Not merged: Arjun, Saifei and Sai still have to review D1. Requirements impact check: no impact."
+**Context**: CONSTRUCTION - U5 Tier 1 pull request, and Build and Test in progress
+
+---
+
+## Construction - U5 Tier 2 Started, Questions Asked
+**Timestamp**: 2026-12-15T21:12:51Z
+**User Input**: "ok, let's do tier 2 now"
+**AI Response**: "Read the Tier 2 scope. Progress indicators and the term display were done in Tier 1, and requirement categories are deferred (DEC-28). Missing: the trace viewer, 6 of the 8 evaluation suites and the scores from a second model. Wrote construction/plans/u5-tier2-code-generation-plan.md with 5 questions. Build and Test for Tier 1 is still in progress. Requirements impact check: none yet. Question 3, option B would change FR-EVAL-04 and needs a team decision."
+**Context**: CONSTRUCTION - U5 Tier 2, code generation planning
+
+---
+
+## Build and Test Stage, Approval Requested
+**Timestamp**: 2026-12-15T21:14:31Z
+**User Input**: (none, approval prompt). Earlier questions, answered in chat: "isn't there something I need to do with donwloading a model to my mac first?", "so the tests are running right now?", "why does it say failed about this message", "why did only 14 of 15 pass?", "I didn't write in comments to anyone, what should I update the team asking about?", "what's wrong with the calender thing?", "you recommend all A?"
+**Build Status**: Success
+**Test Status**: Pass (886 unit and database, 47 live in two runs, evaluation 10/10 and 9/9 on development cases)
+**Files Generated**: build-instructions.md, unit-test-instructions.md, integration-test-instructions.md, performance-test-instructions.md, security-test-instructions.md, e2e-test-instructions.md, build-and-test-summary.md
+**Context**: CONSTRUCTION - Build and Test for Tier 1. Requirements impact check: no change to requirements.md or stories.md
+
+---
