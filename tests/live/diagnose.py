@@ -27,7 +27,7 @@ from app.agents.loop import AgentSpec  # noqa: E402
 from app.agents.planner import CATALOG_SPEC, REFINE_SPEC  # noqa: E402
 from app.config import get_settings  # noqa: E402
 from app.tracing import get_logger  # noqa: E402
-from tests.fakes import catalog, session  # noqa: E402
+from tests.fakes import catalog, materials, session  # noqa: E402
 from tests.fakes.planning import FakeSolver  # noqa: E402
 from tests.fakes.session import SESSION  # noqa: E402
 from tests.fakes.storage import Storage  # noqa: E402
@@ -163,6 +163,7 @@ def main() -> int:
     report, storage = Report(), Storage()
     with pytest.MonkeyPatch.context() as patch:
         storage.install(patch)
+        materials.install_empty(patch)
         catalog.install(patch)
         FakeSolver().install(patch)
         client = record_every_call(report, patch)

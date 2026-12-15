@@ -78,6 +78,13 @@ def test_a_date_the_model_worked_out_is_not_verified(model, trace, store, syllab
     assert answer.verified is False and "computed from" not in answer.reply
 
 
+def test_an_unverified_answer_gets_no_computed_date(model, trace, store, syllabus):
+    c = label(store, "HW3 due", "Schedule")
+    wrong = say(f"HW3 is due Friday of Week 6 and counts for 99% [{c}].")
+    answer = ask(model, trace, "When is HW3 due?", search("HW3 due"), wrong, wrong)
+    assert answer.verified is False and "computed from" not in answer.reply
+
+
 def test_an_invented_source_is_not_verified(model, trace, syllabus):
     replies = search("late policy"), say(LATE.format("C9")), say(LATE.format("C9"))
     answer = ask(model, trace, "Late policy?", *replies)

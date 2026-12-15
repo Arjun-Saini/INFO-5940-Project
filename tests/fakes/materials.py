@@ -199,6 +199,13 @@ class Events:
             patch.setattr(events_repo, name, getattr(self, name))
 
 
+def install_empty(patch: pytest.MonkeyPatch) -> None:
+    """Nothing uploaded, for programs that run without a database."""
+    documents = Documents()
+    documents.install(patch)
+    Events(documents).install(patch)
+
+
 def install_embeddings(patch: pytest.MonkeyPatch) -> None:
     patch.setattr(embeddings, "count_tokens", lambda texts: [len(t.split()) for t in texts])
     patch.setattr(embeddings, "embed_passages", lambda texts: [vector(t) for t in texts])

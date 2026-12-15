@@ -54,6 +54,8 @@ def test_routing(text, has_schedule, intent, trace):
     [
         ("what are the prereqs for CS 4780?", "catalog"),
         ("what's the late policy for CS 4780?", "materials"),
+        ("What room is the CS 4780 prelim in?", "materials"),  # demo step 10
+        ("what room does CS 4780 meet in?", "catalog"),
     ],
 )
 def test_scope(text, scope, trace):

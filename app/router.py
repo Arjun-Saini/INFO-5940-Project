@@ -45,8 +45,9 @@ Intents:
 - out_of_scope: anything else, such as weather, jokes, or doing homework for them.
 
 scope, for ask_course_info:
-- catalog: what the course list says. Prerequisites, credits, meeting times, description, who should take it.
-- materials: what a syllabus or assignment says. Late policy, grading, exam rules, office hours, readings.
+- catalog: what the course list says. Prerequisites, credits, class meeting times, description, who should take it.
+- materials: what a syllabus or assignment says. Late policy, grading, exam or prelim dates, rooms and rules, office
+  hours, readings.
 For other intents use none.
 
 confidence is from 0 to 1. Use below 0.6 when the message could mean two different things, and put a

@@ -792,3 +792,19 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION, U4 Code Generation, steps 7 to 10. Requirements impact check (standing rule 1): no change needed to requirements.md or stories.md; FR-DL-04, FR-DL-07 and US-14 already cover these cases.
 
 ---
+
+## Code Generation - U4: Design Decision G11 (U3 router prompt)
+**Timestamp**: 2026-12-15T16:12:55Z
+**User Input**: (none, recorded under team standing rule 2)
+**AI Response**: "Live run of step 12: 12 of 15 checks passed. The prelim-room question (demo step 10) was routed to the catalog on 3 of 3 runs. Recorded G11 before changing two lines of the router prompt. Only development examples and the live routing tests are used to check it, not the frozen final cases."
+**Context**: CONSTRUCTION, U4 Code Generation, step 12. Requirements impact check (standing rule 1): none. US-12 and demo step 10 already expect an answer from the uploaded materials.
+
+---
+
+## Code Generation - U4: Steps 7 to 14 Done, Code Review Requested (Gate 3)
+**Timestamp**: 2026-12-15T16:42:25Z
+**User Input**: (none, approval prompt. Continues the request logged under "U4 Code Generation Plan Approval")
+**AI Response**: "Finished steps 7 to 14 of the code generation plan. 798 offline and database tests and 47 of 47 live tests pass; demo steps 1 to 13 work through app/service.py on real Postgres and models. Answers about documents take 27 to 53 s, over the 30 s soft target. Still open: step 15 (Google Calendar import, by Sai) and a docker compose build by a teammate, because this Mac has no Docker. Decisions G10 and G11 were added; G11 changes the U3 router prompt. Approval prompt: Request Changes / Continue to Next Stage (U5 UI and Evaluation)."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 3 (code review), approval prompt. Final requirements impact check (standing rule 1): FR-MAT-01 to 04, 06 to 09, FR-DL-01, 02, 04, 06, 07, US-11, US-12, US-14, US-15, MS-01 to MS-03 compared with the code. No change to requirements.md or stories.md needed.
+
+---

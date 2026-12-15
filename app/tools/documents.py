@@ -145,10 +145,7 @@ def drop_repeated_edges(pages: list[list[Line]]) -> list[list[Line]]:
 
     seen = Counter(k for page in pages for k in {key(line) for line in page if at_edge(line)})
     enough = max(2, (len(pages) + 1) // 2)
-    return [
-        [line for line in page if not (at_edge(line) and seen[key(line)] >= enough)]
-        for page in pages
-    ]
+    return [[line for line in page if seen[key(line)] < enough] for page in pages]
 
 
 # --- Sections

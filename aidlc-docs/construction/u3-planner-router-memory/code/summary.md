@@ -39,6 +39,8 @@ The course data, prerequisite check and solver are done (U1, U2). For the rest, 
 | Sai (U4) | `agents/materials.py: rewrite_query` | `RewrittenQuery` |
 | Elise (U5) | UI calls only `app/service.py`. Catch `UserFacingError` from button actions | |
 
+U4 filled its contracts on 2026-12-15, except `rewrite_query`, which is Tier 2 (see the U4 code summary).
+
 When a contract is filled, update its line in `tests/planner/test_tools.py::test_unbuilt_tools_say_so`.
 
 ## Live testing
