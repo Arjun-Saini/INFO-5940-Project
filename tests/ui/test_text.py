@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 
 import pytest
 from hypothesis import given
@@ -100,6 +100,6 @@ def test_catalog_text_the_planner_escaped_shows_without_backslashes():
 
 
 def test_dates_in_words():
-    assert text.when(datetime(2026, 10, 2, 23, 59)) == "Fri, Oct 2, 2026, 11:59 PM"
+    assert text.when(datetime(2026, 10, 3, 3, 59, tzinfo=UTC)) == "Fri, Oct 2, 2026, 11:59 PM ET"
     assert text.when(date(2026, 10, 15)) == "Thu, Oct 15, 2026, all day"
     assert text.when(None) == "No date yet"

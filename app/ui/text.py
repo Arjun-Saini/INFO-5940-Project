@@ -8,8 +8,11 @@ from __future__ import annotations
 
 import re
 from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 from app.models.courses import format_time
+
+NEW_YORK = ZoneInfo("America/New_York")
 
 # Everything that Markdown, math or Streamlit's ":red[...]" codes can start with.
 _SPECIAL = re.compile(r"([\\`*_{}\[\]()<>#+\-.!|~$:&@^=/\"'])")
@@ -55,10 +58,12 @@ def _outside(text: str) -> str:
 
 
 def when(value: datetime | date | None) -> str:
-    """A deadline in words."""
+    """A deadline in words, in New York time."""
     if value is None:
         return "No date yet"
+    if isinstance(value, datetime):
+        value = value.astimezone(NEW_YORK)
     day = f"{value:%a, %b} {value.day}, {value.year}"
-    return (
-        f"{day}, {format_time(value.time())}" if isinstance(value, datetime) else f"{day}, all day"
-    )
+    if isinstance(value, datetime):
+        return f"{day}, {format_time(value.time())} ET"
+    return f"{day}, all day"

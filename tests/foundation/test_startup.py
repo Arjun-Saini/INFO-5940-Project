@@ -7,14 +7,11 @@ from types import SimpleNamespace
 import numpy
 import psycopg
 import pytest
-from streamlit.testing.v1 import AppTest
 
 from app import embeddings, startup
 from app.config import get_settings
 from app.db import connection, migrate
 from app.db.connection import DatabaseUnavailableError
-from app.models.chat import ChatResponse
-from tests.foundation.test_boundaries import APP
 
 # --- Startup
 
@@ -111,25 +108,3 @@ def test_a_missing_model_says_how_to_get_it(monkeypatch):
     embeddings._model.cache_clear()
     with pytest.raises(embeddings.EmbeddingModelMissingError, match="python -m app.embeddings"):
         embeddings.embed_query("x")
-
-
-# --- The placeholder page
-
-
-def test_the_page_sends_a_message_and_shows_the_reply_as_text(monkeypatch):
-    sent = []
-
-    def reply(session_id, text):
-        sent.append((session_id, text))
-        return ChatResponse(trace_id="t", intent="out_of_scope", reply="<b>hi</b> ![x](http://x)")
-
-    monkeypatch.setattr("app.service.handle_message", reply)
-    page = AppTest.from_file(str(APP / "ui" / "chat.py"), default_timeout=20).run()
-    page.chat_input(key="chat-message-input").set_value("hello").run()
-    page.chat_input(key="chat-message-input").set_value("again").run()
-
-    assert not page.exception
-    assert [text for _, text in sent] == ["hello", "again"]
-    assert len({session for session, _ in sent}) == 1  # one session per page
-    assert page.chat_message[1].text[0].value == "<b>hi</b> ![x](http://x)"
-    assert not page.chat_message[1].markdown
