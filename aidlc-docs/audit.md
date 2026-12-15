@@ -833,3 +833,44 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - U4 Tier 1, after gate 3
 
 ---
+
+## Construction - U4 Merged into main
+**Timestamp**: 2026-12-15T19:49:11Z
+**User Input**: "Go to aidlc-docs/aidlc-state.md, find the first unchecked item, then go to the corresponding plan file and resume from that point. I'm Elise, the UX owner, starting U5 UI and Evaluation, Tier 1. Note: U4 has already been merged into main (pull request #1), so please record that in aidlc-state.md and audit.md first. Please ask any questions you have before proceeding."
+**AI Response**: "Checked in git: pull request 1 was merged into main by Sai Kanchan Javalkar on 2026-12-15T17:50:42Z (commit 68d1866), and u5/ui starts from that commit. Recorded in aidlc-state.md. Also checked the app already running in Docker on Elise's Mac: its code is identical to main, all four migrations are applied, 76 courses are loaded, the health check answers, and it reaches Ollama. This settles the container check left open by U4. Two model errors in its log are from before the models were downloaded. Still open for U4: the Google Calendar import (Sai, plan step 15), with no result recorded. Requirements impact check (standing rule 1): no impact."
+**Context**: CONSTRUCTION - U4 Tier 1 closed, U5 Tier 1 started by Elise (UX owner)
+
+---
+
+## Construction - U5 Code Generation Plan, Questions
+**Timestamp**: 2026-12-15T19:49:11Z
+**User Input**: (none, continues the request logged under "U4 Merged into main")
+**AI Response**: "The first unchecked item is U5 Tier 1, which had no plan file yet. Created construction/plans/u5-ui-and-evaluation-code-generation-plan.md with the unit context, two gaps found in app/service.py (no course list for US-01; no prerequisite details for every course for US-04) and 6 questions. Waiting for the answers before writing the steps. No application code was written. Requirements impact check (standing rule 1): no impact with the recommended answers. Question 1 option C would need a change to US-04 in stories.md and a team decision."
+**Context**: CONSTRUCTION - U5 Tier 1, code generation planning (gate 2), questions
+
+---
+
+## Construction - U5 Plan Questions Answered
+**Timestamp**: 2026-12-15T19:51:25Z
+**User Input**: "All A"
+**AI Response**: "Recorded A for Questions 1 to 6 in the U5 code generation plan: two read-only service actions, a one-column chat page, three cards with one full-width calendar, citation buttons, uv and a temporary test database on this Mac with the app container rebuilt, and one pushed commit per finished step. No ambiguity between the answers. Added design decisions D1 to D9 and 11 steps."
+**Context**: CONSTRUCTION - U5 Tier 1, code generation planning (gate 2)
+
+---
+
+## Construction - U5 Code Generation Plan, Approval Requested (Gate 2)
+**Timestamp**: 2026-12-15T19:51:25Z
+**User Input**: (none, approval prompt)
+**AI Response**: "construction/plans/u5-ui-and-evaluation-code-generation-plan.md is complete and waits for approval. No application code was written and nothing was installed or committed. Requirements impact check (standing rule 1): no change to requirements.md or stories.md. Approval prompt: Request Changes / Approve and start code generation."
+**Context**: CONSTRUCTION - U5 Tier 1, gate 2 (code generation plan), approval prompt
+
+---
+
+## Construction - U5 Code Generation Plan Approval
+**Timestamp**: 2026-12-15T19:57:11Z
+**User Input**: "Approve plan"
+**Status**: Approved by Elise (UX owner): the U5 Tier 1 code generation plan with design decisions D1 to D9
+**AI Response**: "Starting code generation at step 1. Requirements impact check: no impact."
+**Context**: CONSTRUCTION - U5 Tier 1, gate 2 approved
+
+---
