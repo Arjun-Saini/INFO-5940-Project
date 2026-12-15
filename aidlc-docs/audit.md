@@ -899,3 +899,11 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - U5 Tier 1, gate 3 approved
 
 ---
+
+## Construction - U5 Push and Commit Author
+**Timestamp**: 2026-12-15T20:54:15Z
+**User Input**: "git push -u origin u5/ui" (run in the terminal), then "elisecarpenter615@gmail.com"
+**AI Response**: "The push was rejected: GitHub does not accept account passwords for Git. Elise signs in with GitHub Desktop. Set the author of the eight unpushed U5 commits to the address Elise gave. Their content did not change. Requirements impact check: no impact."
+**Context**: CONSTRUCTION - U5 Tier 1, before the pull request
+
+---
