@@ -14,6 +14,14 @@ class UserFacingError(Exception):
     """The message is safe to show to a student."""
 
 
+class UploadRejected(UserFacingError):
+    """The upload failed a check. `reason` is for the log, never for the student."""
+
+    def __init__(self, message: str, reason: str) -> None:
+        super().__init__(message)
+        self.reason = reason
+
+
 class LLMUnavailableError(Exception):
     """Ollama did not answer. The message is safe to show to a student."""
 

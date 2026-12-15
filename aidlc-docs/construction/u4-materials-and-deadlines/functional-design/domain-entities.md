@@ -47,16 +47,16 @@ Existing contracts are kept. New fields and models are marked **new**.
 | Model | Fields | Notes |
 |---|---|---|
 | `DocumentMeta` **new** | `document_id`, `course_id`, `filename` (≤ 200), `page_count` (1 to 100), `uploaded_at`, `deadlines_extracted: bool`, `already_uploaded: bool = False` | Returned by `upload_document` and `list_documents`. `already_uploaded` is set only on a repeated upload, so the UI can show the BR-04 message (D11) |
-| `ValidatedPdf` **new** | `filename`, `data: bytes`, `sha256`, `page_count` | Produced only by UP-1 (`uploads.validate`). SV-3 accepts nothing else |
+| `ValidatedPdf` **new** | `filename`, `data: bytes`, `page_count` | Produced only by UP-1 (`uploads.validate`). SV-3 accepts nothing else |
 | `UploadRejected` **new** (exception) | `message` (student-facing), `reason` (for logs) | Subclass of `UserFacingError`, in `app/errors.py`, because `app/models` may import only Pydantic and the standard library (rule R10, D13) |
 | `Chunk` | as in U0 | `pages` is `"3"` or `"3-4"`. `text` ≤ 10,000 characters |
 | `Passage`, `Citation`, `DraftAnswer`, `CitationCheck` | as in U0 | |
 | `ExtractedItem` **new** | `assignment` (1 to 100), `wording` (1 to 200) | One item from the model's structured output (BR-22) |
-| `ParsedWording` **new** | `kind: relative \| absolute \| tbd \| unknown`, `week`, `weekday`, `month`, `day`, `time` | DT-1 parser result (BR-23) |
+| `ParsedWording` **new** | `kind: relative \| absolute \| tbd \| unknown`, `week`, `weekday`, `year` (only if written), `month`, `day`, `at` (time) | DT-1 parser result (BR-23) |
 | `ResolvedDate` **new** | `value: datetime \| date \| None`, `all_day`, `anchor_source: override \| term_start \| derived \| None` | DT-1 resolver result (BR-24) |
 | `CandidateEvent` | as in U0, plus **new** `document_id` | `interpreted` is a timezone-aware `datetime` (America/New_York) for timed deadlines, a `date` for all-day ones |
 | `ReviewRow` **new** | `event: CandidateEvent`, `source: Citation`, `needs_attention: bool`, `conflicts_with: list[str]` (event IDs) | What the Deadline review shows (FR-DL-04). `open_deadline_review` and `set_anchor_override` return `list[ReviewRow]` instead of `list[CandidateEvent]` (design change to `component-methods.md`, no requirements impact) |
-| `EventEdit` **new** | `action: edit \| confirm \| pick`, `interpreted: datetime \| date \| None`, `all_day: bool \| None` | `pick` resolves a conflict in favor of this event (BR-34) |
+| `EventEdit` **new** | `action: edit \| confirm \| pick`, `interpreted: datetime \| date \| None` (a date alone means all-day, G9) | `pick` resolves a conflict in favor of this event (BR-34) |
 | `EventAudit` **new** | `id`, `event_id`, `at`, `before: dict`, `after: dict` | `before` and `after` hold `interpreted`, `all_day`, `status`, and for `pick`, the removed event's source and date |
 | `AnchorOverride` **new** | `course_id`, `anchor: date` | |
 | `IcsFile`, `NothingToExport` | as in U0 | |

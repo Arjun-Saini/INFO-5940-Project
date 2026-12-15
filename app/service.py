@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from contextlib import contextmanager
+from datetime import date
 
 from pydantic import TypeAdapter, ValidationError
 
@@ -18,6 +19,8 @@ from app.models.agent import ToolFailure
 from app.models.chat import MAX_MESSAGE_CHARS, ChatInput, ChatResponse, RouteDecision, SessionId
 from app.models.chat import SessionSnapshot as SessionSnapshot
 from app.models.courses import CourseId
+from app.models.events import EventEdit, IcsFile, NothingToExport, ReviewRow
+from app.models.materials import DocumentMeta
 from app.models.planning import ConstraintChanges, Interpretation, PlanResponse
 from app.router import route_message
 from app.state import SessionState, load_state, save_state
@@ -218,3 +221,37 @@ def keep_schedule(session_id: str, label: str) -> SessionSnapshot:
             raise UserFacingError("That schedule is no longer available. Find schedules again.")
         state.active_schedule = chosen
         return state.snapshot()
+
+
+# --- Course documents and deadlines ------------------------------------------------------------
+
+
+def upload_document(session_id: str, course_id: str, filename: str, data: bytes) -> DocumentMeta:
+    """Check and index a PDF for a course in the kept schedule. `already_uploaded` is set if this
+    exact file was there before."""
+    raise UserFacingError("Uploading isn't available yet.")
+
+
+def list_documents(session_id: str) -> list[DocumentMeta]:
+    """The session's documents for its current courses, newest first."""
+    raise UserFacingError("Uploading isn't available yet.")
+
+
+def open_deadline_review(session_id: str, document_id: str) -> list[ReviewRow]:
+    """A document's deadlines. The first call finds them with the model, which takes a while."""
+    raise UserFacingError("Deadline review isn't available yet.")
+
+
+def update_event(session_id: str, event_id: str, edit: EventEdit) -> ReviewRow:
+    """Change, confirm or pick a deadline. Other rows can change too, so reload the review."""
+    raise UserFacingError("Deadline review isn't available yet.")
+
+
+def set_anchor_override(session_id: str, course_id: str, anchor: date) -> list[ReviewRow]:
+    """Set the course's week-one date, and work out its unconfirmed deadlines again."""
+    raise UserFacingError("Deadline review isn't available yet.")
+
+
+def export_calendar(session_id: str) -> IcsFile | NothingToExport:
+    """The confirmed deadlines of the current courses, as an .ics file."""
+    raise UserFacingError("Exporting a calendar isn't available yet.")
