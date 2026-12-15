@@ -1,0 +1,131 @@
+"""In-memory documents and events, with the same functions as the repositories, and a fake
+embedding model. The SQL itself is tested in tests/materials/test_materials_database.py."""
+
+from __future__ import annotations
+
+import math
+import re
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pytest
+
+from app import embeddings
+from app.db import documents_repo
+from app.models.materials import Chunk, DocumentMeta
+from tests.fakes.session import SESSION
+
+FOLDER = Path(__file__).parents[1] / "fixtures" / "materials"
+COURSE = "CS 4780"  # in the kept schedule of tests.fakes.session
+
+
+def syllabus(*, injected: bool = False) -> bytes:
+    name = "cs3780-syllabus-injected.pdf" if injected else "cs3780-syllabus.pdf"
+    return (FOLDER / name).read_bytes()
+
+
+def words(text: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", text.lower()))
+
+
+def vector(text: str) -> list[float]:
+    """Texts that share words point the same way."""
+    values = [0.0] * embeddings.DIMENSIONS
+    for word in words(text):
+        values[sum(map(ord, word)) % len(values)] += 1
+    size = math.sqrt(sum(v * v for v in values)) or 1
+    return [v / size for v in values]
+
+
+def document(document_id="doc-1", course_id=COURSE, filename="cs3780-syllabus.pdf", **fields):
+    return DocumentMeta(
+        document_id=document_id, course_id=course_id, filename=filename, page_count=6,
+        uploaded_at=datetime(2026, 9, 1, tzinfo=UTC), **fields,
+    )  # fmt: skip
+
+
+def chunk(text, number=1, *, meta=None, heading="Schedule", pages="5") -> Chunk:
+    meta = meta or document()
+    return Chunk(
+        chunk_id=f"{meta.document_id}-p{pages.split('-')[0]}-{number}", course_id=meta.course_id,
+        document_id=meta.document_id, document=meta.filename, heading=heading, pages=pages,
+        text=text,
+    )  # fmt: skip
+
+
+class Documents:
+    def __init__(self) -> None:
+        self.documents: dict[str, tuple[str, DocumentMeta]] = {}
+        self.chunks: dict[str, tuple[Chunk, list[float]]] = {}
+
+    def add(self, *texts: str, session: str = SESSION, meta: DocumentMeta | None = None):
+        meta = meta or document()
+        chunks = [chunk(text, i, meta=meta) for i, text in enumerate(texts, 1)]
+        self.insert(session, meta, chunks, [vector(c.text) for c in chunks])
+        return meta
+
+    def get(self, session_id, document_id):
+        owner, meta = self.documents.get(document_id, (None, None))
+        return meta if owner == session_id else None
+
+    def list_documents(self, session_id, course_ids):
+        mine = [m for owner, m in self.documents.values() if owner == session_id]
+        return sorted(
+            (m for m in mine if m.course_id in course_ids),
+            key=lambda m: m.uploaded_at,
+            reverse=True,
+        )
+
+    def insert(self, session_id, document, chunks, vectors):
+        if document.document_id in self.documents:
+            return False
+        self.documents[document.document_id] = (session_id, document)
+        self.chunks |= {c.chunk_id: (c, v) for c, v in zip(chunks, vectors, strict=True)}
+        return True
+
+    def get_chunks(self, session_id, document_id):
+        if not self.get(session_id, document_id):
+            return []
+        return [c for c, _ in self.chunks.values() if c.document_id == document_id]
+
+    def chunks_by_id(self, session_id, chunk_ids):
+        wanted = set(chunk_ids)
+        return {
+            i: c for i, (c, _) in self.chunks.items()
+            if i in wanted and self.get(session_id, c.document_id)
+        }  # fmt: skip
+
+    def _searchable(self, session_id, course_ids, document_ids):
+        return [
+            (c, v) for c, v in self.chunks.values()
+            if self.get(session_id, c.document_id) and c.course_id in course_ids
+            and (not document_ids or c.document_id in document_ids)
+        ]  # fmt: skip
+
+    def fts_search(self, session_id, query, course_ids, document_ids, limit):
+        terms = {w.lower() for w in query.split(" OR ")}
+        scored = [
+            (-len(terms & words(f"{c.heading} {c.text}")), c.chunk_id, c)
+            for c, _ in self._searchable(session_id, course_ids, document_ids)
+        ]
+        return [c for score, _, c in sorted(scored, key=lambda s: s[:2]) if score][:limit]
+
+    def vector_search(self, session_id, query, course_ids, document_ids, limit):
+        scored = [
+            (-sum(a * b for a, b in zip(v, query, strict=True)), c.chunk_id, c)
+            for c, v in self._searchable(session_id, course_ids, document_ids)
+        ]
+        return [c for *_, c in sorted(scored, key=lambda s: s[:2])][:limit]
+
+    def install(self, patch: pytest.MonkeyPatch) -> None:
+        for name in (
+            "get", "list_documents", "insert", "get_chunks", "chunks_by_id", "fts_search",
+            "vector_search",
+        ):  # fmt: skip
+            patch.setattr(documents_repo, name, getattr(self, name))
+
+
+def install_embeddings(patch: pytest.MonkeyPatch) -> None:
+    patch.setattr(embeddings, "count_tokens", lambda texts: [len(t.split()) for t in texts])
+    patch.setattr(embeddings, "embed_passages", lambda texts: [vector(t) for t in texts])
+    patch.setattr(embeddings, "embed_query", vector)

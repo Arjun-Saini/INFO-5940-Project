@@ -5,11 +5,10 @@ Each function returns the record or raises ToolFailure.
 
 from __future__ import annotations
 
-from typing import NoReturn
-
-from app.db import courses_repo
+from app.db import courses_repo, documents_repo
 from app.models.agent import AgentContext, ToolFailure
 from app.models.courses import Course, Section
+from app.models.materials import DocumentMeta
 
 
 def require_catalog_course(course_id: str) -> Course:
@@ -33,7 +32,8 @@ def require_active_course(ctx: AgentContext, course_id: str) -> str:
     return course_id
 
 
-def require_document(ctx: AgentContext, document_id: str) -> NoReturn:
-    """CONTRACT (U4): return the document if it belongs to ctx.session_id and its course is
-    active. Until then every document is refused."""
-    raise ToolFailure("forbidden", "That document isn't available.")
+def require_document(ctx: AgentContext, document_id: str) -> DocumentMeta:
+    document = documents_repo.get(ctx.session_id, document_id)
+    if document is None or document.course_id not in ctx.active_course_ids:
+        raise ToolFailure("forbidden", "That document isn't available.")
+    return document

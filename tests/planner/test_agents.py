@@ -7,7 +7,6 @@ from datetime import time
 import pytest
 
 from app.agents import materials, planner
-from app.models.agent import ToolFailure
 from app.models.chat import RouteDecision, RouteDetails
 from app.models.events import IcsFile, NothingToExport
 from app.models.materials import Chunk, CitationCheck, Passage
@@ -399,9 +398,9 @@ def test_an_answer_without_searching_is_not_shown(model, trace, passages):
     assert response.reply == materials.NOT_FOUND
 
 
-def test_until_search_exists_the_student_is_told(model, trace):
+def test_with_nothing_uploaded_the_student_is_told(model, trace):
     response = ask(model, trace, SEARCH, say("It's 48 hours."))
-    assert "isn't available yet" in response.reply
+    assert response.reply == "Nothing in the uploaded materials matches."
 
 
 def test_document_text_is_delimited_and_never_traced(model, trace, passages, checks):  # MS-01
@@ -451,9 +450,3 @@ def test_a_search_for_another_course_is_refused(model, trace, passages):
     request = call("search_materials", queries=["x"], course_ids=["CS 2110"])
     ask(model, trace, request, say("ok"))
     assert "forbidden" in model.seen[1]["messages"][-1]["content"] and len(passages) == 1
-
-
-def test_tool_failures_raised_by_contracts_are_the_documented_kind():
-    with pytest.raises(ToolFailure) as caught:
-        materials_tools.retrieve([], [], [], "s")
-    assert caught.value.error.kind == "unavailable"
