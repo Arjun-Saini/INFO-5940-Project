@@ -106,3 +106,18 @@ class Course(BaseModel):
     forbidden_overlaps: list[CourseId] = Field(default_factory=list, max_length=30)
     sections: list[Section] = Field(default_factory=list, max_length=200)
     topic_tags: list[TopicTag] = Field(default_factory=list, max_length=30)
+
+
+class CourseChoice(BaseModel):
+    """One entry of the completed-courses list."""
+
+    course_id: CourseId
+    # None for a course that only a prerequisite rule mentions: the catalog has no entry for it.
+    title: str | None = Field(None, max_length=300)
+
+
+class CourseCatalog(BaseModel):
+    """The configured term and the courses a student can mark as completed (FR-PLN-07)."""
+
+    term: str = Field(max_length=10)
+    courses: list[CourseChoice]

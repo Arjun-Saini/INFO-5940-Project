@@ -201,6 +201,8 @@ uvx pip-audit@2.10.1 -r /tmp/requirements.txt --disable-pip --require-hashes
 uv export --locked --no-dev --format cyclonedx1.5 -o /tmp/sbom.json
 ```
 
+**Using the app.** Choose your completed courses on the left, then say what you want, for example "I need 2 ML electives and no Friday classes". Check "How I read your request", choose "Find schedules", compare the three options, and keep one. Then you can upload a syllabus for one of its courses and ask about it. "Deadline review", at the top, finds the deadlines in a syllabus. Only the ones you confirm go into the calendar file. An answer usually takes 20 to 40 seconds and can take longer. Reloading the browser tab starts a new session.
+
 **Trying the course documents.** Keep a schedule that contains CS 3780, then upload `tests/fixtures/materials/cs3780-syllabus.pdf`. It is a sample syllabus that the team wrote for the demo, not a real Cornell document. `uv run python scripts/make_sample_syllabus.py` makes it again. Uploads must be text-based PDFs of at most 20 MB and 100 pages. The PDF itself is not kept, only its text.
 
 **Known data limitation.** CoursePilot compares a course with its cross-listed twins only within the subjects it has ingested (`CS` for now). If a course lists no prerequisites and its twin is in another subject, the app cannot see the twin's prerequisites and reports none. In FA26 this affects CS 1710, CS 2850 and CS 7290. Check those twins in the Class Roster.

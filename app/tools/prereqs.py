@@ -11,10 +11,11 @@ from collections.abc import Iterable
 from pydantic import Field
 
 from app.db import courses_repo, derived_repo
-from app.models.agent import AgentContext, ToolInput
+from app.models.agent import AgentContext, ToolFailure, ToolInput
 from app.models.courses import Course, CourseId, find_course_ids
 from app.models.derived import PrereqRecord, PrereqRule, RecordStatus
 from app.models.planning import CheckPrereqsOutput as CheckPrereqsOutput
+from app.models.planning import CourseDetails
 from app.models.planning import PrereqStatus as PrereqStatus
 from app.tools import ownership
 
@@ -97,27 +98,37 @@ class _Student:
         return UNMET, [f"{course_id} not completed"]
 
 
+def _record(course_id: str, records: dict[str, PrereqRecord]) -> PrereqRecord:
+    missing = RecordStatus.MISSING
+    return records.get(course_id) or PrereqRecord(course_id=course_id, status=missing)
+
+
+def _shown_record(
+    course_id: str, records: dict[str, PrereqRecord], twins: dict[str, set[str]]
+) -> PrereqRecord:
+    """The record behind the answer: the course's own, or if that lists no prerequisites, the one
+    of a cross-listed course that does (DEC-37)."""
+    own = _record(course_id, records)
+    if own.status is RecordStatus.NONE:
+        for twin in sorted(twins.get(course_id, ())):
+            if _record(twin, records).status in (RecordStatus.TRUSTED, RecordStatus.UNCERTAIN):
+                return records[twin]
+    return own
+
+
 def _result(
     course_id: str, records: dict[str, PrereqRecord], student: _Student
 ) -> CheckPrereqsOutput:
-    record = records.get(course_id) or PrereqRecord(
-        course_id=course_id, status=RecordStatus.MISSING
-    )
-    shown = record
+    record = _record(course_id, records)
+    shown = _shown_record(course_id, records, student.twins)
     match record.status:
         case RecordStatus.NONE:
             status, reason = MET, "no prerequisites listed"
-            with_text = [
-                twin
-                for twin in sorted(student.twins.get(course_id, ()))
-                if twin in records
-                and records[twin].status in (RecordStatus.TRUSTED, RecordStatus.UNCERTAIN)
-            ]
-            if with_text:  # DEC-37
-                status, shown = CONFIRM, records[with_text[0]]
+            if shown is not record:  # DEC-37
+                status = CONFIRM
                 reason = (
                     f"{course_id} lists no prerequisites, but it is cross-listed with "
-                    f"{with_text[0]}, which does"
+                    f"{shown.course_id}, which does"
                 )
         case RecordStatus.TRUSTED if record.rule:
             status, facts = student.evaluate(record.rule)
@@ -148,6 +159,27 @@ def evaluate(course: Course, completed: list[str], equivalents: list[str]) -> Ch
     """One course. It needs the whole catalog, because either twin may list the other."""
     others = [c for c in courses_repo.all_courses() if c.course_id != course.course_id]
     return evaluate_all([course, *others], completed, equivalents)[course.course_id]
+
+
+def details(
+    course_ids: list[str], completed: list[str], equivalents: list[str]
+) -> list[CourseDetails]:
+    """What the UI shows about some of the term's courses (US-04)."""
+    catalog = {c.course_id: c for c in courses_repo.all_courses()}
+    if unknown := next((c for c in course_ids if c not in catalog), None):
+        raise ToolFailure("unknown_id", f"{unknown} is not in this term's catalog.")
+    records = derived_repo.get_prereqs(catalog)
+    student = _Student(completed, equivalents, _twins(catalog.values()))
+    return [
+        CourseDetails(
+            course_id=c,
+            title=catalog[c].title,
+            prereqs=_result(c, records, student),
+            rule_uncertain=_shown_record(c, records, student.twins).status
+            is RecordStatus.UNCERTAIN,
+        )
+        for c in dict.fromkeys(course_ids)
+    ]
 
 
 def check_prereqs(args: CheckPrereqsInput, ctx: AgentContext) -> CheckPrereqsOutput:

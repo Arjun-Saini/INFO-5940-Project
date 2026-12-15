@@ -103,6 +103,16 @@ class CheckPrereqsOutput(BaseModel):
     reason: str
 
 
+class CourseDetails(BaseModel):
+    """A course's title, and its prerequisites as they apply to one student (US-04)."""
+
+    course_id: CourseId
+    title: str = Field(max_length=300)
+    prereqs: CheckPrereqsOutput
+    # The rule did not pass the trust gate, so it is shown as "not verified" (FR-UI-03).
+    rule_uncertain: bool
+
+
 class Condition(BaseModel):
     """A `needs_confirmation` course in a schedule, with what the student should check."""
 
