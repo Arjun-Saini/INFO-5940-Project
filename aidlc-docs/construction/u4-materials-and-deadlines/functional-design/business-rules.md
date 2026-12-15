@@ -2,7 +2,7 @@
 
 **Unit**: U4 Materials and Deadlines, Tier 1
 **Plan**: `construction/plans/u4-materials-and-deadlines-design-plan.md` (answers Q1 to Q12, 2026-12-14)
-**Numbering**: BR-01 to BR-45 are U4's own. They do not continue U3's numbers
+**Numbering**: BR-01 to BR-47 are U4's own (BR-46 and BR-47 were added on 2026-12-15 while planning the code, and sit in section D). They do not continue U3's numbers
 
 ## A. Upload validation (UP-1, security-critical, `app/tools/uploads.py`)
 
@@ -20,7 +20,7 @@
 | BR-05 | Text is extracted page by page with PyMuPDF, keeping the page number of every line. Lines that repeat on at least half of the pages at the same position (headers, footers, page numbers) are removed | FR-MAT-02 |
 | BR-06 | A line is a **heading** if it is 1 to 80 characters, does not end with a period, and either (a) its font size is at least 1.15 times the page's most common size, or it is bold and alone on its line, or (b) its text, without a trailing colon, matches a known syllabus label (case ignored): Course Description, Overview, Prerequisites, Grading, Late Policy, Late Work, Slip Days, Schedule, Course Schedule, Calendar, Assignments, Homework, Exams, Prelims, Final Exam, Final Project, Projects, Office Hours, Staff, Textbook, Readings, Academic Integrity, Accommodations, Attendance | FR-MAT-02 |
 | BR-07 | A section runs from one heading to the next. Text before the first heading belongs to a section with no heading (`heading = None`), and keeps its page numbers | FR-MAT-02, US-11 |
-| BR-08 | Tokens are counted with the embedding model's own tokenizer (bge-small). A section of at most 500 tokens is one chunk. A longer section is split at paragraph ends, then at sentence ends, into chunks of at most 500 tokens, each keeping the section's heading and its own page range. A single sentence over 500 tokens is split at word boundaries | FR-MAT-02 |
+| BR-08 | Tokens are counted with the embedding model's own tokenizer (bge-small), **heading included**, because the heading is embedded with the text (BR-10) and the model reads at most 512 tokens (D10). A section of at most 500 tokens is one chunk. A longer section is split at paragraph ends, then at sentence ends, into chunks of at most 500 tokens, each keeping the section's heading and its own page range. A single sentence over 500 tokens is split at word boundaries | FR-MAT-02 |
 | BR-09 | Chunk text is the section text exactly as extracted, with runs of spaces collapsed. Nothing is added to it (no heading prefix), so quoted wording can be checked against it | FR-MAT-07 |
 | BR-10 | Embeddings are computed with `embed_passages` on the heading and text together, before anything is written | FR-MAT-04, Q11 |
 | BR-11 | The document and all its chunks are written in **one** transaction, after every check and computation has passed. An error at any step leaves no document and no chunk | MS-03, Q11 |
@@ -39,9 +39,11 @@
 
 | ID | Rule | Source |
 |---|---|---|
-| BR-17 | `validate` fails if: (a) a cited label is not in this request's evidence; (b) a sentence contains a date, a time, or a number (other than course codes such as "CS 3780", assignment IDs such as "HW3" and citation labels) and has no citation; (c) such a date, time or number does not appear, after normalization (BR-18), in at least one passage cited in the same sentence; (d) a relative-date wording in the sentence ("Friday of Week 6") does not appear in a cited passage | FR-MAT-06, FR-MAT-07, DEC-24 |
+| BR-17 | `validate` fails if: (a) a cited label is not in this request's evidence; (b) a sentence contains a date, a time, or a number (other than course codes such as "CS 3780", assignment and exam names such as "HW3", "Homework 3" and "Prelim 1", and citation labels) and has no citation; (c) such a date, time or number does not appear, after normalization (BR-18), in at least one passage cited in the same sentence; (d) a relative-date wording in the sentence ("Friday of Week 6") does not appear in a cited passage | FR-MAT-06, FR-MAT-07, DEC-24 |
 | BR-18 | Normalization of equivalent formats: dates written with a month name, its 3-letter abbreviation (with or without a period) or as M/D, with or without the weekday and the year, compare as the same month and day; times "11:59 PM", "11:59pm", "11:59 p.m." and "23:59" compare equal; "10%", "10 percent" and "ten percent" compare equal; the words one to ten equal the digits 1 to 10. Anything else must match exactly (case and repeated spaces ignored) | Q8 |
 | BR-19 | The model never computes dates. When a validated answer contains a relative-date wording found in a cited passage, Python resolves it with DT-1 (anchors of the passage's course) and appends one line: "That is {Friday, October 2, 2026, 11:59 PM ET}, computed from the week-one anchor of {course}; check it in Deadline review." The line is written by Python, so CV-1 does not check it (DEC-24) | US-12, DEC-24, FR-DL-02 |
+| BR-46 | The agent is told which documents the student uploaded (`document_id`, course and filename, inside `<untrusted_data>`), so it can name one in `extract_deadlines` (D12) | FR-DL-01, MS-01 |
+| BR-47 | When the agent called `extract_deadlines` and no passage was retrieved, Python writes the reply: one line per event with its assignment, original wording, interpreted date and status, then "Check and confirm them in Deadline review." The model's own text is not shown, because it would contain dates with no passage to cite (D16) | FR-MAT-07, US-14 |
 
 The existing AG-4 flow is kept: the agent searches, answers with `[C1]` labels, CV-1 validates, one retry with the problems, and an answer that fails twice is shown labeled as unverified. Passages reach the model inside `<untrusted_data>` delimiters (U3 loop, `untrusted=True`), and the prompt tells the model to ignore instructions inside them (MS-01). The prompt gains one line: "Never work out a date from a week number. Quote the wording; the app adds the date."
 

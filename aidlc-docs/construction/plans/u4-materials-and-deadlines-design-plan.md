@@ -201,6 +201,20 @@ These were needed to write the design and are open for review at this gate.
 | D8 | The Deadline review returns `ReviewRow` (event, source passage, needs-attention flag, conflicting rows). `component-methods.md` updated to match | `domain-entities.md` section 3 |
 | D9 | Chunk tokens are counted with the bge-small tokenizer, so every chunk fits the embedding model's 512-token window | BR-08 |
 
+**Added on 2026-12-15 while planning the code (gate 2). Approved together with the code generation plan:**
+
+| # | Decision | Why | Where |
+|---|---|---|---|
+| D10 | The 500-token limit counts the heading too | The heading is embedded with the text. Without this, a full chunk could pass the model's 512-token limit and lose its end, which D9 promised would not happen | BR-08 |
+| D11 | `DocumentMeta.already_uploaded` | The UI needs to know that a repeated upload stored nothing (Q7) | `domain-entities.md` |
+| D12 | The agent is given the list of uploaded documents, and a service action `list_documents` is added | `extract_deadlines` needs a `document_id`, and nothing told the model or the UI which ones exist | BR-46, `component-methods.md` |
+| D13 | `UploadRejected` lives in `app/errors.py` | Rule R10 keeps `app/models` free of other app modules | `domain-entities.md` |
+| D14 | `extract_deadlines` gets the request's trace through a wrapper in the materials agent | Its model call must be traced, and tools receive no trace. The U3 loop does not change | `logical-components.md` |
+| D15 | `embeddings.count_tokens` | Only `app/embeddings.py` may load the embedding model | `logical-components.md` |
+| D16 | Python writes the reply when the agent lists extracted deadlines | The model's version would hold dates with no passage to cite, so CV-1 would mark every such answer unverified | BR-47 |
+
+Requirements impact of D10 to D16: none. Each one implements FR-MAT-02, FR-MAT-07, FR-DL-01, US-11 and US-14 as written.
+
 **Note on Q4**: option A keeps only deadlines whose exact wording is found in the passage. It favors correct dates over finding every date: a deadline the model words differently from the syllabus is dropped, not guessed.
 
 ## Requirements impact check (2026-12-14)

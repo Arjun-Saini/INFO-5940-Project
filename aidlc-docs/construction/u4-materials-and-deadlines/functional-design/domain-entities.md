@@ -46,9 +46,9 @@ Existing contracts are kept. New fields and models are marked **new**.
 
 | Model | Fields | Notes |
 |---|---|---|
-| `DocumentMeta` **new** | `document_id`, `course_id`, `filename` (≤ 200), `page_count` (1 to 100), `uploaded_at`, `deadlines_extracted: bool` | Returned by `upload_document` |
+| `DocumentMeta` **new** | `document_id`, `course_id`, `filename` (≤ 200), `page_count` (1 to 100), `uploaded_at`, `deadlines_extracted: bool`, `already_uploaded: bool = False` | Returned by `upload_document` and `list_documents`. `already_uploaded` is set only on a repeated upload, so the UI can show the BR-04 message (D11) |
 | `ValidatedPdf` **new** | `filename`, `data: bytes`, `sha256`, `page_count` | Produced only by UP-1 (`uploads.validate`). SV-3 accepts nothing else |
-| `UploadRejected` **new** (exception) | `message` (student-facing), `reason` (for logs) | Subclass of `UserFacingError` |
+| `UploadRejected` **new** (exception) | `message` (student-facing), `reason` (for logs) | Subclass of `UserFacingError`, in `app/errors.py`, because `app/models` may import only Pydantic and the standard library (rule R10, D13) |
 | `Chunk` | as in U0 | `pages` is `"3"` or `"3-4"`. `text` ≤ 10,000 characters |
 | `Passage`, `Citation`, `DraftAnswer`, `CitationCheck` | as in U0 | |
 | `ExtractedItem` **new** | `assignment` (1 to 100), `wording` (1 to 200) | One item from the model's structured output (BR-22) |

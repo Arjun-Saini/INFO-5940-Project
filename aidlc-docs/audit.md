@@ -751,3 +751,11 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - U4 Tier 1, gate 1 approved
 
 ---
+
+## Construction - U4 Code Generation Plan and Approval Prompt
+**Timestamp**: 2026-12-15T15:42:31Z
+**User Input**: (none, approval prompt. Continues the request logged under "U4 Design Approval")
+**AI Response**: "Committed and pushed the approved design to u4/materials-design (f261b8b). Wrote u4-materials-and-deadlines-code-generation-plan.md: 15 steps and three questions (how the database tests run, the embedding model download, when code is committed). While planning, found gaps in the approved design and documented them as decisions D10 to D16, updating the business rules (BR-08, BR-17, new BR-46 and BR-47), domain entities, logic model, logical components and component-methods.md (list_documents). These need approval together with the plan. Requirements impact check: no impact on requirements.md or stories.md. Current tests on this Mac: 556 passed, 34 skipped (database tests, no Postgres or Docker here). Approval prompt: Request Changes / Continue to Next Stage (code generation)."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 2 (code generation plan), approval prompt
+
+---

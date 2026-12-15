@@ -9,17 +9,18 @@ All components are modules of the one `app` package (no new service, queue or ca
 | SV-3 Document service | `app/tools/documents.py` | New | Text extraction, header removal, headings, sections, chunking, embedding, IDs | BR-03 to BR-12 |
 | T-5 `search_materials` | `app/tools/materials.py` (`retrieve`) | Fill contract | Full-text and vector search, RRF, top 5 | BR-13 to BR-16 |
 | CV-1 Citation validator 🔒 | `app/tools/citations.py` (`validate`) | Fill contract | Cited labels, quoted dates, times and numbers, relative wording | BR-17, BR-18 |
-| AG-4 Materials agent | `app/agents/materials.py` | Change | One prompt line; append the computed-date line after validation | BR-19 |
+| AG-4 Materials agent | `app/agents/materials.py` | Change | One prompt line; list the uploaded documents; append the computed-date line after validation; write the reply for extracted deadlines. Passes the request's trace to `extract_deadlines` with a wrapper, as it already does for search, because tools receive no trace (D14) | BR-19, BR-46, BR-47 |
 | DT-1 Date resolver | `app/tools/dates.py` | New | Wording parser, anchor precedence, week arithmetic, America/New_York | BR-23, BR-24, BR-31 to BR-33 |
 | T-6 `extract_deadlines` | `app/tools/deadlines.py` (`extract`) | Fill contract | Candidate chunks, model call, verbatim check, merge, conflicts, one write | BR-20 to BR-30 |
 | T-7 `export_ics` | `app/tools/export.py` (`build`) | Fill contract | `icalendar` file from confirmed events | BR-39 to BR-43 |
 | Ownership 🔒 | `app/tools/ownership.py` | Fill contract, add `require_event` | Session and active-course checks for documents and events | BR-38 |
 | `documents_repo` | `app/db/documents_repo.py` | New | Insert document and chunks in one transaction; `fts_search`, `vector_search`; get document | BR-11, BR-13, BR-14 |
 | `events_repo` | `app/db/events_repo.py` | New | Read and write events, conflicts, the extraction marker, audit records, anchor overrides | BR-27, BR-29, BR-34 to BR-37 |
-| Service actions | `app/service.py` | Add | `upload_document`, `open_deadline_review`, `update_event`, `set_anchor_override`, `export_calendar` | sections 1 and 3 to 6 of the logic model |
+| FN-3 Embeddings | `app/embeddings.py` | Add | `count_tokens(texts)`: the only place that may load the tokenizer (D15) | BR-08 |
+| Service actions | `app/service.py` | Add | `upload_document`, `list_documents` (D12), `open_deadline_review`, `update_event`, `set_anchor_override`, `export_calendar` | sections 1 and 3 to 6 of the logic model |
 | Models | `app/models/materials.py`, `events.py` | Add | `DocumentMeta`, `ValidatedPdf`, `ExtractedItem`, `ParsedWording`, `ResolvedDate`, `ReviewRow`, `EventEdit`, `EventAudit`, `AnchorOverride`; `document_id` on `CandidateEvent` | `domain-entities.md` |
 | Migration | `app/db/migrations/0401_materials.sql` | New | `documents.deadlines_extracted_at`, `anchor_overrides` | `domain-entities.md` |
-| Demo syllabus generator | `scripts/make_sample_syllabus.py`, output `tests/fixtures/cs3780-syllabus.pdf` and an MS-01 variant | New | The team's sample syllabus | BR-44, BR-45 |
+| Demo syllabus generator | `scripts/make_sample_syllabus.py`, output `tests/fixtures/materials/cs3780-syllabus.pdf` and an MS-01 variant | New | The team's sample syllabus | BR-44, BR-45 |
 | Dependencies | `pyproject.toml`, `uv.lock` | Change | Add `pymupdf`, `icalendar`; run `pip-audit` | SECURITY-10 |
 
 ## Dependencies between components

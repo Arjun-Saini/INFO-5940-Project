@@ -2,7 +2,7 @@
 
 **Unit**: U4 Materials and Deadlines, Tier 1
 **Stories**: US-11, US-12, US-14, US-15, MS-01, MS-03
-**Rules**: `business-rules.md` (BR-01 to BR-45). **Entities**: `domain-entities.md`
+**Rules**: `business-rules.md` (BR-01 to BR-47). **Entities**: `domain-entities.md`
 **Out of scope (Tier 2)**: query rewriting (`rewrite_query` stays the rewriting-off case), "What's due this week?" (US-16), the U4 evaluation suites
 
 `[model]` marks a step where a model is called. Every other step is Python.
@@ -28,12 +28,13 @@ Any exception after step 2 is caught by the request handler: the transaction (if
 The U3 flow is kept; U4 fills its contracts.
 
 1. The router has returned `ask_course_info` with scope `materials` (U3).
-2. `rewrite_query` returns the raw question across the active courses (Tier 1, rewriting off).
+2. `rewrite_query` returns the raw question across the active courses (Tier 1, rewriting off). The question sent to the agent also lists the student's uploaded documents (BR-46).
 3. `[model]` The agent loop runs with `MATERIALS_SPEC`. The model calls `search_materials`.
 4. T-5 `retrieve` (BR-13 to BR-16): full-text and vector search per query, RRF, top 5. `_Evidence` labels them `C1`, `C2`, ... across the whole request.
 5. `[model]` The model answers with `[Cn]` after each fact, quoting wording exactly.
 6. CV-1 `validate` (BR-17, BR-18). If it fails: `[model]` one retry with the problems listed; if it fails again, the answer is shown labeled unverified.
 7. If the answer quotes a relative date found in a cited passage, Python appends the computed date line (BR-19).
+   If the agent used `extract_deadlines` and retrieved no passage, steps 6 and 7 are skipped and Python writes the list of deadlines (BR-47).
 8. The reply carries `Citation` records (document, section, pages, text) for the citation panel (FR-MAT-08).
 
 Example (demo step 9): the model writes "HW3 is due 'Friday of Week 6 at 11:59 PM' [C2]." CV-1 finds the wording in C2 (Schedule, p. 5). Python appends: "That is Friday, October 2, 2026, 11:59 PM ET, computed from the week-one anchor of CS 3780; check it in Deadline review."
