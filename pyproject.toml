@@ -19,7 +19,14 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["hypothesis>=6.115", "mypy>=1.13", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8"]
+dev = [
+    "hypothesis>=6.115",
+    "markdown-it-py>=4",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+]
 
 # PyPI's Linux build of torch brings gigabytes of NVIDIA libraries. This is the only package that
 # may come from outside PyPI (NFR-SEC-10, DEC-32). uv.lock pins and hashes it.
