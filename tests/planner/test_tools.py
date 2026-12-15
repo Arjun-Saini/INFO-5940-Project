@@ -108,7 +108,6 @@ def test_an_unknown_document_is_refused():
 
 def test_unbuilt_tools_say_so():
     fails("unavailable", check_requirements, CheckRequirementsInput(), CONTEXT)
-    fails("unavailable", export_ics, ExportIcsInput(), CONTEXT)
 
 
 def test_contracts_receive_session_data_from_the_context_not_the_model(monkeypatch):

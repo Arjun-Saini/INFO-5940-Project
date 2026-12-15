@@ -5,13 +5,15 @@ from __future__ import annotations
 
 import math
 import re
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
 
 from app import embeddings
-from app.db import documents_repo
+from app.db import documents_repo, events_repo
+from app.db.events_repo import StaleEventError
+from app.models.events import CandidateEvent, EventAudit
 from app.models.materials import Chunk, DocumentMeta
 from tests.fakes.session import SESSION
 
@@ -123,6 +125,78 @@ class Documents:
             "vector_search",
         ):  # fmt: skip
             patch.setattr(documents_repo, name, getattr(self, name))
+
+
+class Events:
+    """Deadlines, audit records and overrides. Needs the fake documents for the extraction mark."""
+
+    def __init__(self, documents: Documents) -> None:
+        self.documents = documents
+        self.events: dict[str, tuple[str, CandidateEvent]] = {}
+        self.records: list[EventAudit] = []
+        self.overrides: dict[tuple[str, str], date] = {}
+
+    def add(self, *events: CandidateEvent, session: str = SESSION) -> None:
+        self.events |= {e.event_id: (session, e) for e in events}
+
+    def get(self, session_id, event_id):
+        owner, event = self.events.get(event_id, (None, None))
+        return event if owner == session_id else None
+
+    def for_courses(self, session_id, course_ids):
+        mine = [e for owner, e in self.events.values() if owner == session_id]
+        return sorted(
+            (e for e in mine if e.course_id in course_ids), key=events_repo._reading_order
+        )
+
+    def _apply(self, session_id, changes):
+        changes = list(changes)
+        for c in changes:
+            if self.get(session_id, c.before.event_id) != c.before:
+                raise StaleEventError(c.before.event_id)
+        for c in changes:
+            self.add(c.after, session=session_id)
+            self.records.append(
+                EventAudit(
+                    id=len(self.records) + 1, event_id=c.before.event_id, at=datetime.now(UTC),
+                    before=events_repo._audited(c.before),
+                    after=events_repo._audited(c.after) | c.note,
+                )
+            )  # fmt: skip
+
+    def save(self, session_id, changes, delete=()):
+        self._apply(session_id, changes)
+        for event_id in delete:
+            del self.events[event_id]
+
+    def store_extraction(self, session_id, document_id, events, changes):
+        document = self.documents.get(session_id, document_id)
+        if document is None or document.deadlines_extracted:
+            return False
+        self._apply(session_id, changes)
+        self.add(*events, session=session_id)
+        done = document.model_copy(update={"deadlines_extracted": True})
+        self.documents.documents[document_id] = (session_id, done)
+        return True
+
+    def audit(self, session_id, event_id):
+        return [
+            r for r in self.records if r.event_id == event_id and self.get(session_id, event_id)
+        ]
+
+    def get_override(self, session_id, course_id):
+        return self.overrides.get((session_id, course_id))
+
+    def set_override(self, session_id, course_id, anchor, changes):
+        self._apply(session_id, changes)
+        self.overrides[session_id, course_id] = anchor
+
+    def install(self, patch: pytest.MonkeyPatch) -> None:
+        for name in (
+            "get", "for_courses", "save", "store_extraction", "audit", "get_override",
+            "set_override",
+        ):  # fmt: skip
+            patch.setattr(events_repo, name, getattr(self, name))
 
 
 def install_embeddings(patch: pytest.MonkeyPatch) -> None:

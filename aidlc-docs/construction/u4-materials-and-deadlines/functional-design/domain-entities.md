@@ -57,7 +57,7 @@ Existing contracts are kept. New fields and models are marked **new**.
 | `CandidateEvent` | as in U0, plus **new** `document_id` | `interpreted` is a timezone-aware `datetime` (America/New_York) for timed deadlines, a `date` for all-day ones |
 | `ReviewRow` **new** | `event: CandidateEvent`, `source: Citation`, `needs_attention: bool`, `conflicts_with: list[str]` (event IDs) | What the Deadline review shows (FR-DL-04). `open_deadline_review` and `set_anchor_override` return `list[ReviewRow]` instead of `list[CandidateEvent]` (design change to `component-methods.md`, no requirements impact) |
 | `EventEdit` **new** | `action: edit \| confirm \| pick`, `interpreted: datetime \| date \| None` (a date alone means all-day, G9) | `pick` resolves a conflict in favor of this event (BR-34) |
-| `EventAudit` **new** | `id`, `event_id`, `at`, `before: dict`, `after: dict` | `before` and `after` hold `interpreted`, `all_day`, `status`, and for `pick`, the removed event's source and date |
+| `EventAudit` **new** | `id`, `event_id`, `at`, `before: dict`, `after: dict` | `before` and `after` hold `interpreted`, `all_day`, `status`, `anchor_source` (G10), and for `pick`, the removed event's source and date |
 | `AnchorOverride` **new** | `course_id`, `anchor: date` | |
 | `IcsFile`, `NothingToExport` | as in U0 | |
 

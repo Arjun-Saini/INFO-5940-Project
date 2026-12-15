@@ -20,7 +20,7 @@ from app.models.chat import Intent
 from app.models.planning import ConstraintChanges
 from app.state import SessionState, Turn
 from tests.fakes import catalog
-from tests.fakes.materials import Documents
+from tests.fakes.materials import Documents, Events
 from tests.fakes.storage import Storage
 
 # The demo student (demo script step 1) and request (step 2), as interpreted in the demo.
@@ -43,7 +43,9 @@ def in_memory() -> Iterator[Storage]:
     with pytest.MonkeyPatch.context() as patch:
         catalog.install(patch, real=True)
         storage.install(patch)
-        Documents().install(patch)  # nothing uploaded
+        documents = Documents()  # nothing uploaded
+        documents.install(patch)
+        Events(documents).install(patch)
         yield storage
 
 

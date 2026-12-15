@@ -355,7 +355,7 @@ clock_times = st.times().map(lambda t: t.replace(second=0, microsecond=0))
 calendar_days = st.dates(date(2026, 1, 1), date(2026, 12, 31))
 
 
-def _clock_styles(at: time) -> list[str]:
+def clock_styles(at: time) -> list[str]:
     hour, half = at.hour % 12 or 12, "PM" if at.hour >= 12 else "AM"
     styles = [
         f"{hour}:{at:%M} {half}", f"{hour}:{at:%M}{half.lower()}",
@@ -366,17 +366,17 @@ def _clock_styles(at: time) -> list[str]:
     return styles
 
 
-def _day_styles(day: date) -> list[str]:
+def day_styles(day: date) -> list[str]:
     bare = [f"{day:%B} {day.day}", f"{day:%b} {day.day}", f"{day:%b}. {day.day}"]
     styles = [*bare, f"{day.month}/{day.day}", f"{day:%B} {day.day}, {day.year}"]
     return styles + [f"{weekday}, {b}" for b in bare for weekday in (f"{day:%A}", f"{day:%a}")]
 
 
 written_times = clock_times.flatmap(
-    lambda at: st.tuples(st.just(at), st.sampled_from(_clock_styles(at)))
+    lambda at: st.tuples(st.just(at), st.sampled_from(clock_styles(at)))
 )
 written_days = calendar_days.flatmap(
-    lambda day: st.tuples(st.just(day), st.sampled_from(_day_styles(day)))
+    lambda day: st.tuples(st.just(day), st.sampled_from(day_styles(day)))
 )
 
 words = st.text("abcdefghij KLMNO0123456789,.;:\"'()\\", min_size=1, max_size=40).filter(str.strip)

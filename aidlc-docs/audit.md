@@ -784,3 +784,11 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - U4 code generation, step 1
 
 ---
+
+## Code Generation - U4: Design Decision G10
+**Timestamp**: 2026-12-15T15:59:50Z
+**User Input**: (none, recorded under team standing rule 2)
+**AI Response**: "Recorded G10 in business-rules.md (BR-19, BR-33, BR-34), domain-entities.md (EventAudit) and the code generation plan before writing the code: edited rows are compared again, a pick also removes a conflicting row whose date now agrees, contradicted confirmed rows need attention, audit records hold anchor_source, and the computed-date line leaves out an unclear time."
+**Context**: CONSTRUCTION, U4 Code Generation, steps 7 to 10. Requirements impact check (standing rule 1): no change needed to requirements.md or stories.md; FR-DL-04, FR-DL-07 and US-14 already cover these cases.
+
+---

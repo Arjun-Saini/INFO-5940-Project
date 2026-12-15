@@ -5,9 +5,10 @@ Each function returns the record or raises ToolFailure.
 
 from __future__ import annotations
 
-from app.db import courses_repo, documents_repo
+from app.db import courses_repo, documents_repo, events_repo
 from app.models.agent import AgentContext, ToolFailure
 from app.models.courses import Course, Section
+from app.models.events import CandidateEvent
 from app.models.materials import DocumentMeta
 
 
@@ -37,3 +38,10 @@ def require_document(ctx: AgentContext, document_id: str) -> DocumentMeta:
     if document is None or document.course_id not in ctx.active_course_ids:
         raise ToolFailure("forbidden", "That document isn't available.")
     return document
+
+
+def require_event(ctx: AgentContext, event_id: str) -> CandidateEvent:
+    event = events_repo.get(ctx.session_id, event_id)
+    if event is None or event.course_id not in ctx.active_course_ids:
+        raise ToolFailure("forbidden", "That deadline isn't available.")
+    return event

@@ -14,7 +14,7 @@ from pydantic import TypeAdapter, ValidationError
 
 from app import memory
 from app.agents import materials, planner
-from app.errors import UserFacingError, top_level
+from app.errors import UploadRejected, UserFacingError, top_level
 from app.models.agent import ToolFailure
 from app.models.chat import MAX_MESSAGE_CHARS, ChatInput, ChatResponse, RouteDecision, SessionId
 from app.models.chat import SessionSnapshot as SessionSnapshot
@@ -24,7 +24,7 @@ from app.models.materials import DocumentMeta
 from app.models.planning import ConstraintChanges, Interpretation, PlanResponse
 from app.router import route_message
 from app.state import SessionState, load_state, save_state
-from app.tools import ownership, planning
+from app.tools import deadlines, documents, export, ownership, planning, review, uploads
 from app.tracing import Trace, record_trace
 
 OUT_OF_SCOPE = (
@@ -229,29 +229,62 @@ def keep_schedule(session_id: str, label: str) -> SessionSnapshot:
 def upload_document(session_id: str, course_id: str, filename: str, data: bytes) -> DocumentMeta:
     """Check and index a PDF for a course in the kept schedule. `already_uploaded` is set if this
     exact file was there before."""
-    raise UserFacingError("Uploading isn't available yet.")
+    with _request("upload_document", session_id) as (trace, state):
+        if course_id not in state.active_course_ids:
+            raise UserFacingError(
+                f"Keep a schedule that contains {_shown(course_id)} first, then upload its "
+                "syllabus."
+            )
+        # The log says what was wrong with a file, never what was in it (BR-02).
+        with trace.span("upload", course_id=course_id, size=len(data)) as span:
+            try:
+                pdf = uploads.validate(filename, data)
+                span.set(pages=pdf.page_count)
+                document = documents.ingest(session_id, course_id, pdf)
+            except UploadRejected as exc:
+                span.set(rejected=exc.reason)
+                raise
+            span.set(document_id=document.document_id, repeated=document.already_uploaded)
+        return document
+
+
+def _shown(course_id: str) -> str:
+    """A course code that is safe to repeat in a message."""
+    try:
+        return _COURSE_IDS.validate_python([course_id])[0]
+    except ValidationError:
+        return "this course"
 
 
 def list_documents(session_id: str) -> list[DocumentMeta]:
     """The session's documents for its current courses, newest first."""
-    raise UserFacingError("Uploading isn't available yet.")
+    with _request("list_documents", session_id) as (_, state):
+        return documents.uploaded(session_id, state.active_course_ids)
 
 
 def open_deadline_review(session_id: str, document_id: str) -> list[ReviewRow]:
     """A document's deadlines. The first call finds them with the model, which takes a while."""
-    raise UserFacingError("Deadline review isn't available yet.")
+    with _request("open_deadline_review", session_id) as (trace, state):
+        document = ownership.require_document(state.context(), document_id)
+        deadlines.extract(document_id, session_id, trace=trace)
+        return review.document_rows(session_id, document_id, document.course_id)
 
 
 def update_event(session_id: str, event_id: str, edit: EventEdit) -> ReviewRow:
     """Change, confirm or pick a deadline. Other rows can change too, so reload the review."""
-    raise UserFacingError("Deadline review isn't available yet.")
+    with _request("update_event", session_id) as (_, state):
+        event = ownership.require_event(state.context(), event_id)
+        return review.update(session_id, event, edit)
 
 
 def set_anchor_override(session_id: str, course_id: str, anchor: date) -> list[ReviewRow]:
     """Set the course's week-one date, and work out its unconfirmed deadlines again."""
-    raise UserFacingError("Deadline review isn't available yet.")
+    with _request("set_anchor_override", session_id) as (_, state):
+        ownership.require_active_course(state.context(), course_id)
+        return review.override_anchor(session_id, course_id, anchor)
 
 
 def export_calendar(session_id: str) -> IcsFile | NothingToExport:
     """The confirmed deadlines of the current courses, as an .ics file."""
-    raise UserFacingError("Exporting a calendar isn't available yet.")
+    with _request("export_calendar", session_id) as (_, state):
+        return export.build(session_id, state.active_course_ids)

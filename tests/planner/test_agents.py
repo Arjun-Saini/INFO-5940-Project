@@ -382,12 +382,6 @@ def test_bad_citations_twice_are_shown_as_unverified(model, trace, passages, che
     assert response.verified is False and response.citations == []
 
 
-def test_until_the_validator_exists_every_answer_is_unverified(model, trace, passages):
-    passages.append([passage(1)])
-    response = ask(model, trace, SEARCH, say("Up to 48 hours late [C1]."))
-    assert response.verified is False and response.citations
-
-
 def test_nothing_found_is_said_plainly(model, trace, passages):
     response = ask(model, trace, SEARCH, say("The prelim is in Olin 155."))
     assert "Olin" not in response.reply and response.verified is None

@@ -10,7 +10,7 @@ from app.config import get_settings
 from app.tracing import Trace
 from tests.fakes import catalog
 from tests.fakes.llm import FakeLLM
-from tests.fakes.materials import Documents, install_embeddings
+from tests.fakes.materials import Documents, Events, install_embeddings
 from tests.fakes.planning import FakeSolver
 from tests.fakes.storage import Storage
 
@@ -53,6 +53,15 @@ def storage(request, monkeypatch) -> Storage:
 def library(request, monkeypatch) -> Documents:
     """Uploaded documents, in memory. Empty unless the test adds some."""
     fake = Documents()
+    if not request.node.get_closest_marker("db"):
+        fake.install(monkeypatch)
+    return fake
+
+
+@pytest.fixture(autouse=True)
+def events(request, library, monkeypatch) -> Events:
+    """Deadlines, in memory."""
+    fake = Events(library)
     if not request.node.get_closest_marker("db"):
         fake.install(monkeypatch)
     return fake
