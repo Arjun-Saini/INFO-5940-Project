@@ -705,3 +705,49 @@ Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the 
 **Context**: CONSTRUCTION - U3 Tier 2, code review. Nothing committed
 
 ---
+
+## Construction - Session Resumed for U4 Tier 1
+**Timestamp**: 2026-12-14T17:06:33Z
+**User Input**: "Go to aidlc-docs/aidlc-state.md, find the first unchecked item, then go to the corresponding plan file and resume from that point. I'm Sai, the MAT owner, and I'm driving U4 Materials and Deadlines, Tier 1. The final deadline is December 16.
+Standing rules for this session:
+
+* Every time you update a document, check whether the change impacts the requirements document and user stories, and prompt me if it does.
+* When you make a design decision during code generation, always make sure the documentation reflects this change before proceeding.
+
+Please ask any questions you have before proceeding."
+**AI Response**: "Read aidlc-state.md. The first unchecked item under Remaining Tier 1 Work is 'U4 gate 1, design'. It had no plan file yet, so created aidlc-docs/construction/plans/u4-materials-and-deadlines-design-plan.md. Loaded the U4 scope, story map, US-11, 12, 14, 15, MS-01, MS-03, the demo script, FR-MAT and FR-DL, the U4 components, the U0 tables and the U3 hand-off notes. Found two gaps on main: no storage for the per-course week-one override, and the demo script (cs3780-syllabus.pdf, CS 3780) differs from the story criteria (cs4780-syllabus.pdf, CS 4780). Wrote 12 design questions in the plan file and asked Sai to answer them before any design is written. Sai's standing rules match team standing rules 1 and 2. Requirements impact check: the plan file asks questions only, no impact on requirements.md or stories.md. Question 2 asks whether stories.md should change, and nothing is edited until the team decides."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 1 (design), questions
+
+---
+
+## Construction - U4 Design Questions Answered
+**Timestamp**: 2026-12-14T20:16:31Z
+**User Input**: "Done. Q1, Q2 and Q12 were agreed by the team in the group chat on Dec 14; the rest are my decisions as U4 owner."
+**Answers** (from u4-materials-and-deadlines-design-plan.md): Q1 A ("text matches demo script and we control all the information like page, data."), Q2 A ("update so that everything aligns with our demo"), Q3 A, Q4 A ("Able to get all the dates"), Q5 A, Q6 A, Q7 A, Q8 A, Q9 A, Q10 A, Q11 A, Q12 A. Q1, Q2 and Q12 are team decisions (group chat, 2026-12-14). Q3 to Q11 are Sai's decisions as U4 owner
+**AI Response**: "Checked the answers for contradictions: none. Noted for the design that Q4 A keeps only deadlines whose exact wording is found in the passage, so it favors correct dates over finding every date. Applied the team's Q2 decision to stories.md: US-11, US-12, US-14 and US-15 now use CS 3780 and cs3780-syllabus.pdf (US-13, Tier 2, unchanged). Updated the demo script note to say the sample CS 3780 syllabus was chosen (Q1). Requirements impact check: stories.md changed as the team decided (Q1, Q2); requirements.md not changed. FR-MAT-05 (Tier 2) and US-13 still use CS 4780 as an example; flagged to Sai, not edited."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 1 (design), answers and the stories change
+
+---
+
+## Construction - U4 Design Complete and Approval Prompt
+**Timestamp**: 2026-12-14T20:21:41Z
+**User Input**: (none, approval prompt. Continues the request logged under "U4 Design Questions Answered")
+**AI Response**: "Wrote the U4 Tier 1 functional design (domain-entities.md, business-rules.md BR-01 to BR-45 with testable properties, business-logic-model.md) and NFR design (nfr-design-patterns.md with Security Baseline and PBT compliance, logical-components.md). Recorded decisions D1 to D9 in the design plan. Updated component-methods.md: open_deadline_review and set_anchor_override return list[ReviewRow] (D8). Requirements impact check: stories.md changed only as the team decided (Q1, Q2). Proposed change 1 (add the 100-page, 500-chunk and 30-second upload limits and the encrypted-PDF refusal to FR-MAT-01 and MS-03) and proposed change 2 (a US-11 criterion for re-uploads) need Sai's decision; requirements.md and stories.md are not edited for them. Approval prompt: Request Changes / Continue to Next Stage (U4 gate 2, code generation plan)."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 1 (design), approval prompt
+
+---
+
+## Construction - U4 Design Approval
+**Timestamp**: 2026-12-15T15:39:20Z
+**User Input**: "Approve & Continue. This is a team approval of the U4 functional and NFR design, including D1 to D9 (D1, D5 and D6 reviewed specifically).
+
+Yes, apply proposed changes 1 and 2 to requirements.md and stories.md. They match what the design builds.
+
+Leave FR-MAT-05 and US-13 on CS 4780, since they're Tier 2 and out of scope.
+
+Before continuing, commit and push the design to a branch named u4/materials-design (not main). Then, per the team's Q12 decision to combine gates, create the code generation plan right away on the u4 branch and present it for approval. Please ask any questions you have before proceeding."
+**Status**: Approved by the team. U4 gate 1 is closed
+**AI Response**: "Applied proposed change 1 (FR-MAT-01 and an MS-03 criterion: 100 pages, 500 chunks, 30 seconds, encrypted PDFs refused) and proposed change 2 (a US-11 criterion for re-uploads). Left FR-MAT-05 and US-13 on CS 4780. Marked the design approved in the plan and aidlc-state.md. Committing and pushing the design to u4/materials-design, then writing the code generation plan on the same branch."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 1 approved
+
+---

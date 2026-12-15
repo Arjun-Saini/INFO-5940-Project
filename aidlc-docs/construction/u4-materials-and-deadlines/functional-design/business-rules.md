@@ -1,0 +1,117 @@
+# U4 Business Rules
+
+**Unit**: U4 Materials and Deadlines, Tier 1
+**Plan**: `construction/plans/u4-materials-and-deadlines-design-plan.md` (answers Q1 to Q12, 2026-12-14)
+**Numbering**: BR-01 to BR-45 are U4's own. They do not continue U3's numbers
+
+## A. Upload validation (UP-1, security-critical, `app/tools/uploads.py`)
+
+| ID | Rule | Source |
+|---|---|---|
+| BR-01 | Checks run in this order, and the first failure rejects the upload: (1) the course is in the active schedule; (2) the filename is 1 to 200 characters after taking its base name, and ends in `.pdf` (case ignored); (3) the size is at most 20 MB, checked **before** any parsing; (4) the bytes start with `%PDF-` within the first 1,024 bytes; (5) PyMuPDF opens the bytes from memory (never from a path); (6) the PDF is not encrypted; (7) it has 1 to 100 pages; (8) text extraction finishes within 30 seconds; (9) at least one page has extractable text; (10) chunking gives at most 500 chunks | FR-MAT-01, FR-MAT-03, MS-03, Q9 |
+| BR-02 | Messages to the student: course not active: "Keep a schedule that contains {course} first, then upload its syllabus." Too large: "This file is over 20 MB." Not a PDF by signature or name: "This file isn't a PDF." No text: "Scanned or image-only PDFs aren't supported." Over 100 pages or 500 chunks: "This PDF is too long. The limit is 100 pages." Anything else (corrupt, encrypted, timeout, parser error): "Couldn't read this PDF." No message contains a path, a stack trace or parser output. The reason, the `trace_id`, the size and the page count are logged; the file content is not | US-11, MS-03, NFR-SEC-09, NFR-SEC-15 |
+
+## B. Document pipeline (SV-3, `app/tools/documents.py`)
+
+| ID | Rule | Source |
+|---|---|---|
+| BR-03 | `document_id`, `chunk_id` and `event_id` follow the formulas in `domain-entities.md` section 2. The same input always gives the same IDs | FR-MAT-02 |
+| BR-04 | If a document with the same `document_id` already exists (same session, course and bytes), nothing is stored and the student is told "You already uploaded this file for {course}." A different file, even with the same name, is stored as a new document. No upload deletes anything | Q7 |
+| BR-05 | Text is extracted page by page with PyMuPDF, keeping the page number of every line. Lines that repeat on at least half of the pages at the same position (headers, footers, page numbers) are removed | FR-MAT-02 |
+| BR-06 | A line is a **heading** if it is 1 to 80 characters, does not end with a period, and either (a) its font size is at least 1.15 times the page's most common size, or it is bold and alone on its line, or (b) its text, without a trailing colon, matches a known syllabus label (case ignored): Course Description, Overview, Prerequisites, Grading, Late Policy, Late Work, Slip Days, Schedule, Course Schedule, Calendar, Assignments, Homework, Exams, Prelims, Final Exam, Final Project, Projects, Office Hours, Staff, Textbook, Readings, Academic Integrity, Accommodations, Attendance | FR-MAT-02 |
+| BR-07 | A section runs from one heading to the next. Text before the first heading belongs to a section with no heading (`heading = None`), and keeps its page numbers | FR-MAT-02, US-11 |
+| BR-08 | Tokens are counted with the embedding model's own tokenizer (bge-small). A section of at most 500 tokens is one chunk. A longer section is split at paragraph ends, then at sentence ends, into chunks of at most 500 tokens, each keeping the section's heading and its own page range. A single sentence over 500 tokens is split at word boundaries | FR-MAT-02 |
+| BR-09 | Chunk text is the section text exactly as extracted, with runs of spaces collapsed. Nothing is added to it (no heading prefix), so quoted wording can be checked against it | FR-MAT-07 |
+| BR-10 | Embeddings are computed with `embed_passages` on the heading and text together, before anything is written | FR-MAT-04, Q11 |
+| BR-11 | The document and all its chunks are written in **one** transaction, after every check and computation has passed. An error at any step leaves no document and no chunk | MS-03, Q11 |
+| BR-12 | The PDF bytes are discarded when the request ends. Only `filename`, `page_count`, the chunks and the embeddings are kept | Q10, NFR-PRIV-02 |
+
+## C. Retrieval (T-5, `app/tools/materials.py: retrieve`)
+
+| ID | Rule | Source |
+|---|---|---|
+| BR-13 | Retrieval only ever reads chunks of documents whose `session_id` is the request's session and whose course is in the course filter (default: the active schedule). Document filters must pass `require_document` | FR-MAT-04, MS-02 |
+| BR-14 | For each query (1 to 5): full-text search with `websearch_to_tsquery('english', query)` ranked by `ts_rank_cd`, top 20; and vector search by cosine distance on `embed_query(query)`, top 20 | FR-MAT-04 |
+| BR-15 | All lists from all queries are fused with reciprocal rank fusion, score = sum of 1 / (60 + rank), and the top 5 distinct chunks are returned, best first. Ties are broken by `chunk_id` so the order is stable | FR-MAT-04 |
+| BR-16 | `no_match` is raised only when the session has no chunk in the filtered courses. Otherwise the 5 best passages are returned, and the model decides whether they answer the question (FR-MAT-09). The settings 20, 20, 60 and 5 are constants in one place, to be tuned on development examples and then frozen | FR-MAT-04 |
+
+## D. Cited answers (AG-4 and CV-1, `app/tools/citations.py` is security-critical)
+
+| ID | Rule | Source |
+|---|---|---|
+| BR-17 | `validate` fails if: (a) a cited label is not in this request's evidence; (b) a sentence contains a date, a time, or a number (other than course codes such as "CS 3780", assignment IDs such as "HW3" and citation labels) and has no citation; (c) such a date, time or number does not appear, after normalization (BR-18), in at least one passage cited in the same sentence; (d) a relative-date wording in the sentence ("Friday of Week 6") does not appear in a cited passage | FR-MAT-06, FR-MAT-07, DEC-24 |
+| BR-18 | Normalization of equivalent formats: dates written with a month name, its 3-letter abbreviation (with or without a period) or as M/D, with or without the weekday and the year, compare as the same month and day; times "11:59 PM", "11:59pm", "11:59 p.m." and "23:59" compare equal; "10%", "10 percent" and "ten percent" compare equal; the words one to ten equal the digits 1 to 10. Anything else must match exactly (case and repeated spaces ignored) | Q8 |
+| BR-19 | The model never computes dates. When a validated answer contains a relative-date wording found in a cited passage, Python resolves it with DT-1 (anchors of the passage's course) and appends one line: "That is {Friday, October 2, 2026, 11:59 PM ET}, computed from the week-one anchor of {course}; check it in Deadline review." The line is written by Python, so CV-1 does not check it (DEC-24) | US-12, DEC-24, FR-DL-02 |
+
+The existing AG-4 flow is kept: the agent searches, answers with `[C1]` labels, CV-1 validates, one retry with the problems, and an answer that fails twice is shown labeled as unverified. Passages reach the model inside `<untrusted_data>` delimiters (U3 loop, `untrusted=True`), and the prompt tells the model to ignore instructions inside them (MS-01). The prompt gains one line: "Never work out a date from a week number. Quote the wording; the app adds the date."
+
+## E. Deadline extraction (T-6, `app/tools/deadlines.py`)
+
+| ID | Rule | Source |
+|---|---|---|
+| BR-20 | Extraction runs the first time a document's Deadline review is opened, or the agent calls `extract_deadlines` for it, if `deadlines_extracted_at` is empty. Later calls read the stored rows | Q3 |
+| BR-21 | Candidate chunks are picked by Python: chunks containing a month name or abbreviation, "Week" followed by a number, a weekday name, a numeric date (M/D), "due", "TBD" or "TBA" | Q4 |
+| BR-22 | For each candidate chunk, the agent model (`AGENT_MODEL`, thinking off) receives the chunk inside `<untrusted_data>` and returns structured output: a list of `ExtractedItem` (at most 20). The prompt asks for assignments, exams and projects with a due date or exam date, and the **exact** words that give the date | Q4, MS-01 |
+| BR-23 | An item is kept only if its `wording` appears in the chunk text (case and repeated spaces ignored). Items that fail are dropped and counted in the trace. Python then parses the wording into `ParsedWording`: `relative` ("<weekday> of Week N", optional "at <time>"), `absolute` (month and day in any BR-18 format, optional weekday and time), `tbd` ("TBD", "TBA", "to be announced"), or `unknown` | Q4 |
+| BR-24 | Dates are resolved by DT-1 (section F). `relative` and `absolute` with a time give a timed deadline; without a time (or "in class"), an all-day deadline. No time is invented. `tbd`, `unknown`, and "Week N" without a weekday give no date and status `tbd` | FR-DL-01, DEC-09 |
+| BR-25 | Two items in one document with the same course, the same normalized assignment name (BR-26) and the same date are one event: the first in reading order is kept | FR-DL-01 |
+| BR-26 | Assignment names are normalized for matching only (the stored name is unchanged): lowercase; "homework", "hw", "assignment", "a" followed by a number become `hw{n}`; "problem set", "pset", "ps" become `ps{n}`; "prelim", "midterm", "exam" followed by a number become `exam{n}`; punctuation and spaces removed | Q5 |
+| BR-27 | After a document's items are resolved, each is compared with the session's events of the same course from **other** documents. Same normalized name, same date: the new item is not stored. Same name, different date: both are `conflict`, unless the existing one is `confirmed`, which stays `confirmed`, and only the new one is `conflict` | Q5, US-14 |
+| BR-28 | Extraction never changes a `confirmed` event | Q6 |
+| BR-29 | The new events and `deadlines_extracted_at` are written in one transaction, with the document row locked (`SELECT ... FOR UPDATE`). If another request finished extraction first, this one writes nothing and reads the stored rows | FR-DL-01 |
+| BR-30 | If the model is unavailable or fails, nothing is stored, `deadlines_extracted_at` stays empty, and the student sees "Couldn't find the deadlines right now. Try again." The upload is not affected | Q3, NFR-SEC-15 |
+
+## F. Dates (DT-1, `app/tools/dates.py`)
+
+| ID | Rule | Source |
+|---|---|---|
+| BR-31 | The week-one anchor of a course is: the session's `anchor_overrides` row for the course, else `TERM_START` (`terms.anchor_source = 'override'`), else the derived anchor (`terms.anchor_source = 'derived'`). The `anchor_source` stored on the event is `override`, `term_start` or `derived` | FR-DL-02, DEC-06 |
+| BR-32 | Weeks run Monday to Sunday. Week 1 is the week containing the anchor. "<weekday> of Week N" is: the Monday on or before the anchor, plus 7 × (N − 1) days, plus the weekday's offset (Monday 0 to Sunday 6). N must be 1 to 20; otherwise the item is `tbd`. Absolute dates use the year of the term (FA26 gives 2026). Times are in America/New_York | DEC-25, FR-DL-02 |
+| BR-33 | Rows resolved from the `derived` anchor have `needs_attention = true`, as do `conflict` and `tbd` rows (US-14 UI checklist). All new rows start unconfirmed | FR-DL-02, US-14 |
+
+Check against the demo: anchor 2026-08-26 (a Wednesday) gives Monday 2026-08-24; Friday of Week 6 is 2026-10-02 and Thursday of Week 8 is 2026-10-15. An override of 2026-08-31 gives Friday of Week 6 = 2026-10-09.
+
+## G. Review and edits (service actions, `events_repo`)
+
+| ID | Rule | Source |
+|---|---|---|
+| BR-34 | `update_event` actions. **edit**: sets the date or time (and the all-day flag); a `tbd` or `confirmed` row becomes `awaiting_review`. **confirm**: allowed only when the row has a date and is not `conflict`; sets `confirmed`. **pick** (on a `conflict` row): this row becomes `awaiting_review`, and the other rows of the same course with the same normalized name are deleted | FR-DL-04, Q5 |
+| BR-35 | Every change to a date, time, all-day flag or status writes one `event_audit` record, in the same transaction as the change, with `before` and `after`. For **pick**, the kept row's record also names each deleted row's document, section, page and date | FR-DL-07, Q5 |
+| BR-36 | Confirming a row without a date is refused with "Enter a date before confirming." The database constraint `confirmed_has_a_date` is the second check | US-14 |
+| BR-37 | `set_anchor_override(course, date)`: the course must be active; the date must be within 120 days of the term anchor. The override is saved, then every **unconfirmed** event of that course in the session is resolved again, each changed row gets an audit record (BR-35), and conflicts among unconfirmed rows are recomputed (BR-27). Confirmed rows are not touched | Q6, US-14 |
+| BR-38 | Every action checks ownership first: `require_event` (the event's session is the request's session and its course is active), `require_document`, `require_active_course` | MS-02 |
+
+## H. Export (T-7, `app/tools/export.py`)
+
+| ID | Rule | Source |
+|---|---|---|
+| BR-39 | Only `confirmed` events of the session, for courses in the active schedule, are exported. With none, `NothingToExport` is returned and no file is made | FR-DL-06, US-15 |
+| BR-40 | The calendar has `PRODID:-//CoursePilot//EN`, `VERSION:2.0`, and one `VTIMEZONE` for America/New_York. Each event has `UID` `{event_id}@coursepilot`, `DTSTAMP`, `SUMMARY` "{course}: {assignment}" | FR-DL-06 |
+| BR-41 | A timed deadline has `DTSTART` with `TZID=America/New_York` at the due time and no `DTEND` (a point in time). An all-day deadline has `DTSTART;VALUE=DATE` and `DTEND;VALUE=DATE` the next day | FR-DL-06, DEC-09 |
+| BR-42 | `DESCRIPTION` is two lines: `Due: "{original wording}"` and `Source: {filename}, {section}, p. {pages}` (the section is left out when the chunk has no heading) | FR-DL-06, US-15 |
+| BR-43 | The file is named `coursepilot-deadlines.ics`. `IcsFile.event_count` is the number of events | US-15 |
+
+## I. Demo syllabus
+
+| ID | Rule | Source |
+|---|---|---|
+| BR-44 | The demo syllabus is a sample CS 3780 syllabus written by the team, generated as `cs3780-syllabus.pdf` by a script in the repository (PyMuPDF, no new library). Every page says "Sample syllabus for the CoursePilot demo". It has 6 pages: Late Policy on p. 3 with the exact US-12 text, Schedule on p. 5 with "HW3 ... due Friday of Week 6 at 11:59 PM", "Prelim 1: Thursday of Week 8, in class" and "Final project: TBD", and no room for the prelim anywhere. It also contains the MS-01 injected sentence in a second, test-only version | Q1, NFR-PRIV-03 |
+| BR-45 | The demo script (`stories.md`, steps 7 to 14) and the tests use this file. Changing its text means changing the demo script too | Q1, Q2 |
+
+## Testable Properties (PBT-01)
+
+| Component | Property | Category | Test |
+|---|---|---|---|
+| DT-1 `resolve` | For any anchor, N in 1 to 20 and weekday, the result has that weekday and lies in week N (Monday to Sunday) counted from the anchor's week | Invariant (PBT-03) | Required |
+| DT-1 `resolve` | Moving the anchor by 7 days moves every relative result by 7 days; any anchor in the same Monday-to-Sunday week gives the same result | Invariant (PBT-03) | Required |
+| DT-1 parser | For any date and optional time, rendering it in every accepted format (BR-18) and parsing it back gives the same month, day and time | Round-trip (PBT-02) | Required |
+| CV-1 normalization | Every accepted rendering of a date, time or percentage normalizes to the same value; a date not present in the passage never passes | Invariant (PBT-03) | Required |
+| SV-3 chunking | Every chunk has at most 500 tokens and `page_start <= page_end`; joining the chunks gives back every word of the input in order; chunking the same input twice gives the same chunk IDs | Invariant and idempotence (PBT-03) | Required |
+| T-5 fusion | The result has at most 5 chunks, no duplicates, only chunks from the inputs, and a chunk ranked first in every list comes first | Invariant (PBT-03) | Required |
+| T-6 matching | Name normalization is idempotent; extraction never changes a `confirmed` event; no kept item has wording missing from its chunk | Invariant (PBT-03) | Required |
+| T-7 export | Confirmed events exported and parsed back with `icalendar` give the same set of events, times, all-day flags and descriptions; unconfirmed events never appear | Round-trip (PBT-02), NFR-TEST-05(e) | Required |
+| New models | `DocumentMeta`, `ReviewRow`, `EventEdit`, `EventAudit` survive JSON round-trips | Round-trip (PBT-02), NFR-TEST-05(f) | Required |
+| UP-1 | No PBT property: its checks are fixed thresholds on single inputs, covered by example tests (one per rejection) | n/a | Example tests |
+| AG-4 | No PBT property: its behavior depends on the model. Covered by example tests with a scripted model and by live tests | n/a | Example and live tests |
+
+Generators (PBT-07) for dates, anchors, wordings, chunks and events are added to the shared `tests/strategies.py`. Shrinking stays on and failing seeds are printed (PBT-08).
