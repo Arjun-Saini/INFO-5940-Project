@@ -1,4 +1,4 @@
-"""search_courses (T-1): the planner's course search."""
+"""search_courses (T-1), the planner's course search, and the list of courses for the UI."""
 
 from __future__ import annotations
 
@@ -6,9 +6,10 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.db import courses_repo
+from app.config import get_settings
+from app.db import courses_repo, derived_repo
 from app.models.agent import AgentContext, ToolFailure, ToolInput
-from app.models.courses import Course, Day
+from app.models.courses import Course, CourseCatalog, CourseChoice, Day
 
 MAX_RESULTS = 10
 MAX_DESCRIPTION = 280
@@ -83,4 +84,16 @@ def search_courses(args: SearchCoursesInput, ctx: AgentContext) -> SearchCourses
         raise ToolFailure("no_match", "No courses match. Try fewer filters or different words.")
     return SearchCoursesOutput(
         courses=[summarize(c) for c in courses[:MAX_RESULTS]], total_matches=len(courses)
+    )
+
+
+def completed_course_choices() -> CourseCatalog:
+    """Every ingested course, and every course that a prerequisite rule mentions (FR-PLN-07)."""
+    titles: dict[str, str | None] = {c.course_id: c.title for c in courses_repo.all_courses()}
+    for record in derived_repo.get_prereqs(list(titles)).values():
+        for course_id in record.rule.courses() if record.rule else ():
+            titles.setdefault(course_id, None)
+    return CourseCatalog(
+        term=get_settings().course_term,
+        courses=[CourseChoice(course_id=c, title=titles[c]) for c in sorted(titles)],
     )

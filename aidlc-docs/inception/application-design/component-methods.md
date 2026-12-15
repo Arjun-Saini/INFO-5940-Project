@@ -23,6 +23,8 @@ Every function creates a `Trace`, runs inside `errors.top_level(trace)`, validat
 | Method | Input | Output | Purpose |
 |---|---|---|---|
 | `handle_message(session_id: str, text: str)` | text ≤ max length | `ChatResponse` | Chat entry point: routes the message, then runs the planner (phase 1 or a refinement), the materials agent, a clarifying question, or the out-of-scope reply |
+| `list_courses(session_id)` (U5, 2026-12-15) | | `CourseCatalog(term, courses: list[CourseChoice])` | What the completed-courses list offers: every ingested course with its title, and the courses that only prerequisite rules mention, by code (US-01) |
+| `course_details(session_id, course_ids: list[str])` (U5, 2026-12-15) | `require_catalog_course` | `list[CourseDetails]` | Title, prerequisite status, rule, source text, reason and whether the rule is uncertain, for this student (US-04, FR-UI-03) |
 | `set_completed_courses(session_id, completed: list[str], reported_equivalents: list[str])` | course IDs, free text | `SessionSnapshot` | Sidebar updates (US-01) |
 | `solve_confirmed(session_id, interpretation: Interpretation)` | edited panel | `PlanResponse` | "Find schedules": runs phase 2 through SV-2, then the planner's explanation call (Q1:C) |
 | `apply_changes(session_id, changes: ConstraintChanges)` | pin, exclude, credit-range edit | `PlanResponse` | Button edits re-run phase 2 directly (DEC-22) |

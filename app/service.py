@@ -14,17 +14,28 @@ from pydantic import TypeAdapter, ValidationError
 
 from app import memory
 from app.agents import materials, planner
-from app.errors import UploadRejected, UserFacingError, top_level
+from app.errors import UploadRejected, top_level
+from app.errors import UserFacingError as UserFacingError
 from app.models.agent import ToolFailure
 from app.models.chat import MAX_MESSAGE_CHARS, ChatInput, ChatResponse, RouteDecision, SessionId
 from app.models.chat import SessionSnapshot as SessionSnapshot
-from app.models.courses import CourseId
+from app.models.courses import CourseCatalog, CourseId
 from app.models.events import EventEdit, IcsFile, NothingToExport, ReviewRow
 from app.models.materials import DocumentMeta
-from app.models.planning import ConstraintChanges, Interpretation, PlanResponse
+from app.models.planning import ConstraintChanges, CourseDetails, Interpretation, PlanResponse
 from app.router import route_message
 from app.state import SessionState, load_state, save_state
-from app.tools import deadlines, documents, export, ownership, planning, review, uploads
+from app.tools import (
+    courses,
+    deadlines,
+    documents,
+    export,
+    ownership,
+    planning,
+    prereqs,
+    review,
+    uploads,
+)
 from app.tracing import Trace, record_trace
 
 OUT_OF_SCOPE = (
@@ -143,20 +154,32 @@ def get_session(session_id: str) -> SessionSnapshot:
         return state.snapshot()
 
 
+def list_courses(session_id: str) -> CourseCatalog:
+    """The term, and what the completed-courses list offers."""
+    with _request("list_courses", session_id):
+        return courses.completed_course_choices()
+
+
+def course_details(session_id: str, course_ids: list[str]) -> list[CourseDetails]:
+    """Titles and prerequisites of courses in this term, for this student's record."""
+    with _request("course_details", session_id) as (_, state):
+        return prereqs.details(course_ids, state.completed_courses, state.reported_equivalents)
+
+
 def set_completed_courses(
     session_id: str, completed: list[str], reported_equivalents: list[str]
 ) -> SessionSnapshot:
     """The sidebar's completed courses, and free-text equivalents that are never verified."""
     with _request("set_completed_courses", session_id) as (_, state):
         try:
-            courses = _COURSE_IDS.validate_python(completed)
+            completed = _COURSE_IDS.validate_python(completed)
         except ValidationError as exc:
             raise UserFacingError("One of those course codes isn't valid.") from exc
-        if len(courses) > 100 or len(reported_equivalents) > MAX_EQUIVALENTS:
+        if len(completed) > 100 or len(reported_equivalents) > MAX_EQUIVALENTS:
             raise UserFacingError("That's too many courses.")
         if any(len(entry) > MAX_EQUIVALENT_CHARS for entry in reported_equivalents):
             raise UserFacingError(f"Keep each entry under {MAX_EQUIVALENT_CHARS} characters.")
-        state.completed_courses = list(dict.fromkeys(courses))
+        state.completed_courses = list(dict.fromkeys(completed))
         state.reported_equivalents = [e.strip() for e in reported_equivalents if e.strip()]
         return state.snapshot()
 
