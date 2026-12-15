@@ -136,7 +136,7 @@ U5 has no design stage, so the decisions that the code depends on are listed her
 - [x] **Step 8. Deadline review page (US-14, US-15).** New `app/ui/deadlines.py`: document picker, rows with wording, date, status and source passage, highlighted rows that need attention, edit, confirm, pick between conflicting sources, the week-one date per course, and the `.ics` download
 - [x] **Step 9. Page tests.** New `tests/ui/`, using Streamlit's own test tool with the existing fakes: every item of the UI checklists, each action's error message, a schedule that is kept after a change (D4), an infeasible request, and hostile text in titles, syllabus passages and replies. Written together with steps 4 to 8 and completed here
 - [x] **Step 10. Verify.** All offline and database tests, `ruff`, `mypy`, coverage of at least 80% on the U5 code, and deliberate bugs to check that the tests catch them. Then rebuild the app container and click through demo steps 1 to 13 in a browser with the real models, at laptop width and in light and dark mode. Failures and timings are reported as they are
-- [ ] **Step 11. Documents.** `construction/u5-ui-and-evaluation/code/summary.md`, the README, `aidlc-state.md`, `audit.md` and the final requirements impact check. Then the code review (gate 3) and the pull request, which asks Arjun, Saifei and Sai to look at D1
+- [x] **Step 11. Documents.** `construction/u5-ui-and-evaluation/code/summary.md`, the README, `aidlc-state.md`, `audit.md` and the final requirements impact check. Then the code review (gate 3) and the pull request, which asks Arjun, Saifei and Sai to look at D1
 
 Steps 4 to 8 each end with passing tests and one pushed commit (Question 6).
 

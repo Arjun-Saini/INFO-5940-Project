@@ -874,3 +874,19 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - U5 Tier 1, gate 2 approved
 
 ---
+
+## Construction - U5 Code Generated
+**Timestamp**: 2026-12-15T20:38:05Z
+**User Input**: (none, steps 1 to 11 of the approved plan)
+**AI Response**: "Generated the U5 Tier 1 code with decisions G1 to G9, recorded in the plan. 886 offline and database tests pass, coverage 98.9%, ruff check and mypy clean. Demo steps 1 to 13 were done in the browser with the real models. Not run: the 47 live model tests, a screen reader, phones. The browser check found that a change made during a slow answer was lost, now fixed in the UI (G9). Commits are local: this Mac is not signed in to GitHub."
+**Context**: CONSTRUCTION - U5 Tier 1, code generation. Requirements impact check (standing rule 1) for G1 to G9, the code summary, the README and the state file: no change to requirements.md or stories.md
+
+---
+
+## Construction - U5 Code Review, Approval Requested (Gate 3)
+**Timestamp**: 2026-12-15T20:38:05Z
+**User Input**: (none, approval prompt)
+**AI Response**: "Code Generation Complete - u5-ui-and-evaluation. Review the code in app/ui, app/service.py and tests/ui, and the summary in construction/u5-ui-and-evaluation/code/summary.md. Approval prompt: Request Changes / Continue to Next Stage (Build and Test)."
+**Context**: CONSTRUCTION - U5 Tier 1, gate 3 (code review), approval prompt
+
+---
