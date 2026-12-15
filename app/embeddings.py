@@ -53,6 +53,14 @@ def _embed(texts: Sequence[str]) -> list[list[float]]:
     return [[float(x) for x in vector] for vector in vectors]
 
 
+def count_tokens(texts: Sequence[str]) -> list[int]:
+    """Tokens per text, as this model counts them, without its two markers."""
+    if not texts:
+        return []
+    encoded = _model().tokenizer(list(texts), add_special_tokens=False, verbose=False)
+    return [len(ids) for ids in encoded["input_ids"]]
+
+
 def embed_passages(texts: Sequence[str]) -> list[list[float]]:
     return _embed(texts)
 

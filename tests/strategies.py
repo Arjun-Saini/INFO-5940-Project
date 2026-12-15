@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
-from datetime import UTC, date, time
+from datetime import UTC, date, datetime, time
 
 from hypothesis import strategies as st
 
 from app.models.chat import ClarifyOption, PendingClarification, RouteDecision, RouteDetails
 from app.models.courses import DAYS, Course, Meeting, Section
 from app.models.derived import DerivedRecordEnvelope, PrereqRecord, PrereqRule, RecordStatus
+from app.models.events import CandidateEvent, EventAudit, EventEdit, EventStatus, ReviewRow
+from app.models.materials import Citation, DocumentMeta
 from app.models.planning import (
     ConstraintChanges,
     CreditRange,
@@ -19,6 +21,7 @@ from app.models.planning import (
     TopicSet,
 )
 from app.state import SessionState, Turn
+from app.tools.dates import NEW_YORK
 from tests.fakes.catalog import all_courses
 from tests.fakes.planning import canned
 
@@ -343,3 +346,86 @@ def requests_in(draw, courses: list[Course]) -> tuple[Interpretation, list[str]]
         exclusions=[c for c in draw(some) if c not in named],
     )
     return request, draw(st.sampled_from([[], [], ["CS 1110"], ["CS 4780", "CS 2110"]]))
+
+
+# --- Course materials and deadlines (U4)
+
+anchors = st.dates(date(2026, 8, 20), date(2027, 2, 1))
+clock_times = st.times().map(lambda t: t.replace(second=0, microsecond=0))
+calendar_days = st.dates(date(2026, 1, 1), date(2026, 12, 31))
+
+
+def clock_styles(at: time) -> list[str]:
+    hour, half = at.hour % 12 or 12, "PM" if at.hour >= 12 else "AM"
+    styles = [
+        f"{hour}:{at:%M} {half}", f"{hour}:{at:%M}{half.lower()}",
+        f"{hour}:{at:%M} {half[0].lower()}.m.",
+    ]  # fmt: skip
+    if at.hour >= 13:
+        styles.append(f"{at:%H:%M}")
+    return styles
+
+
+def day_styles(day: date) -> list[str]:
+    bare = [f"{day:%B} {day.day}", f"{day:%b} {day.day}", f"{day:%b}. {day.day}"]
+    styles = [*bare, f"{day.month}/{day.day}", f"{day:%B} {day.day}, {day.year}"]
+    return styles + [f"{weekday}, {b}" for b in bare for weekday in (f"{day:%A}", f"{day:%a}")]
+
+
+written_times = clock_times.flatmap(
+    lambda at: st.tuples(st.just(at), st.sampled_from(clock_styles(at)))
+)
+written_days = calendar_days.flatmap(
+    lambda day: st.tuples(st.just(day), st.sampled_from(day_styles(day)))
+)
+
+words = st.text("abcdefghij KLMNO0123456789,.;:\"'()\\", min_size=1, max_size=40).filter(str.strip)
+due_dates = st.one_of(
+    calendar_days,
+    st.builds(datetime.combine, calendar_days, clock_times, tzinfo=st.just(NEW_YORK)),
+)
+statuses = st.sampled_from(EventStatus)
+
+
+@st.composite
+def events(draw, status=statuses) -> CandidateEvent:
+    """Any event the database accepts: a confirmed one has a date, a TBD one has none."""
+    state = draw(status)
+    value = None if state is EventStatus.TBD else draw(due_dates)
+    return CandidateEvent(
+        event_id=f"doc-{draw(st.uuids()).hex[:16]}-e{draw(st.integers(1, 99))}",
+        document_id="doc-1",
+        course_id=draw(course_ids),
+        assignment=draw(words),
+        original_wording=draw(words),
+        interpreted=value,
+        all_day=value is not None and not isinstance(value, datetime),
+        source_chunk_id="doc-1-p5-1",
+        status=state,
+        anchor_source=draw(st.sampled_from([None, "override", "term_start", "derived"])),
+    )
+
+
+citations = st.builds(
+    Citation, label=st.just(""), chunk_id=words, document=words, section=st.none() | words,
+    pages=st.sampled_from(["3", "3-4"]), text=words,
+)  # fmt: skip
+review_rows = st.builds(
+    ReviewRow, event=events(), source=citations, needs_attention=st.booleans(),
+    conflicts_with=st.lists(words, max_size=3),
+)  # fmt: skip
+event_edits = st.one_of(
+    st.builds(EventEdit, action=st.just("edit"), interpreted=due_dates),
+    st.builds(EventEdit, action=st.sampled_from(["confirm", "pick"])),
+)
+audits = st.builds(
+    EventAudit, id=st.integers(1), event_id=words,
+    at=st.datetimes(timezones=st.just(UTC)),
+    before=st.dictionaries(words, st.none() | words | st.booleans(), max_size=4),
+    after=st.dictionaries(words, st.none() | words | st.booleans(), max_size=4),
+)  # fmt: skip
+documents = st.builds(
+    DocumentMeta, document_id=words, course_id=course_ids, filename=words,
+    page_count=st.integers(1, 100), uploaded_at=st.datetimes(timezones=st.just(UTC)),
+    deadlines_extracted=st.booleans(), already_uploaded=st.booleans(),
+)  # fmt: skip

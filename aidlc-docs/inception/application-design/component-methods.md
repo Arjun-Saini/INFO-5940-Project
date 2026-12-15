@@ -28,9 +28,10 @@ Every function creates a `Trace`, runs inside `errors.top_level(trace)`, validat
 | `apply_changes(session_id, changes: ConstraintChanges)` | pin, exclude, credit-range edit | `PlanResponse` | Button edits re-run phase 2 directly (DEC-22) |
 | `keep_schedule(session_id, label: str)` | `"A"`, `"B"` or `"C"` | `SessionSnapshot` | Sets the active schedule (FR-SEL-01) |
 | `upload_document(session_id, course_id: str, filename: str, data: bytes)` | `require_active_course`, ≤ 20 MB | `DocumentMeta` | Runs SV-3 for a course in the active schedule |
-| `open_deadline_review(session_id, document_id: str)` | `require_document` | `list[CandidateEvent]` | Runs `extract_deadlines` the first time (cached in `events_repo` after that), then returns the rows |
+| `list_documents(session_id)` (U4, 2026-12-15) | | `list[DocumentMeta]` | The session's uploaded documents for its active courses, for the upload page and the Deadline review picker |
+| `open_deadline_review(session_id, document_id: str)` | `require_document` | `list[ReviewRow]` (U4 design, 2026-12-14) | Runs `extract_deadlines` the first time (cached in `events_repo` after that), then returns the rows |
 | `update_event(session_id, event_id: str, edit: EventEdit)` | `require_event`, plus the edited date, time or status | `CandidateEvent` | Edit, resolve a conflict, fill a TBD date, or confirm. Writes an `EventAudit` (FR-DL-07) |
-| `set_anchor_override(session_id, course_id: str, anchor: date)` | `require_active_course` | `list[CandidateEvent]` | Per-course week-one override. Re-resolves the course's events |
+| `set_anchor_override(session_id, course_id: str, anchor: date)` | `require_active_course` | `list[ReviewRow]` (U4 design, 2026-12-14) | Per-course week-one override. Re-resolves the course's events |
 | `export_calendar(session_id)` | | `IcsFile(filename, content: bytes) \| NothingToExport` | Download button, through `export_ics` |
 | `list_traces(filters: TraceFilter)` / `get_trace(trace_id: str)` | | `list[TraceSummary]` / `Trace` | Trace viewer (Tier 2) |
 

@@ -6,11 +6,13 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "httpx>=0.29.0",
+    "icalendar>=6.0",
     "ollama>=0.6",
     "ortools>=9.15.6755",
     "psycopg[binary]>=3.2",
     "pydantic>=2.9",
     "pydantic-settings>=2.6",
+    "pymupdf>=1.26,<2",
     "sentence-transformers>=5.0",
     "streamlit>=1.40",
     "torch>=2.9",  # listed only so that tool.uv.sources applies to it
@@ -45,6 +47,7 @@ markers = [
     "live: calls a real model through Ollama (run with -m live)",
     "db: needs Postgres (set TEST_DATABASE_URL)",
 ]
+filterwarnings = ["ignore:builtin type (SwigPy|swigvar):DeprecationWarning"]  # PyMuPDF
 
 [tool.ruff]
 line-length = 100

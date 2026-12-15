@@ -20,7 +20,7 @@ from app import service  # noqa: E402
 from app.errors import UserFacingError  # noqa: E402
 from app.models.planning import Schedule  # noqa: E402
 from app.tracing import get_logger  # noqa: E402
-from tests.fakes import catalog  # noqa: E402
+from tests.fakes import catalog, materials  # noqa: E402
 from tests.fakes.storage import Storage  # noqa: E402
 
 SESSION = "terminal"
@@ -90,6 +90,7 @@ def main() -> int:
     storage = Storage()
     with pytest.MonkeyPatch.context() as patch:
         storage.install(patch)
+        materials.install_empty(patch)
         catalog.install(patch, real=True)
         print(HELP)
         while True:

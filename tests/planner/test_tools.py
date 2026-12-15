@@ -95,7 +95,7 @@ def test_only_active_courses_are_searchable():
     )
 
 
-def test_documents_are_refused_until_ownership_can_be_checked():
+def test_an_unknown_document_is_refused():
     other = SearchMaterialsInput(queries=["x"], document_ids=["someone-elses"])
     fails("forbidden", search_materials, other, CONTEXT)
     fails(
@@ -108,8 +108,6 @@ def test_documents_are_refused_until_ownership_can_be_checked():
 
 def test_unbuilt_tools_say_so():
     fails("unavailable", check_requirements, CheckRequirementsInput(), CONTEXT)
-    fails("unavailable", search_materials, SearchMaterialsInput(queries=["x"]), CONTEXT)
-    fails("unavailable", export_ics, ExportIcsInput(), CONTEXT)
 
 
 def test_contracts_receive_session_data_from_the_context_not_the_model(monkeypatch):

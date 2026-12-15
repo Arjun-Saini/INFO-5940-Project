@@ -1,7 +1,6 @@
 """The materials agent: questions about uploaded documents, deadlines and calendar export.
 
-The search, extraction, export and citation tools are contracts that U4 implements. This module
-already handles their results, so filling a contract needs no change here.
+Python checks every answer before it is shown, and writes every date that is not in a document.
 """
 
 from __future__ import annotations
@@ -11,15 +10,15 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from app import llm
-from app.agents.loop import AgentSpec, LoopResult, ToolSpec, run_agent
+from app.agents.loop import AgentSpec, LoopResult, ToolSpec, quote_untrusted, run_agent
 from app.config import get_settings
 from app.errors import student_message
 from app.models.agent import AgentContext, ToolFailure
 from app.models.chat import ChatResponse, RouteDecision
-from app.models.events import IcsFile, NothingToExport
-from app.models.materials import Citation, CitationCheck, DraftAnswer, Passage, RewrittenQuery
+from app.models.events import CandidateEvent, EventStatus, IcsFile, NothingToExport
+from app.models.materials import Citation, DraftAnswer, Passage, RewrittenQuery
 from app.state import SessionState
-from app.tools import citations, deadlines, export, materials
+from app.tools import citations, dates, deadlines, documents, export, materials
 from app.tracing import Trace
 
 AGENT = "materials"
@@ -36,6 +35,7 @@ You answer a Cornell student's questions about their course documents.
 - Search with search_materials before answering. Answer only from the passages it returns.
 - After each fact, cite the passage it came from, such as [C1].
 - Quote dates and numbers exactly as the passage writes them.
+- Never work out a date from a week number. Quote the wording; the app adds the date.
 - If the passages do not answer the question, say what you could not find. Never guess.
 - Use extract_deadlines to list the deadlines in a document.
 - Use export_ics only when the student asks for their calendar.
@@ -102,9 +102,15 @@ class _Evidence:
         self.passages.append(labeled)
         return labeled
 
-    def spec(self) -> AgentSpec[LoopResult]:
-        search = replace(MATERIALS_SPEC.tools["search_materials"], fn=self.search)
-        return replace(MATERIALS_SPEC, tools={**MATERIALS_SPEC.tools, "search_materials": search})
+    def spec(self, trace: Trace) -> AgentSpec[LoopResult]:
+        """The agent's tools for one request. Extraction calls a model, so it needs the trace."""
+        tools = dict(MATERIALS_SPEC.tools)
+        tools["search_materials"] = replace(tools["search_materials"], fn=self.search)
+        tools["extract_deadlines"] = replace(
+            tools["extract_deadlines"],
+            fn=lambda args, ctx: deadlines.extract_deadlines(args, ctx, trace=trace),
+        )
+        return replace(MATERIALS_SPEC, tools=tools)
 
 
 def rewrite_query(text: str, state: SessionState, *, trace: Trace) -> RewrittenQuery:
@@ -119,21 +125,13 @@ def _draft(text: str) -> DraftAnswer:
     return DraftAnswer(text=text, cited=list(dict.fromkeys(re.findall(r"\[(C\d+)\]", text))))
 
 
-def _check(draft: DraftAnswer, evidence: list[Passage]) -> CitationCheck | None:
-    """None if validation isn't built yet, which counts as unverified."""
-    try:
-        return citations.validate(draft, evidence)
-    except ToolFailure:
-        return None
-
-
 def _validated(
     result: LoopResult, evidence: list[Passage], trace: Trace
 ) -> tuple[DraftAnswer, bool]:
     """Check the answer's citations, retrying once with the problems (FR-MAT-07)."""
     draft = _draft(result.text)
-    check = _check(draft, evidence)
-    if check and not check.valid:
+    check = citations.validate(draft, evidence)
+    if not check.valid:
         retry = llm.chat(
             get_settings().agent_model,
             [
@@ -148,8 +146,8 @@ def _validated(
         )
         if retry.content.strip():
             draft = _draft(retry.content.strip())
-            check = _check(draft, evidence)
-    return draft, bool(check and check.valid)
+            check = citations.validate(draft, evidence)
+    return draft, check.valid
 
 
 def _cited(draft: DraftAnswer, evidence: list[Passage]) -> list[Citation]:
@@ -171,11 +169,37 @@ def _cited(draft: DraftAnswer, evidence: list[Passage]) -> list[Citation]:
 def _question(decision: RouteDecision, state: SessionState, query: RewrittenQuery) -> str:
     """The request and what the agent needs to know, without the planner's output (FR-RTE-04)."""
     lines = [decision.message, "", f"The student's courses: {', '.join(state.active_course_ids)}"]
+    uploaded = documents.uploaded(state.session_id, state.active_course_ids)
+    if uploaded:  # a student chose the filenames, so they are untrusted too (BR-46)
+        listed = "\n".join(f"{d.document_id}: {d.filename} ({d.course_id})" for d in uploaded)
+        lines += ["Uploaded documents, as document_id: filename (course):", quote_untrusted(listed)]
     if decision.details.assignment:
         lines.append(f"They are asking about {decision.details.assignment}.")
     if query.queries != [decision.message]:
         lines.append(f"Suggested searches: {'; '.join(query.queries)}")
     return "\n".join(lines)
+
+
+_STATUS = {
+    EventStatus.AWAITING_REVIEW: "awaiting review",
+    EventStatus.CONFIRMED: "confirmed",
+    EventStatus.CONFLICT: "in conflict with another document",
+    EventStatus.TBD: "no date yet",
+}
+
+
+def _deadline_list(events: list[CandidateEvent]) -> str:
+    """Written here because the model's version would hold dates without a source (BR-47)."""
+    if not events:
+        return "I found no deadlines in that document."
+    lines = []
+    for event in {e.event_id: e for e in events}.values():
+        when = f" ({dates.describe(event.interpreted)})" if event.interpreted else ""
+        lines.append(
+            f'- {event.course_id} {event.assignment}: "{event.original_wording}"{when}, '
+            f"{_STATUS[event.status]}"
+        )
+    return "\n".join([*lines, "", "Check and confirm them in Deadline review."])
 
 
 def run(decision: RouteDecision, state: SessionState, *, trace: Trace) -> ChatResponse:
@@ -190,7 +214,7 @@ def run(decision: RouteDecision, state: SessionState, *, trace: Trace) -> ChatRe
     query = rewrite_query(decision.message, state, trace=trace)
     evidence = _Evidence()
     result = run_agent(
-        evidence.spec(),
+        evidence.spec(trace),
         [
             *state.conversation(),
             {"role": "user", "content": _question(decision, state, query)},
@@ -214,11 +238,19 @@ def run(decision: RouteDecision, state: SessionState, *, trace: Trace) -> ChatRe
         reason = student_message(ToolFailure(error.kind, error.message)) if error else None
         return respond(reason or NOT_FOUND)
 
+    extracted = result.outputs(deadlines.ExtractDeadlinesOutput)
+    if extracted and not evidence.passages:
+        return respond(_deadline_list([e for output in extracted for e in output.events]))
+
     with trace.span("validate_citations") as span:
         draft, verified = _validated(result, evidence.passages, trace)
         span.set(cited=draft.cited, verified=verified)
+    reply = draft.text or NOT_FOUND
+    if verified:
+        cited = [p.chunk for p in evidence.passages if p.label in draft.cited]
+        reply = "\n\n".join([reply, *deadlines.explain_week_dates(reply, cited, state.session_id)])
     return respond(
-        draft.text or NOT_FOUND,
+        reply,
         citations=_cited(draft, evidence.passages),
         verified=verified,
     )

@@ -135,7 +135,11 @@ def test_later_migrations_apply_to_a_database_that_already_has_data(monkeypatch,
                 "VALUES ('FA26', 'CS 1110-001', 'CS 1110', 'LEC')"
             )
         monkeypatch.setattr(migrate, "MIGRATIONS", real)
-        assert migrate.run() == ["0002_catalog_and_materials", "0101_catalog_notes"]
+        assert migrate.run() == [
+            "0002_catalog_and_materials",
+            "0101_catalog_notes",
+            "0401_materials",
+        ]
         assert courses_repo.get_course("CS 1110").sections[0].enroll_group == 1
         conn.execute(f"DROP SCHEMA {schema} CASCADE")
 

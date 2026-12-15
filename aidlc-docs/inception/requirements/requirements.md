@@ -175,7 +175,7 @@ Each requirement has an ID for traceability. **MUST** marks MVP scope, and **SHO
 
 | ID | Requirement |
 |---|---|
-| FR-MAT-01 | The student MUST be able to upload text-based PDF syllabi and assignment documents for courses in the active schedule. Uploads MUST be under 20 MB and MUST be checked by file signature, not extension alone. |
+| FR-MAT-01 | The student MUST be able to upload text-based PDF syllabi and assignment documents for courses in the active schedule. Uploads MUST be under 20 MB and MUST be checked by file signature, not extension alone. Uploads MUST also have at most 100 pages and 500 chunks, MUST NOT be encrypted, and text extraction MUST stop after 30 seconds (U4 design, 2026-12-15). |
 | FR-MAT-02 | Ingestion of uploads MUST extract text with page numbers (PyMuPDF) and detect sections from headings and common syllabus labels ("Grading", "Late Policy"). It MUST split long sections into chunks of about 500 tokens. Each chunk MUST keep its course, document, heading, page or page range, and a stable ID. If heading detection fails, the page reference MUST still be kept. |
 | FR-MAT-03 | A PDF with no extractable text MUST be rejected with a message that scanned or image-only PDFs are not supported. |
 | FR-MAT-04 | `search_materials` MUST run hybrid retrieval: Postgres full-text search plus pgvector similarity (bge-small), with course and document filters, up to 20 results from each method, reciprocal rank fusion, and the top 5 passages sent to the agent. These numbers are starting settings, tuned on development examples and then frozen. |

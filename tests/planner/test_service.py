@@ -51,7 +51,7 @@ def test_plan_solve_keep_then_ask(model, solver):
     model.replies = [call("search_materials", queries=["late policy"]), say("...")]
     answer = service.handle_message(SESSION, "What's the late policy for CS 4780?")
     assert answer.intent == "ask_course_info"
-    assert "isn't available yet" in answer.reply  # until U4 fills the contract
+    assert answer.reply == "Nothing in the uploaded materials matches."
     assert "CS 4780, CS 4740, CS 4820" in model.seen[-1]["messages"][-3]["content"]
 
 

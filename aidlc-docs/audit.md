@@ -705,3 +705,131 @@ Then continue in order with U1 Course Ingestion, U2 Eligibility and Solver, the 
 **Context**: CONSTRUCTION - U3 Tier 2, code review. Nothing committed
 
 ---
+
+## Construction - Session Resumed for U4 Tier 1
+**Timestamp**: 2026-12-14T17:06:33Z
+**User Input**: "Go to aidlc-docs/aidlc-state.md, find the first unchecked item, then go to the corresponding plan file and resume from that point. I'm Sai, the MAT owner, and I'm driving U4 Materials and Deadlines, Tier 1. The final deadline is December 16.
+Standing rules for this session:
+
+* Every time you update a document, check whether the change impacts the requirements document and user stories, and prompt me if it does.
+* When you make a design decision during code generation, always make sure the documentation reflects this change before proceeding.
+
+Please ask any questions you have before proceeding."
+**AI Response**: "Read aidlc-state.md. The first unchecked item under Remaining Tier 1 Work is 'U4 gate 1, design'. It had no plan file yet, so created aidlc-docs/construction/plans/u4-materials-and-deadlines-design-plan.md. Loaded the U4 scope, story map, US-11, 12, 14, 15, MS-01, MS-03, the demo script, FR-MAT and FR-DL, the U4 components, the U0 tables and the U3 hand-off notes. Found two gaps on main: no storage for the per-course week-one override, and the demo script (cs3780-syllabus.pdf, CS 3780) differs from the story criteria (cs4780-syllabus.pdf, CS 4780). Wrote 12 design questions in the plan file and asked Sai to answer them before any design is written. Sai's standing rules match team standing rules 1 and 2. Requirements impact check: the plan file asks questions only, no impact on requirements.md or stories.md. Question 2 asks whether stories.md should change, and nothing is edited until the team decides."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 1 (design), questions
+
+---
+
+## Construction - U4 Design Questions Answered
+**Timestamp**: 2026-12-14T20:16:31Z
+**User Input**: "Done. Q1, Q2 and Q12 were agreed by the team in the group chat on Dec 14; the rest are my decisions as U4 owner."
+**Answers** (from u4-materials-and-deadlines-design-plan.md): Q1 A ("text matches demo script and we control all the information like page, data."), Q2 A ("update so that everything aligns with our demo"), Q3 A, Q4 A ("Able to get all the dates"), Q5 A, Q6 A, Q7 A, Q8 A, Q9 A, Q10 A, Q11 A, Q12 A. Q1, Q2 and Q12 are team decisions (group chat, 2026-12-14). Q3 to Q11 are Sai's decisions as U4 owner
+**AI Response**: "Checked the answers for contradictions: none. Noted for the design that Q4 A keeps only deadlines whose exact wording is found in the passage, so it favors correct dates over finding every date. Applied the team's Q2 decision to stories.md: US-11, US-12, US-14 and US-15 now use CS 3780 and cs3780-syllabus.pdf (US-13, Tier 2, unchanged). Updated the demo script note to say the sample CS 3780 syllabus was chosen (Q1). Requirements impact check: stories.md changed as the team decided (Q1, Q2); requirements.md not changed. FR-MAT-05 (Tier 2) and US-13 still use CS 4780 as an example; flagged to Sai, not edited."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 1 (design), answers and the stories change
+
+---
+
+## Construction - U4 Design Complete and Approval Prompt
+**Timestamp**: 2026-12-14T20:21:41Z
+**User Input**: (none, approval prompt. Continues the request logged under "U4 Design Questions Answered")
+**AI Response**: "Wrote the U4 Tier 1 functional design (domain-entities.md, business-rules.md BR-01 to BR-45 with testable properties, business-logic-model.md) and NFR design (nfr-design-patterns.md with Security Baseline and PBT compliance, logical-components.md). Recorded decisions D1 to D9 in the design plan. Updated component-methods.md: open_deadline_review and set_anchor_override return list[ReviewRow] (D8). Requirements impact check: stories.md changed only as the team decided (Q1, Q2). Proposed change 1 (add the 100-page, 500-chunk and 30-second upload limits and the encrypted-PDF refusal to FR-MAT-01 and MS-03) and proposed change 2 (a US-11 criterion for re-uploads) need Sai's decision; requirements.md and stories.md are not edited for them. Approval prompt: Request Changes / Continue to Next Stage (U4 gate 2, code generation plan)."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 1 (design), approval prompt
+
+---
+
+## Construction - U4 Design Approval
+**Timestamp**: 2026-12-15T15:39:20Z
+**User Input**: "Approve & Continue. This is a team approval of the U4 functional and NFR design, including D1 to D9 (D1, D5 and D6 reviewed specifically).
+
+Yes, apply proposed changes 1 and 2 to requirements.md and stories.md. They match what the design builds.
+
+Leave FR-MAT-05 and US-13 on CS 4780, since they're Tier 2 and out of scope.
+
+Before continuing, commit and push the design to a branch named u4/materials-design (not main). Then, per the team's Q12 decision to combine gates, create the code generation plan right away on the u4 branch and present it for approval. Please ask any questions you have before proceeding."
+**Status**: Approved by the team. U4 gate 1 is closed
+**AI Response**: "Applied proposed change 1 (FR-MAT-01 and an MS-03 criterion: 100 pages, 500 chunks, 30 seconds, encrypted PDFs refused) and proposed change 2 (a US-11 criterion for re-uploads). Left FR-MAT-05 and US-13 on CS 4780. Marked the design approved in the plan and aidlc-state.md. Committing and pushing the design to u4/materials-design, then writing the code generation plan on the same branch."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 1 approved
+
+---
+
+## Construction - U4 Code Generation Plan and Approval Prompt
+**Timestamp**: 2026-12-15T15:42:31Z
+**User Input**: (none, approval prompt. Continues the request logged under "U4 Design Approval")
+**AI Response**: "Committed and pushed the approved design to u4/materials-design (f261b8b). Wrote u4-materials-and-deadlines-code-generation-plan.md: 15 steps and three questions (how the database tests run, the embedding model download, when code is committed). While planning, found gaps in the approved design and documented them as decisions D10 to D16, updating the business rules (BR-08, BR-17, new BR-46 and BR-47), domain entities, logic model, logical components and component-methods.md (list_documents). These need approval together with the plan. Requirements impact check: no impact on requirements.md or stories.md. Current tests on this Mac: 556 passed, 34 skipped (database tests, no Postgres or Docker here). Approval prompt: Request Changes / Continue to Next Stage (code generation)."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 2 (code generation plan), approval prompt
+
+---
+
+## Construction - U4 Code Generation Plan Approval
+**Timestamp**: 2026-12-15T15:43:44Z
+**User Input**: "Approve, all A"
+**Status**: Approved by Sai (MAT owner): the code generation plan, design decisions D10 to D16, and Questions 1 to 3 answered A (Homebrew Postgres for the database tests, download bge-small once, one pushed commit per finished step)
+**AI Response**: "Starting code generation at step 1. Requirements impact check: no impact."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 2 approved
+
+---
+
+## Construction - U4 Design Decisions During Code Generation (G1 to G8)
+**Timestamp**: 2026-12-15T15:47:06Z
+**User Input**: (none, continues the request logged under "U4 Code Generation Plan Approval")
+**AI Response**: "Working the rules through against the real interfaces before coding showed eight details the approved design leaves open or gets wrong. Updated business-rules.md, logical-components.md and the plan's decision table before writing the code. Requirements impact check: compared with FR-MAT-02, 04, 06, 07, 09, FR-DL-01, 02, 04, 06, US-12 and US-14. No update to requirements.md or stories.md needed."
+**Context**: CONSTRUCTION - U4 code generation, team standing rules 1 and 2
+
+---
+
+## Construction - U4 Test Database Set Up Differently From Question 1
+**Timestamp**: 2026-12-15T15:49:07Z
+**User Input**: (none, continues the request logged under "U4 Code Generation Plan Approval")
+**AI Response**: "Homebrew could not install Postgres: /usr/local/lib/python3.12/site-packages is not writable and the fix needs sudo, which was not run. Used Miniconda, already on the Mac, to put postgresql 16.16 and pgvector in a throwaway folder outside the repository. Nothing was installed system-wide except the Homebrew update itself. This is the app's Postgres version. Baseline: all 592 offline and database tests pass. Requirements impact check: no impact."
+**Context**: CONSTRUCTION - U4 code generation, step 1
+
+---
+
+## Code Generation - U4: Design Decision G10
+**Timestamp**: 2026-12-15T15:59:50Z
+**User Input**: (none, recorded under team standing rule 2)
+**AI Response**: "Recorded G10 in business-rules.md (BR-19, BR-33, BR-34), domain-entities.md (EventAudit) and the code generation plan before writing the code: edited rows are compared again, a pick also removes a conflicting row whose date now agrees, contradicted confirmed rows need attention, audit records hold anchor_source, and the computed-date line leaves out an unclear time."
+**Context**: CONSTRUCTION, U4 Code Generation, steps 7 to 10. Requirements impact check (standing rule 1): no change needed to requirements.md or stories.md; FR-DL-04, FR-DL-07 and US-14 already cover these cases.
+
+---
+
+## Code Generation - U4: Design Decision G11 (U3 router prompt)
+**Timestamp**: 2026-12-15T16:12:55Z
+**User Input**: (none, recorded under team standing rule 2)
+**AI Response**: "Live run of step 12: 12 of 15 checks passed. The prelim-room question (demo step 10) was routed to the catalog on 3 of 3 runs. Recorded G11 before changing two lines of the router prompt. Only development examples and the live routing tests are used to check it, not the frozen final cases."
+**Context**: CONSTRUCTION, U4 Code Generation, step 12. Requirements impact check (standing rule 1): none. US-12 and demo step 10 already expect an answer from the uploaded materials.
+
+---
+
+## Code Generation - U4: Steps 7 to 14 Done, Code Review Requested (Gate 3)
+**Timestamp**: 2026-12-15T16:42:25Z
+**User Input**: (none, approval prompt. Continues the request logged under "U4 Code Generation Plan Approval")
+**AI Response**: "Finished steps 7 to 14 of the code generation plan. 798 offline and database tests and 47 of 47 live tests pass; demo steps 1 to 13 work through app/service.py on real Postgres and models. Answers about documents take 27 to 53 s, over the 30 s soft target. Still open: step 15 (Google Calendar import, by Sai) and a docker compose build by a teammate, because this Mac has no Docker. Decisions G10 and G11 were added; G11 changes the U3 router prompt. Approval prompt: Request Changes / Continue to Next Stage (U5 UI and Evaluation)."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 3 (code review), approval prompt. Final requirements impact check (standing rule 1): FR-MAT-01 to 04, 06 to 09, FR-DL-01, 02, 04, 06, 07, US-11, US-12, US-14, US-15, MS-01 to MS-03 compared with the code. No change to requirements.md or stories.md needed.
+
+---
+
+## Construction - U4 Code Review Approval (Gate 3)
+**Timestamp**: 2026-12-15T16:43:58Z
+**User Input**: "Approve, continue to U5"
+**Status**: Approved by Sai (MAT owner): the U4 Tier 1 code, with decisions G1 to G11
+**AI Response**: "Started to prepare the U5 code generation plan. Stopped by the next message before any U5 file was read or written."
+**Context**: CONSTRUCTION - U4 Tier 1, gate 3 approved
+
+---
+
+## Construction - U5 Is Not Part of Sai's Work
+**Timestamp**: 2026-12-15T16:43:58Z
+**User Input**: "wait im not doing U5, my part is just U4"
+**AI Response**: "Stopped. U5 stays with Elise (UX owner), who can start from the 'For U5' section of the U4 code summary. Updated aidlc-state.md. Still open for U4: the Google Calendar import, a docker compose build by a teammate, and the merge into main. Requirements impact check: no impact."
+**Context**: CONSTRUCTION - U4 Tier 1, after gate 3
+
+---
+
+## Construction - U4 Pull Request Description
+**Timestamp**: 2026-12-15T16:44:15Z
+**User Input**: "Yes, write it"
+**AI Response**: "Wrote the pull request description for u4/materials-design in chat, for Sai to paste. No pull request was opened and nothing was merged. Requirements impact check: no impact."
+**Context**: CONSTRUCTION - U4 Tier 1, after gate 3
+
+---

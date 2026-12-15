@@ -279,11 +279,12 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 | 1 | P3, P1 | MAT (secondary UX) | FR-MAT-01, 02, 03 |
 
 **Acceptance criteria**
-- **Given** an active schedule containing CS 4780, **when** Riley uploads `cs4780-syllabus.pdf` (text-based, 1.2 MB, 6 pages) for CS 4780, **then** it is accepted, and its chunks are stored with course CS 4780, the document name, a heading (for example "Late Policy"), page numbers and stable chunk IDs.
+- **Given** an active schedule containing CS 3780, **when** Riley uploads `cs3780-syllabus.pdf` (text-based, 1.2 MB, 6 pages) for CS 3780, **then** it is accepted, and its chunks are stored with course CS 3780, the document name, a heading (for example "Late Policy"), page numbers and stable chunk IDs.
 - **Given** a section longer than about 500 tokens, **when** it is chunked, **then** it is split, and each chunk keeps its heading and page range.
 - **Given** a page with no detectable heading, **when** it is chunked, **then** its chunks still carry the page number.
 - **Given** a course **not** in the active schedule, **when** Riley tries to upload for it, **then** the upload is refused with a message saying to keep a schedule containing that course first.
 - **Given** a scanned PDF with no extractable text, **when** it is uploaded, **then** it is rejected with "Scanned or image-only PDFs aren't supported".
+- **Given** Riley already uploaded `cs3780-syllabus.pdf` for CS 3780, **when** Riley uploads the same file for CS 3780 again, **then** nothing new is stored and CoursePilot says it is already uploaded. **Given** a changed file instead, **then** it is kept as a new document, and nothing from the earlier one is deleted (U4 design, 2026-12-15).
 
 ---
 
@@ -295,12 +296,12 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 | 1 | P3, P1 | MAT (secondary UX) | FR-MAT-04, 06, 07, 08, 09; FR-RTE-01, 02; FR-UI-01 |
 
 **Acceptance criteria**
-- **Given** `cs4780-syllabus.pdf` with the "Late Policy" section on p. 3 ("Homework may be submitted up to 48 hours late with a 10% penalty per day. You have 5 slip days for the semester."), **when** Riley asks "What's the late policy for CS 4780?", **then** the router returns `ask_course_info`, and the answer says 48 hours, 10% per day and 5 slip days, citing `[C1]`.
-- **Given** the answer, **when** Riley opens `[C1]`, **then** they see `cs4780-syllabus.pdf`, the section "Late Policy", page 3, and the extracted text.
-- **Given** retrieval, **when** it runs, **then** it combines full-text and vector search filtered to CS 4780 (up to 20 results each, fused with reciprocal rank fusion) and passes the top 5 passages to the agent.
+- **Given** `cs3780-syllabus.pdf` with the "Late Policy" section on p. 3 ("Homework may be submitted up to 48 hours late with a 10% penalty per day. You have 5 slip days for the semester."), **when** Riley asks "What's the late policy for CS 3780?", **then** the router returns `ask_course_info`, and the answer says 48 hours, 10% per day and 5 slip days, citing `[C1]`.
+- **Given** the answer, **when** Riley opens `[C1]`, **then** they see `cs3780-syllabus.pdf`, the section "Late Policy", page 3, and the extracted text.
+- **Given** retrieval, **when** it runs, **then** it combines full-text and vector search filtered to CS 3780 (up to 20 results each, fused with reciprocal rank fusion) and passes the top 5 passages to the agent.
 - **Given** the model cites `[C7]`, which was not among this request's retrieved passages, **when** the citation is validated, **then** it fails. The agent retries once, and if it fails again, the answer is shown as **unverified**.
-- **Given** the "Schedule" section on p. 5 says "HW3 … due Friday of Week 6 at 11:59 PM", **when** Riley asks "When is CS 4780 Homework 3 due?", **then** the answer quotes "Friday of Week 6 at 11:59 PM" with a citation and adds the interpretation "Friday, October 2, 2026, 11:59 PM ET". The citation covers the original wording, and the computed date is labeled as an interpretation from the week-one anchor, so it is exempt from the quoted-date check (DEC-24).
-- **Given** Riley asks "What room is the CS 4780 prelim in?" and no passage states a room, **when** the agent answers, **then** it says it couldn't find the prelim room in the uploaded CS 4780 materials. It does not guess.
+- **Given** the "Schedule" section on p. 5 says "HW3 … due Friday of Week 6 at 11:59 PM", **when** Riley asks "When is CS 3780 Homework 3 due?", **then** the answer quotes "Friday of Week 6 at 11:59 PM" with a citation and adds the interpretation "Friday, October 2, 2026, 11:59 PM ET". The citation covers the original wording, and the computed date is labeled as an interpretation from the week-one anchor, so it is exempt from the quoted-date check (DEC-24).
+- **Given** Riley asks "What room is the CS 3780 prelim in?" and no passage states a room, **when** the agent answers, **then** it says it couldn't find the prelim room in the uploaded CS 3780 materials. It does not guess.
 
 **UI checklist**
 - [ ] Citation markers are clickable and open a panel with the document, section, page and text.
@@ -336,7 +337,7 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 | 1 | P3, P1 | MAT (secondary UX) | FR-DL-01, 02, 04, 07; FR-UI-01 |
 
 **Acceptance criteria**
-- **Given** `cs4780-syllabus.pdf`, **when** Riley opens its deadline review, **then** each candidate event shows the assignment, original wording, interpreted date and time, source passage and status. For example:
+- **Given** `cs3780-syllabus.pdf`, **when** Riley opens its deadline review, **then** each candidate event shows the assignment, original wording, interpreted date and time, source passage and status. For example:
 
   | Assignment | Original wording | Interpreted | Status |
   |---|---|---|---|
@@ -345,7 +346,7 @@ Every story's acceptance criteria implicitly include these. A story is not done 
   | Final project | "TBD" | (none) | tbd |
 
 - **Given** the relative dates above, **when** they are resolved, **then** the anchor used is: the per-course override if set, else `TERM_START` if set, else the derived anchor (2026-08-26). Weeks run Monday to Sunday, and Week 1 is the week containing the anchor (DEC-25). Rows resolved from the default anchor are marked for review.
-- **Given** Riley sets a CS 4780 week-one override of 2026-08-31, **when** the table refreshes, **then** HW3 becomes 2026-10-09 23:59 ET and stays `awaiting_review`.
+- **Given** Riley sets a CS 3780 week-one override of 2026-08-31, **when** the table refreshes, **then** HW3 becomes 2026-10-09 23:59 ET and stays `awaiting_review`.
 - **Given** the syllabus and an assignment handout give different HW3 dates, **when** both are extracted, **then** the row's status is `conflict`, and both sources are shown until Riley picks one.
 - **Given** the Final project row is `tbd`, **when** Riley tries to confirm it without a date, **then** confirmation is blocked until a date is entered.
 - **Given** Riley edits HW3's time and confirms it, **when** the change is saved, **then** an audit record stores the timestamp and the before and after values.
@@ -365,7 +366,7 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 
 **Acceptance criteria**
 - **Given** HW3 is `confirmed` and Prelim 1 is still `awaiting_review`, **when** Riley says "Export my confirmed deadlines to my calendar", **then** the router returns `export_calendar`, and the `.ics` file contains **only** HW3.
-- **Given** HW3 (due 23:59), **when** it is exported, **then** it is a timed event in America/New_York with a VTIMEZONE, and its description includes "cs4780-syllabus.pdf, Schedule, p. 5".
+- **Given** HW3 (due 23:59), **when** it is exported, **then** it is a timed event in America/New_York with a VTIMEZONE, and its description includes "cs3780-syllabus.pdf, Schedule, p. 5".
 - **Given** a confirmed date-only deadline (for example Prelim 1 after confirmation), **when** it is exported, **then** it is an **all-day** event. No time is invented.
 - **Given** no confirmed events, **when** export is requested, **then** CoursePilot says there is nothing confirmed to export and produces no file.
 - **Given** a property test generates confirmed and unconfirmed events, **when** they are exported and parsed back with `icalendar`, **then** the confirmed set, times, all-day flags and descriptions round-trip exactly, and unconfirmed events never appear (NFR-TEST-05(e)).
@@ -540,6 +541,7 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 **Acceptance criteria**
 - **Given** `notes.pdf` is actually a ZIP file (wrong signature), **when** it is uploaded, **then** it is rejected because the signature isn't PDF.
 - **Given** a 25 MB PDF, **when** it is uploaded, **then** it is rejected before parsing (limit 20 MB).
+- **Given** a PDF with 101 pages, a PDF whose text gives more than 500 chunks, an encrypted PDF, or a PDF whose text extraction takes more than 30 seconds, **when** it is uploaded, **then** it is rejected with a message without internal details ("This PDF is too long. The limit is 100 pages." or "Couldn't read this PDF.") and nothing is stored (U4 design, 2026-12-15).
 - **Given** a corrupted PDF that makes PyMuPDF raise an error, **when** it is processed, **then** the student sees a generic "Couldn't read this PDF" message with no stack trace or paths, the error is logged with its `trace_id`, and file handles are released.
 - **Given** any rejected upload, **when** it is rejected, **then** no chunks or partial records remain in the database.
 
@@ -651,7 +653,7 @@ Nothing is unmapped.
 
 ## Demo Script (Tier 1, persona P1)
 
-This is the end-to-end demo conversation. It uses only Tier 1 stories, in order. Course codes, tags, meeting days, prerequisites and the week-one anchor were checked against the real FA26 ingestion on 2026-12-13. The schedules in steps 4 and 6 come from the real solver on the same data (2026-12-13). Still to be filled in: the syllabus text, dates and pages in steps 7 to 14, once the demo syllabus is chosen (U4). The request names CS 3700 because the CS 4820 lecture meets on Fridays, so "no Friday classes" and CS 4820 cannot both hold in FA26.
+This is the end-to-end demo conversation. It uses only Tier 1 stories, in order. Course codes, tags, meeting days, prerequisites and the week-one anchor were checked against the real FA26 ingestion on 2026-12-13. The schedules in steps 4 and 6 come from the real solver on the same data (2026-12-13). Steps 7 to 14 use a sample CS 3780 syllabus written for the demo and marked as a sample on every page (team decision, 2026-12-14, U4 design plan Question 1). U4 generates it so that its text, pages and dates match these steps exactly. The request names CS 3700 because the CS 4820 lecture meets on Fridays, so "no Friday classes" and CS 4820 cannot both hold in FA26.
 
 **Setup (P4, before the demo):** US-17 and US-18 are done. Ingestion has run with `COURSE_TERM=FA26`, `SUBJECTS=CS` and `TODAY_OVERRIDE=2026-10-14`, and the app is started with `docker compose up --build`.
 
