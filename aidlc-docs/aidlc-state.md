@@ -4,7 +4,7 @@
 - **Project Name**: CoursePilot
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-24T11:35:03Z
-- **Current Stage**: CONSTRUCTION, direct edits of 2026-12-15 brought back into AI-DLC. Change plan `construction/plans/direct-edits-2026-12-15-change-plan.md` approved 2026-12-16 (Saifei, team to confirm). Design documents updated 2026-12-16. Code plan `construction/plans/direct-edits-code-generation-plan.md` approved 2026-12-16, code generated and code review approved 2026-12-16. Course edits in the kept schedule: design approved 2026-12-16 and written into the design documents; one clarification question open (`construction/plans/course-edits-clarification-questions.md`), then the code plan. U5 Tier 1 is merged into `main` (pull request 2, `f1ad9af`, 2026-12-15). U4 Tier 1 is merged (pull request 1, `68d1866`)
+- **Current Stage**: CONSTRUCTION, Build and Test for Tier 1 waiting for approval. Course edits code review approved by the team 2026-12-16; direct edits and DEC-46 confirmed; U3 Tier 2 code review approved; sidebar fix for narrow windows done 2026-12-16 and pushed to `main`
 
 ## Workspace State
 - **Existing Code**: Yes, since 2026-12-10 (`app/`, `tests/`): U0 to U4, Tier 1, and U3 Tier 2
@@ -34,7 +34,7 @@
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
 - **Last Completed**: U4 Tier 1 code approved (Sai, 2026-12-15) and merged into `main` through pull request 1 (commit `68d1866`, 2026-12-15T17:50:42Z). U0 to U4 are merged into `main`
-- **Next Stage**: code review of the course edits (gate), then a pull request for the uncommitted course edits code, so that a teammate reviews it, as Q9:A and Q1:A planned. The commits already on `main` need a team review after the fact. The `docs/direct-edits` pull request is still to be opened (direct edits plan Q9:A). Build and Test for Tier 1 still waits for approval
+- **Next Stage**: Build and Test for Tier 1 (approval of `construction/build-and-test/build-and-test-summary.md`). Browser check of the sidebar fix at a narrow width. Open from U4: Google Calendar import by hand
 - **Status**: U5 in progress since 2026-12-15 (Elise, UX owner). U4 merged 2026-12-15. Three gates per unit: design, code plan, code review. Every approval is a team decision. Requirement categories are deferred (DEC-28). Questions 7 to 13 and the requirements impact prompts are answered and applied (DEC-29 to DEC-39). The demo script uses checked FA26 data, including the exact schedules.
 
 ## Remaining Tier 1 Work
@@ -51,12 +51,13 @@ The next session starts at the first unchecked item. Final deadline: December 16
 - [x] **Direct edits of 2026-12-15** (commits `c52a05c`, `e43de91`, `9da5887` on `main`, no pull request): change plan approved 2026-12-16, design documents updated 2026-12-16 (DEC-40 to DEC-49)
 - [x] Direct edits code plan: approved 2026-12-16 (with the wider sidebar, Q11:A), code generated 2026-12-16
 - [x] Direct edits code review: approved 2026-12-16 (Saifei)
-- [ ] Team review of the direct edits and the course edits design. **Deviation:** the direct edits code and the course edits design were committed straight to `main` and pushed (`1a2b608`, `6b1e256`, 2026-12-15 23:14 and 23:24 ET), not through the `docs/direct-edits` pull request of change plan Q9:A and course edits code plan Q1:A. No teammate has reviewed them yet
+- [x] Team review of the direct edits and the course edits design. Done 2026-12-16: the team reviewed `1a2b608`, `6b1e256` and `79e9575` directly on `main`; the `docs/direct-edits` pull request is no longer needed. **Deviation (kept on record):** the direct edits code and the course edits design were committed straight to `main` and pushed (`1a2b608`, `6b1e256`, 2026-12-15 23:14 and 23:24 ET), not through the `docs/direct-edits` pull request of change plan Q9:A and course edits code plan Q1:A. The course edits code followed the same way (`79e9575`, 2026-12-15 23:49 ET, pushed). No teammate has reviewed them yet
 - [x] Course edits: design approved 2026-12-16, documents updated (DEC-50 to DEC-52, FR-SEL-04, US-26, BR-30 to BR-34)
 - [x] Course edits: clarification Question 1 answered A (BR-35)
 - [x] Course edits: code plan approved 2026-12-16 (Q1:A), code generated 2026-12-16
-- [ ] Course edits: code review (gate). Arjun reviews the use of the checker
-- [ ] Team confirms the direct edits answers (Q1 to Q10) in the `docs/direct-edits` pull request. Elise confirms DEC-46
+- [x] Course edits: code review (gate). Approved by the team 2026-12-16, including the use of the checker and G1 to G7
+- [x] Team confirms the direct edits answers (Q1 to Q10) and DEC-46. Done 2026-12-16, directly on `main` (no pull request)
+- [x] Sidebar in narrow windows (DEC-40, DEC-49, FR-UI-01): fixed 2026-12-16, 940 tests pass. Browser check at a narrow width still to do
 - [ ] Build and Test: run for Tier 1 on 2026-12-15, waiting for approval. See `construction/build-and-test/build-and-test-summary.md`
 - [x] Decide on Tier 2 for U1 to U3. Mark what stays unbuilt as deferred in `requirements.md` and `stories.md`. Done 2026-12-16 (DEC-48)
 
@@ -99,10 +100,10 @@ Each coding-agent session reads this table first. Updates follow the one-at-a-ti
 | U2 Eligibility and Solver | DATA | Tier 1 | Yes (approved) | — | Skip | Approved | Complete. The real solver is connected |
 | U2 Eligibility and Solver | DATA | Tier 2 | Update | — | Skip | Yes | On hold until all Tier 1 work and Build and Test are done. Requirement categories deferred (DEC-28) |
 | U3 Planner, Router, Memory | PLAN | Tier 1 and refinement | Yes (approved) | — | Yes (approved, light) | Approved | Complete. Runs on the real solver and FA26 data, 29 of 29 live tests pass |
-| U3 Planner, Router, Memory | PLAN | Tier 2 (+3) | Update (approved 2026-12-13 with the code plan) | — | Light (approved) | Generated 2026-12-13 | Awaiting code review. Started early at Saifei's request. Summarizer, US-07 offer, US-05 planner side, evaluation runner and both suites built; 590 tests pass. Live tests and the evaluation run need Ollama. Workload ranking waits for U1 and U2 Tier 2. Cases need team review |
+| U3 Planner, Router, Memory | PLAN | Tier 2 (+3) | Update (approved 2026-12-13 with the code plan) | — | Light (approved) | Approved 2026-12-16 | Complete (code review approved by the team 2026-12-16). Started early at Saifei's request. Summarizer, US-07 offer, US-05 planner side, evaluation runner and both suites built; 590 tests pass. Live tests and the evaluation run need Ollama. Workload ranking waits for U1 and U2 Tier 2. Cases need team review |
 | U4 Materials and Deadlines | MAT | Tier 1 | Yes (approved 2026-12-15) | — | Yes (approved 2026-12-15) | Approved 2026-12-15 | Gate 2 (code plan): `construction/plans/u4-materials-and-deadlines-code-generation-plan.md`, approved 2026-12-15 with D10 to D16. Code generated 2026-12-15 (G1 to G11), code review approved 2026-12-15, merged into `main` 2026-12-15 (pull request 1, `68d1866`): `construction/u4-materials-and-deadlines/code/summary.md`. Container check done 2026-12-15. Open: Google Calendar import by hand. Plan: `construction/plans/u4-materials-and-deadlines-design-plan.md`. Adds migration 0401 (`anchor_overrides`, `documents.deadlines_extracted_at`). Requirements changes 1 and 2 (upload limits, re-uploads) approved and applied |
 | U4 Materials and Deadlines | MAT | Tier 2 | Update | — | Update | Yes | Not started |
 | U5 UI and Evaluation | UX | Tier 1 | Skip | — | Skip | Approved 2026-12-15 | Started 2026-12-15 on `u5/ui`. Plan: `construction/plans/u5-ui-and-evaluation-code-generation-plan.md`, questions answered 2026-12-15 (all A), 11 steps, approved 2026-12-15 (gate 2). Code generated and code review approved 2026-12-15 (gate 3), not yet merged: `construction/u5-ui-and-evaluation/code/summary.md` |
-| U5 UI and Evaluation | UX | Tier 2 | Minimal (evaluation harness) | — | Skip | Yes | Questions asked 2026-12-15: `construction/plans/u5-tier2-code-generation-plan.md`. The trace viewer was built as a direct edit (DEC-46); the other suites and FR-EVAL-04 are deferred (DEC-48). Elise to confirm |
+| U5 UI and Evaluation | UX | Tier 2 | Minimal (evaluation harness) | — | Skip | Yes | Questions asked 2026-12-15: `construction/plans/u5-tier2-code-generation-plan.md`. The trace viewer was built as a direct edit (DEC-46); the other suites and FR-EVAL-04 are deferred (DEC-48). DEC-46 confirmed by the team 2026-12-16 |
 | Direct edits (U4, U5, accounts) | Saifei | 2026-12-15 | Recorded 2026-12-16 (U4 functional design, application design) | — | Skip | Done as direct edits; fixes in the code plan | Change plan approved 2026-12-16. Code plan, code and code review approved 2026-12-16 |
-| Course edits (kept schedule) | Saifei (PLAN, checker from DATA) | Change | Design plan written 2026-12-16 | — | Skip | Not started | Design, code plan and code done 2026-12-16; waiting for code review |
+| Course edits (kept schedule) | Saifei (PLAN, checker from DATA) | Change | Approved 2026-12-16 | — | Skip | Approved 2026-12-16 | Complete. On `main` as `79e9575`, reviewed by the team directly |

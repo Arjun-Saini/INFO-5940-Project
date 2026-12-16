@@ -1146,3 +1146,27 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - course edits, code review gate still open. New defect against DEC-40 and DEC-49, waiting for a decision
 
 ---
+## Session Resumed
+**Timestamp**: 2026-12-16T15:00:00Z
+**User Input**: "Continue with AIDLC"
+**AI Response**: "Read aidlc-state.md and audit.md. Found that the course edits code, recorded as uncommitted, was committed straight to main and pushed as 79e9575 ('U2 schedule changes', 2026-12-15 23:49 ET), not through the pull request of course edits code plan Q1:A. Recorded this in aidlc-state.md as part of the existing deviation. Ran the tests: 937 passed, 47 skipped. Presented the two open items: the course edits code review gate and the narrow-window sidebar defect (DEC-40, DEC-49)."
+**Context**: CONSTRUCTION - course edits, code review gate still open. Requirements impact check (standing rule 1): none, only aidlc-state.md changed
+
+---
+## Course Edits Code Review Approval
+**Timestamp**: 2026-12-16T18:36:27Z
+**User Input**: "Approve & Continue: the team has reviewed and approves the course edits code (gate 3), including the use of the checker, decisions G1 to G7, and the commits already on main (1a2b608, 6b1e256, 79e9575) that skipped the planned pull request. Record in audit.md that the team reviewed these commits directly instead of through the docs/direct-edits pull request, which is no longer needed, and keep the deviation note. The team also approves the U3 Tier 2 code and confirms DEC-46.
+
+Fix the sidebar bug now: let the sidebar collapse below about 770 px. Update DEC-40, DEC-49 and the affected design documents first, then the code and a test, and run the tests. Then commit and push to main."
+**Status**: Approved by the team: course edits code review (gate 3), including the use of the checker (Arjun's review item) and decisions G1 to G7. U3 Tier 2 code review approved. DEC-46 confirmed.
+**AI Response**: "Recorded the approvals. The team reviewed commits 1a2b608, 6b1e256 and 79e9575 directly on main instead of through the docs/direct-edits pull request; that pull request is no longer needed (supersedes change plan Q9:A and course edits code plan Q1:A for delivery). The deviation note stays in aidlc-state.md. Started the sidebar fix: design documents first (DEC-40, DEC-49, FR-UI-01, components.md, U5 code summary, direct edits code plan), then code, test, test run, commit and push to main."
+**Context**: CONSTRUCTION - course edits gate 3 approved; U3 Tier 2 gate 3 approved; delivery deviation reviewed. Requirements impact check (standing rule 1): the sidebar fix changes DEC-40, DEC-49 and FR-UI-01 in requirements.md; the team asked for this change directly, so no further prompt. stories.md: no impact (line 754 refers to the sidebar's menus, which are unchanged)
+
+---
+## Sidebar Fix for Narrow Windows
+**Timestamp**: 2026-12-16T18:50:00Z
+**User Input**: (none, continuing the team's instruction of 2026-12-16T18:36:27Z)
+**AI Response**: "Design documents first: DEC-40, DEC-49 and FR-UI-01 in requirements.md, UI-4 in components.md, the U5 code summary, and steps 10 to 13 added to construction/plans/direct-edits-code-generation-plan.md. Then code: in app/ui/theme.css the keep-in-place rules and the hidden collapse button apply only at 768 px or more (Streamlit's md breakpoint); below that the header shows only Streamlit's expand button. app/ui/chat.py uses initial_sidebar_state='auto', so the sidebar starts collapsed in narrow windows. New test tests/ui/test_sidebar_css.py. 940 passed, 47 skipped; ruff check and format clean. Browser check not done: Docker was not running. Updated aidlc-state.md: course edits, U3 Tier 2 and the direct edits are approved; next is Build and Test."
+**Context**: CONSTRUCTION - sidebar fix (DEC-40, DEC-49). Requirements impact check (standing rule 1): requirements.md changed (DEC-40, DEC-49, FR-UI-01) as the team asked; stories.md no impact
+
+---

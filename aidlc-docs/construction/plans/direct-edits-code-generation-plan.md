@@ -49,6 +49,15 @@ B) A page that says "This page is for developers. Set DEVELOPER_MODE=true in .en
 - [x] 8. **Checks.** Run the full test suite, `ruff check`, `ruff format --check` and `mypy`. Check in a browser with developer mode on and off.
 - [x] 9. **Records.** Update the U5 code summary (verification, and remove the open items this plan fixes) and `component-methods.md` (remove "code plan pending"). Add the code generation and its review to `audit.md`. Update `aidlc-state.md`. Do the standing rule 1 check.
 
+## Follow-up: sidebar in narrow windows (team, 2026-12-16)
+
+Defect found 2026-12-16 in the running app: in a window narrower than about 770 px, Streamlit lays the sidebar over the page, and DEC-49's CSS kept it open, so it covered the content and blocked clicks. The team asked for the sidebar to collapse there (DEC-40, DEC-49 and FR-UI-01 updated first).
+
+- [x] 10. **CSS.** In `app/ui/theme.css`, the rules that keep the sidebar in place and hide its header and collapse button apply only in `@media (min-width: 768px)` (Streamlit's breakpoint, `md`). Below that (`max-width: 767.98px`), Streamlit's header shows only the expand button (`stExpandSidebarButton`); the rest of the toolbar stays hidden.
+- [x] 11. **Start state.** `initial_sidebar_state="auto"` in `app/ui/chat.py`: Streamlit then starts the sidebar collapsed in narrow windows and open in wide ones, where the CSS keeps it open anyway.
+- [x] 12. **Test.** `tests/ui/test_sidebar_css.py` checks that the keep-in-place rules sit only inside the wide media query, that the narrow query shows the expand button, and that the page config uses `auto`.
+- [x] 13. **Checks and records.** Full test suite and `ruff`; browser check at a narrow and a wide width if the app can be run; U5 code summary, `audit.md`, `aidlc-state.md`. Done 2026-12-16: 940 passed, 47 skipped; `ruff check` and `ruff format --check` clean. **Browser check not done** (Docker was not running); still to check at about 570 px and 1024 px.
+
 ## Decisions made during code generation
 
 | ID | Decision | Why | Documents |

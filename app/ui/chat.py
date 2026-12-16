@@ -100,7 +100,7 @@ def traces_page() -> None:
 
 st.set_page_config(
     page_title="CoursePilot", page_icon=":material/explore:", layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",  # collapsed below 768 px (DEC-49)
 )  # fmt: skip
 PLAN = st.Page(
     lambda: guarded(chat_page),
