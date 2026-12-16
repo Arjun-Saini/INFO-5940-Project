@@ -82,3 +82,12 @@ def test_the_theme_can_be_chosen_before_signing_in(storage):
     click(page, "theme-dark")
     assert page.session_state["cp-theme"] == "Academic Dark"
     assert "store" not in page.session_state
+
+
+def test_both_sign_up_forms_say_not_to_use_a_netid(storage):  # FR-ACC-01, NFR-SEC-16
+    from app.ui.account import NO_NETID
+
+    page = fresh()
+    assert NO_NETID in [c.value for c in page.caption]
+    page = click(fresh(), "signin-guest")
+    assert NO_NETID in [c.value for c in page.caption]  # the guest's "keep my work" form

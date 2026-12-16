@@ -35,7 +35,16 @@ Every function creates a `Trace`, runs inside `errors.top_level(trace)`, validat
 | `update_event(session_id, event_id: str, edit: EventEdit)` | `require_event`, plus the edited date, time or status | `CandidateEvent` | Edit, resolve a conflict, fill a TBD date, or confirm. Writes an `EventAudit` (FR-DL-07) |
 | `set_anchor_override(session_id, course_id: str, anchor: date)` | `require_active_course` | `list[ReviewRow]` (U4 design, 2026-12-14) | Per-course week-one override. Re-resolves the course's events |
 | `export_calendar(session_id)` | | `IcsFile(filename, content: bytes) \| NothingToExport` | Download button, through `export_ics` |
-| `list_traces(filters: TraceFilter)` / `get_trace(trace_id: str)` | | `list[TraceSummary]` / `Trace` | Trace viewer (Tier 2) |
+| `sign_up(username, password, confirm, session_id: str \| None = None)` (direct edits plan, 2026-12-16) | FR-ACC-01 rules | `Account(username, session_id)` | Makes an account. With a guest's `session_id`, the account takes over that session, unless another account owns it (FR-ACC-03) |
+| `sign_in(username, password)` (direct edits plan, 2026-12-16) | | `Account` | One message for every failure, and the lockout (FR-ACC-02) |
+| `conversation(session_id)` (direct edits plan, 2026-12-16) | | `list[tuple[str, str]]` | The stored turns, to show the chat again after sign-in (FR-ACC-04) |
+| `week_ahead(session_id, today: date \| None = None)` (direct edits plan, 2026-12-16) | | `WeekLoad` | The next 7 days for the active courses (FR-DL-09) |
+| `add_deadline(session_id, course_id, name, when: datetime \| date, note="")` (direct edits plan, 2026-12-16) | `require_active_course`, name ≤ 100, note ≤ 300 | `ReviewRow` | A confirmed, student-added deadline, audited (FR-DL-08) |
+| `own_deadlines(session_id)` (direct edits plan, 2026-12-16) | | `list[ReviewRow]` | The student's added deadlines for the active courses |
+| `remove_deadline(session_id, event_id, reason="")` / `restore_deadline(session_id, event_id)` (direct edits plan, 2026-12-16) | `require_event`, reason ≤ 300 | `None` | Soft delete with the reason, and restore. Both audited, and conflicts worked out again (FR-DL-07, 08) |
+| `removed_deadlines(session_id)` (direct edits plan, 2026-12-16) | | `list[CandidateEvent]` | The removed deadlines, for restoring |
+| `developer_mode()` (direct edits plan, 2026-12-16) | | `bool` | `DEVELOPER_MODE` from the settings. Replaces `can_see_all_traces` (DEC-46) |
+| `list_traces(session_id, *, page_loads=False)` / `trace_stats(shown)` (direct edits plan, 2026-12-16) | refuses unless `developer_mode()` | `list[TraceDetail]` / `TraceStats` | Trace viewer. Returns every session's recent traces in developer mode, and refuses with "This page isn't available." otherwise, reading nothing (DEC-46, NFR-SEC-08). Until 2026-12-16 it took `all_sessions` and showed students their own traces |
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Stage**: INCEPTION - Requirements Analysis
 **Depth**: Comprehensive
-**Date**: 2026-11-24
+**Date**: 2026-11-24. **Updated**: 2026-12-16, direct edits change plan (`construction/plans/direct-edits-2026-12-15-change-plan.md`, DEC-40 to DEC-49)
 **Sources**: `vision.md`, `technical-environment.md` and `README.md` (as of commit `da6c501`), `requirement-verification-questions.md` (Q1–Q14), `requirement-clarification-questions.md` (C1–C4), `requirement-direction-change-questions.md` (D1–D5), and the requirements review of 2026-11-24
 
 ---
@@ -66,6 +66,16 @@ This table lists the decisions behind these requirements. "Superseded" marks an 
 | DEC-37 | Twins with different prerequisite text | A course with no prerequisites listed whose cross-listed twin has prerequisite text gives `needs_confirmation`, with the twin's text as the reason, never `met`. Only twins in the ingested subjects can be seen, so a course whose twin is in another subject still gives `met` | Impact Q11:A, 2026-12-13 |
 | DEC-38 | Topic pre-selection by level | The panel pre-selects only trusted-tag courses at levels 1000 to 4000, as in DEC-27. Higher-level courses are listed, unselected, and the student can select them | Impact Q12:A, 2026-12-13 |
 | DEC-39 | Completing a cross-listed twin | If a rule asks for a course and the student completed its cross-listed twin, that part of the rule gives `needs_confirmation`, and the reason names both courses. It is never `met` and never `unmet` | Impact Q13:A, 2026-12-13 |
+| DEC-40 | UI layout | A sidebar on the left (Plan, Deadlines, Completed, Syllabi, account, themes at the bottom). **Since 2026-12-16 (Q11:A)** it is about 220 px wide, with each item's name beside its icon on one row, and the CoursePilot name beside the logo, the plan beside an assistant column, a calendar with a tab per schedule and a four-step start guide. Made as a direct edit on 2026-12-15 and recorded afterwards | Direct edits plan, 2026-12-16, Q1:A, Q11:A |
+| DEC-41 | Themes | Three color themes: Apple studio, Warm bento and Academic dark (FR-UI-05) | Direct edits plan, 2026-12-16, Q1:A |
+| DEC-42 | Accounts | Local accounts with a username and password, and a guest mode (FR-ACC-01 to 04). Moved into scope from §8. Still one laptop, with no multi-user server. SECURITY-08 and SECURITY-12 are adapted for local use (NFR-SEC-08, NFR-SEC-12) | Direct edits plan, 2026-12-16, Q2:A, Q4:A, Q5:A |
+| DEC-43 | Week-ahead alerts | Every page warns about a heavy week or an exam week in the next 7 days (dated deadlines, confirmed or not, except removed ones) and suggests an order to work in (FR-DL-09). The rules are in the U4 business rules | Direct edits plan, 2026-12-16, Q8:A |
+| DEC-44 | Exact source passage | The review table shows the lines of the passage that hold the date wording, with the wording in bold, and the whole passage on request (FR-DL-04) | Direct edits plan, 2026-12-16, Q1:A |
+| DEC-45 | Student-added and removed deadlines | A student can add a deadline, remove one with a reason, and restore it (FR-DL-08). A restored syllabus deadline goes back to review. An added deadline is confirmed at once, has no source passage and never takes part in a conflict. Export describes it as added by the student (FR-DL-06) | Direct edits plan, 2026-12-16, Q6:A |
+| DEC-46 | Trace viewer for developers only | The trace viewer (FR-TRC-02) appears only when `DEVELOPER_MODE=true` in `.env`, and then shows every session. Otherwise the server refuses it. Its stats (requests, errors, median and p95 latency, tokens per request, tool errors) are part of the viewer, not a separate dashboard | Direct edits plan, 2026-12-16, Q3:A, Q4:A, Q10:A |
+| DEC-47 | Demo syllabi | Six made-up syllabi for five courses, owned by the team (NFR-PRIV-03), are test and demo data in `tests/fixtures/materials/demo/` | Direct edits plan, 2026-12-16, Q1:A |
+| DEC-48 | Deferred past December 16 | Not built, so deferred, and listed in the README as future work: FR-ING-05 and FR-PLN-04 (workload signal, "nothing too heavy"), FR-MAT-05 (query rewriting), the `TODAY_OVERRIDE` part of FR-DL-03, FR-DL-05 ("What's due this week?" in chat), the six evaluation suites not built (FR-EVAL-02, in part) and FR-EVAL-04. Requirement categories were deferred earlier (DEC-28) | Direct edits plan, 2026-12-16, Q7:A |
+| DEC-49 | Sidebar always visible | The rail cannot be collapsed and also shows on the sign-in screen, so the pages are always reachable | Direct edits plan, 2026-12-16, Q1:A |
 
 ---
 
@@ -95,12 +105,13 @@ Every portability lever is configuration, not code or curated data.
 | `OLLAMA_HOST`, `AGENT_MODEL`, `ROUTER_MODEL`, `OLLAMA_NUM_CTX` | Model runtime | In technical-environment.md |
 | `COURSE_TERM`, `SUBJECTS` | What ingestion pulls | In technical-environment.md |
 | `REQUIREMENTS_DOC` | Official requirements document to extract categories from | In technical-environment.md |
-| `TODAY_OVERRIDE` | Reference date for relative questions | In technical-environment.md |
+| `TODAY_OVERRIDE` | Reference date for relative questions | In technical-environment.md. **Deferred (DEC-48)**: not read by the app |
 | `POSTGRES_PASSWORD`, `DATABASE_URL` | Local database password (placeholder `change-me` in `.env.example`). Compose builds the connection string from it | In technical-environment.md (NFR-SEC-09) |
 | `TOPIC_TAGS` | Fixed topic vocabulary (DEC-12). Default: `ml,ai,systems,theory,security,graphics,hci,pl,data` | In technical-environment.md |
 | `TERM_START` | Optional override for the derived week-one anchor (DEC-06) | In technical-environment.md |
 | `DERIVE_CONFIDENCE_THRESHOLD` | Minimum model score for a derived item (DEC-13). Default: `0.8` | In technical-environment.md |
 | `DEFAULT_CREDIT_RANGE` | Credit range used when the student gives none (DEC-21). Default: `12-18` | In technical-environment.md |
+| `DEVELOPER_MODE` | Shows the trace viewer, for every session (DEC-46). Default: `false` | In `.env.example` (DEC-46) |
 
 ---
 
@@ -116,7 +127,7 @@ Each requirement has an ID for traceability. **MUST** marks MVP scope, and **SHO
 | FR-ING-02 | For each course, ingestion MUST capture the course ID, cross-listings, title, description, credits, enrollment components (lecture, discussion, lab and so on), sections, meeting days and times, section start and end dates, and prerequisite text, joined with any corequisite text the source lists in a separate field (DEC-29). It MUST also capture the catalog's enrollment note (DEC-34) and forbidden overlaps (DEC-35). A field the source does not return MUST be stored as missing, never filled by hand. **Prerequisite status MUST distinguish three cases (DEC-19):** (a) **none**: the source returned the prerequisite field and the joined text is empty after normalizing whitespace, or its whole text matches an entry in the `NO_PREREQ_PATTERNS` constant (for example "none" or "no prerequisites"). The course has no prerequisites, and no model call is made. (b) **text**: the joined text is non-empty and is not a "none" match. The text goes to derivation (FR-ING-03) and the trust gate (FR-ING-07). (c) **missing**: the source did not return the field at all. A "none" match is decided by Python alone, and text containing any course code is never a "none" match. |
 | FR-ING-03 | The agent model MUST convert each course's prerequisite text into a rule tree using the grammar `course`, `course_or_equiv`, `and`, `or`, with a model confidence score. "X or equivalent" MUST become a `course_or_equiv` branch. |
 | FR-ING-04 | The agent model MUST assign topic tags to each course from its name and description, with a confidence score and a one-line justification. It may only use tags from the `TOPIC_TAGS` vocabulary, and the vocabulary MUST be enforced by a Pydantic enum built from configuration. |
-| FR-ING-05 | Ingestion MUST derive a workload signal for each course from credits, components (for example, labs or projects) and model-extracted workload cues in the description (for example, "project-intensive" or "weekly problem sets"). Each signal MUST store its contributing cues for display. |
+| FR-ING-05 | **Deferred (DEC-48).** Ingestion MUST derive a workload signal for each course from credits, components (for example, labs or projects) and model-extracted workload cues in the description (for example, "project-intensive" or "weekly problem sets"). Each signal MUST store its contributing cues for display. |
 | FR-ING-06 | **Deferred (DEC-28).** Ingestion MUST extract requirement categories from `REQUIREMENTS_DOC`. The category rule format MUST express explicit course lists, subject and course-number ranges with exclusions (for example, "any CS 4000+ except CS 4999"), and course-count or credit thresholds. CS core and CS electives MUST be extracted and evaluated correctly. Any other category, or any rule the format cannot express, MUST be stored as uncertain and shown as `needs_confirmation`, never counted as satisfied. |
 | FR-ING-07 | **Trust gate (DEC-13).** The gate applies to every derived requirement category and to every prerequisite rule in status (b) **text** from FR-ING-02. Status (a) **none** and status (c) **missing** are decided without the model, so they never reach the gate. A derived prerequisite rule or requirement category is *trusted* only if all of these hold: (a) every course code in the source text appears in the derived rule, with codes compared exactly as written (DEC-36); (b) every course in the rule appears in the source text; (c) the source text contains no wording the grammar can't express (at least "permission of instructor", "corequisite", "concurrent enrollment", "recommended", and "equivalent" without a matching `course_or_equiv` branch); (d) the model score is at least `DERIVE_CONFIDENCE_THRESHOLD`; (e) the output passes Pydantic validation; and (f) for prerequisite rules, the and/or structure that Python parses from the source text, without the model, matches the derived rule (DEC-26). Text whose structure is ambiguous, such as "A or B and C", or that Python cannot parse fails (f). Anything else MUST be stored as *uncertain*. The list of unexpressible phrases MUST be one module-level constant so it can be extended. |
 | FR-ING-08 | `check_prereqs` MUST map prerequisite status as follows. **None** (FR-ING-02a) returns `met` for every student, with the reason "no prerequisites listed" and the source text, if any. The exception is a course whose cross-listed twin in the ingested catalog has prerequisite text: it returns `needs_confirmation` for every student, with the twin's text as the reason (DEC-37). **Trusted** rule trees are evaluated with three-valued logic (FR-ELG-01). An **uncertain** rule (it failed the trust gate) returns `needs_confirmation` for every student, never `met` and never `unmet`, and the reason names the failed check. **Missing** (FR-ING-02c) returns `needs_confirmation` for every student, with the reason "prerequisite data not provided by the catalog". |
@@ -134,7 +145,7 @@ Each requirement has an ID for traceability. **MUST** marks MVP scope, and **SHO
 | FR-PLN-01 | The planner agent MUST turn a student request into **hard constraints** (for example, "no Friday classes", "2 ML electives", explicit exclusions, explicit inclusions such as "I also want to take CS 4820", credit range) and **soft preferences** (for example, "prefer Fridays free", "nothing too heavy"). If the student gives no credit range, the planner MUST use `DEFAULT_CREDIT_RANGE` (default 12–18) as a hard constraint (DEC-21). |
 | FR-PLN-02 | Before solving, the UI MUST show this interpretation in an editable **interpretation panel**: each constraint and preference with its type (hard or soft); the credit range, labeled "default" when it came from `DEFAULT_CREDIT_RANGE`, and editable; the credit target; and, for each topic constraint, the list of courses that will count. After solving, the panel MUST label every course the solver added to fill the credit range as **solver-chosen**. The student MUST be able to **pin** a solver-chosen course, which turns it into an explicit inclusion, or **exclude** it, which turns it into an explicit exclusion, and then re-solve (DEC-22). |
 | FR-PLN-03 | For a topic constraint ("N ML electives"), the planner MUST map the student's phrase ("ML", "machine learning", "AI") onto the `TOPIC_TAGS` vocabulary. The panel lists the matching courses. The student can add or remove courses, and the solver enforces "N courses from the confirmed set". |
-| FR-PLN-04 | "Nothing too heavy" MUST be interpreted as a lower soft credit target plus a soft penalty on courses with a high workload signal. Both MUST be shown in the panel and be editable. The penalty weight MUST be configurable, and its default is tuned on development examples. |
+| FR-PLN-04 | **Deferred (DEC-48).** "Nothing too heavy" MUST be interpreted as a lower soft credit target plus a soft penalty on courses with a high workload signal. Both MUST be shown in the panel and be editable. The penalty weight MUST be configurable, and its default is tuned on development examples. |
 | FR-PLN-05 | The planner MUST use `search_courses` (query, term, optional level, day and credit filters, returning up to 10 courses with IDs, descriptions and sections), `check_prereqs`, `check_requirements` and `solve_schedule`. Tool arguments are validated as described in FR-AGT. |
 | FR-PLN-06 | The planner MUST return up to 3 distinct schedules (DEC-08). Each schedule shows a weekly view, the preferences it meets, its total credits and workload, its outstanding conditions (FR-ELG-05), and its requirement progress. |
 | FR-PLN-07 | Completed courses MUST be entered through a sidebar multiselect listing every ingested course plus every course referenced by derived prerequisite rules or requirement categories. A free-text field accepts other courses (DEC-07). Free-text courses are stored and shown, but act only as reported equivalents and can produce only `needs_confirmation`. |
@@ -179,7 +190,7 @@ Each requirement has an ID for traceability. **MUST** marks MVP scope, and **SHO
 | FR-MAT-02 | Ingestion of uploads MUST extract text with page numbers (PyMuPDF) and detect sections from headings and common syllabus labels ("Grading", "Late Policy"). It MUST split long sections into chunks of about 500 tokens. Each chunk MUST keep its course, document, heading, page or page range, and a stable ID. If heading detection fails, the page reference MUST still be kept. |
 | FR-MAT-03 | A PDF with no extractable text MUST be rejected with a message that scanned or image-only PDFs are not supported. |
 | FR-MAT-04 | `search_materials` MUST run hybrid retrieval: Postgres full-text search plus pgvector similarity (bge-small), with course and document filters, up to 20 results from each method, reciprocal rank fusion, and the top 5 passages sent to the agent. These numbers are starting settings, tuned on development examples and then frozen. |
-| FR-MAT-05 | **Query rewriting** (router model) MUST resolve references from context ("when is it due?" becomes "CS 4780 Homework 3 due date"), expand vocabulary while keeping the original words, course codes and assignment IDs, and output search queries, course filters and an optional date range. If the reference is ambiguous (two assignments, for example), the agent MUST ask. Rewriting MUST be switchable on and off for evaluation. |
+| FR-MAT-05 | **Deferred (DEC-48).** **Query rewriting** (router model) MUST resolve references from context ("when is it due?" becomes "CS 4780 Homework 3 due date"), expand vocabulary while keeping the original words, course codes and assignment IDs, and output search queries, course filters and an optional date range. If the reference is ambiguous (two assignments, for example), the agent MUST ask. Rewriting MUST be switchable on and off for evaluation. |
 | FR-MAT-06 | The materials agent MUST receive passages labeled `[C1]`, `[C2]` and so on, and attach each factual claim to its supporting passage. |
 | FR-MAT-07 | **Citation validity.** Before display, every cited ID MUST belong to evidence retrieved for the current request. A quoted date or number MUST appear in the cited passage, allowing for equivalent formats ("December 5" and "Dec 5"). **Relative dates (DEC-24):** the citation covers the **original wording** ("Friday of Week 6"), which MUST appear in the passage. A date computed from it ("Friday, October 2, 2026") MUST be visibly labeled as an interpretation from the week-one anchor, not as cited text, and is exempt from the quoted-date check. If this fails, the agent may retry once. If it fails again, the answer MUST be reported as unverified. |
 | FR-MAT-08 | Opening a citation MUST show the document, section, page and extracted text. |
@@ -189,13 +200,15 @@ Each requirement has an ID for traceability. **MUST** marks MVP scope, and **SHO
 
 | ID | Requirement |
 |---|---|
-| FR-DL-01 | `extract_deadlines` MUST produce candidate events from a document. Each event has the original date wording, the interpreted date and time if one can be determined, the source passage, and a status (`awaiting_review`, `confirmed`, `conflict`, `tbd`). |
+| FR-DL-01 | `extract_deadlines` MUST produce candidate events from a document. Each event has the original date wording, the interpreted date and time if one can be determined, the source passage, and a status (`awaiting_review`, `confirmed`, `conflict`, `tbd`, `removed`). `removed` is set only by the student (FR-DL-08). |
 | FR-DL-02 | Relative dates ("Friday of Week 6") MUST be resolved against the course's week-one anchor: the student's per-course override, else `TERM_START`, else the derived anchor (DEC-06). **Week numbering (DEC-25):** weeks run Monday to Sunday, and Week 1 is the week that contains the anchor date. Every date resolved from the default anchor MUST be marked for review. |
-| FR-DL-03 | "Today" for relative questions ("this week", "next Friday") MUST be `TODAY_OVERRIDE` when it is set, and otherwise the current date in America/New_York (DEC-11). "This week" MUST be the Monday–Sunday week that contains today (DEC-25). |
-| FR-DL-04 | The **review table** MUST show each event's assignment, original wording, interpreted date and time, source passage and status. The student MUST be able to edit dates and times, fill in TBD items, resolve conflicts between documents, and confirm events. A TBD item MUST stay unresolved until the student supplies a date. |
-| FR-DL-05 | "What's due this week?" MUST collect **confirmed** events for the active schedule's courses in the requested date range. It MAY search materials for missing information, and any newly found dates MUST be labeled as awaiting review. |
-| FR-DL-06 | `export_ics` MUST generate an `.ics` file with `icalendar` containing **only confirmed events**. Each event includes its source (document, section, page) in the description. All times are in America/New_York (with VTIMEZONE). Deadlines with a stated time become timed events, and date-only deadlines become all-day events (DEC-09). |
+| FR-DL-03 | **`TODAY_OVERRIDE` deferred (DEC-48).** The America/New_York default is built. "Today" for relative questions ("this week", "next Friday") MUST be `TODAY_OVERRIDE` when it is set, and otherwise the current date in America/New_York (DEC-11). "This week" MUST be the Monday–Sunday week that contains today (DEC-25). |
+| FR-DL-04 | The **review table** MUST show each event's assignment, original wording, interpreted date and time, source passage and status. The student MUST be able to edit dates and times, fill in TBD items, resolve conflicts between documents, and confirm events. A TBD item MUST stay unresolved until the student supplies a date. The source passage MUST show the lines that hold the original wording, with the wording marked, and the whole passage on request (DEC-44). |
+| FR-DL-05 | **Deferred (DEC-48).** "What's due this week?" MUST collect **confirmed** events for the active schedule's courses in the requested date range. It MAY search materials for missing information, and any newly found dates MUST be labeled as awaiting review. |
+| FR-DL-06 | `export_ics` MUST generate an `.ics` file with `icalendar` containing **only confirmed events**. Each event includes its source (document, section, page) in the description. A student-added event has no source, so its description says it was added in CoursePilot by the student, followed by the student's note (DEC-45). All times are in America/New_York (with VTIMEZONE). Deadlines with a stated time become timed events, and date-only deadlines become all-day events (DEC-09). |
 | FR-DL-07 | Each change to an event's date, time or status MUST be recorded with a timestamp and before and after values (NFR-SEC-13). |
+| FR-DL-08 | The student MUST be able to add a deadline (course from the active schedule, name up to 100 characters, date, optional time, optional note up to 300 characters), remove any deadline with a reason, and restore a removed one. Removal MUST keep the event with status `removed` and record the reason (FR-DL-07). A restored deadline from a syllabus MUST go back to `awaiting_review` (or `tbd` with no date), and a student-added one to `confirmed`. An added deadline is `confirmed` at once, has no source passage, and MUST NOT take part in conflicts between documents (DEC-45). |
+| FR-DL-09 | Every page MUST check the dated deadlines of the active schedule's courses from today through the next 6 days, confirmed or not, leaving out removed ones. When the week is heavy or holds an exam, the app MUST warn once per visit and suggest an order to work in, with a day to start each item. The rules are in the U4 business rules (DEC-43). |
 
 ### 4.8 Intent Routing (FR-RTE)
 
@@ -230,7 +243,7 @@ Each requirement has an ID for traceability. **MUST** marks MVP scope, and **SHO
 | ID | Requirement |
 |---|---|
 | FR-TRC-01 | Every request MUST get a `trace_id` and a trace that records the intent, agent, tool names, relevant arguments, durations, errors, model names, whether thinking was on, token counts and total latency. |
-| FR-TRC-02 | A Streamlit **trace viewer** MUST list traces and show their details, so the team can tell routing errors from retrieval errors and answer errors. |
+| FR-TRC-02 | A Streamlit **trace viewer** MUST list traces and show their details, so the team can tell routing errors from retrieval errors and answer errors. It is for developers only: it appears, and the server answers it, only when `DEVELOPER_MODE=true`, and then it covers every session (DEC-46). Students never see it. |
 | FR-TRC-03 | Traces MUST NOT contain uploaded document text (NFR-SEC-03). |
 
 ### 4.12 Evaluation Runner (FR-EVAL)
@@ -238,19 +251,31 @@ Each requirement has an ID for traceability. **MUST** marks MVP scope, and **SHO
 | ID | Requirement |
 |---|---|
 | FR-EVAL-01 | `uv run python -m eval.run` MUST run versioned cases from `eval/` and write a report. Development examples and frozen final cases MUST be kept separate. |
-| FR-EVAL-02 | The runner MUST cover the suites in §7 and report raw counts next to percentages. |
+| FR-EVAL-02 | The runner MUST cover the suites in §7 and report raw counts next to percentages. **Built:** routing and session memory. The other suites are deferred (DEC-48). |
 | FR-EVAL-03 | Reports MUST record the model names, `num_ctx`, `TODAY_OVERRIDE`, the configuration (for example, rewriting on or off), latency and tokens. Estimated dollar cost is recorded as zero. |
-| FR-EVAL-04 | Open-ended answers MUST be scored 1–5 for correctness, groundedness and helpfulness by a different model, and about 20% of those judgments are reviewed by hand. |
+| FR-EVAL-04 | **Deferred (DEC-48).** Open-ended answers MUST be scored 1–5 for correctness, groundedness and helpfulness by a different model, and about 20% of those judgments are reviewed by hand. |
 | FR-EVAL-05 | Hand-labeled evaluation data (prerequisite trees, tags, deadlines, routing labels) is **test data, not product curation**. It MUST live only in `eval/` and MUST NOT be read by the product at runtime. |
 
 ### 4.13 UI (FR-UI)
 
 | ID | Requirement |
 |---|---|
-| FR-UI-01 | The Streamlit pages MUST cover chat, the interpretation panel, the schedule comparison with a weekly view, the citation viewer, the deadline review table, and the trace viewer. |
+| FR-UI-01 | The Streamlit pages MUST cover chat, the interpretation panel, the schedule comparison with a weekly view, the citation viewer, the deadline review table, and the trace viewer (developers only, FR-TRC-02). The pages are reached from an icon rail that is always visible (DEC-40, DEC-49). |
 | FR-UI-02 | A progress indicator MUST appear while a request runs (DEC-10). |
 | FR-UI-03 | Every derived rule, tag, workload signal and requirement category shown to the student MUST be able to show its source text. Uncertain items MUST be labeled visibly. |
 | FR-UI-04 | The UI MUST show the configured term and which requirement categories are fully checked. |
+| FR-UI-05 | The student MUST be able to switch between three color themes (Apple studio, Warm bento, Academic dark) from the rail. Each theme MUST keep text readable (DEC-41). |
+
+### 4.14 Accounts (FR-ACC)
+
+Added 2026-12-16 (DEC-42). Local to the laptop: accounts live in the app's own database.
+
+| ID | Requirement |
+|---|---|
+| FR-ACC-01 | A student MUST be able to sign up with a username (3 to 32 characters: lowercase letters, digits, `.`, `_` and `-`, starting with a letter or digit) and a password (8 to 128 characters) typed twice. The form MUST say not to use a NetID (NFR-SEC-16). |
+| FR-ACC-02 | Sign-in MUST answer every failure with the same message. Five failed sign-ins MUST lock the username for 60 seconds. A username that does not exist MUST take the same hashing work as a wrong password (NFR-SEC-12). |
+| FR-ACC-03 | A student MUST be able to continue as a guest. A guest MUST be able to keep their work by making an account, which then owns the guest's session. |
+| FR-ACC-04 | Each account MUST own exactly one session ID. Signing in MUST bring back that session's completed courses, schedules, documents, deadlines and chat. Logging out MUST clear the session state, except the theme. |
 
 ---
 
@@ -279,20 +304,22 @@ Each requirement has an ID for traceability. **MUST** marks MVP scope, and **SHO
 | NFR-SEC-03 | SECURITY-03 (adapted) | Structured logs (timestamp, `trace_id`, level, message) go to stdout and the traces table through one configured logger. They contain no document text, no secrets and no PII. `print` is not used for logging. |
 | NFR-SEC-04 | SECURITY-04 (adapted) | Streamlit's XSRF protection MUST be on. Streamlit can't set custom response headers, and the README MUST record this limitation. The app is bound to `localhost`. |
 | NFR-SEC-05 | SECURITY-05 | Every input is validated with Pydantic: chat messages (with a maximum length), tool arguments, router output, uploads (≤ 20 MB, PDF signature), Class Roster API responses and every derived record. Every string has an explicit maximum length. All SQL is parameterized. Model output and document text are escaped before display, so Streamlit never renders them as raw HTML. |
+| NFR-SEC-08 | SECURITY-08 (adapted) | Every service call reads and writes data only for the session of the signed-in account or the guest. The session ID comes from server-side session state, never from the page. There are no admin roles. The trace viewer is a developer function, checked on the server against `DEVELOPER_MODE`, never only hidden in the UI (DEC-46). CORS and tokens do not apply: Streamlit serves one `localhost` origin. |
 | NFR-SEC-09 | SECURITY-09 | **No default credentials.** The database password MUST NOT be a fixed default that is shared or committed. `.env.example` MUST use a placeholder, Compose MUST read the value from `.env`, and the app MUST refuse to start if the placeholder is still set. Error messages shown to users MUST be generic, with details only in logs and traces. Images MUST use current, supported versions. This matches technical-environment.md §2: `POSTGRES_PASSWORD=change-me` is a placeholder, and `DATABASE_URL` takes the password from `.env`. |
 | NFR-SEC-10 | SECURITY-10 | `uv.lock` is committed. Every Docker image (base image, `pgvector`) MUST be pinned to an exact tag, never `latest`. A dependency vulnerability scanner MUST be documented in the build instructions and run before a PR; it is chosen in NFR Requirements and added through a PR per TC-06. Unused dependencies are removed. Models are pulled only from the official Ollama library by exact tag. Packages come only from PyPI, with one exception: `torch` on Linux comes from PyTorch's official CPU index (`download.pytorch.org/whl/cpu`), pinned and hash-checked in `uv.lock`, because PyPI's Linux build adds several gigabytes of unused NVIDIA libraries (DEC-32). An SBOM is generated as part of the build instructions. |
 | NFR-SEC-11 | SECURITY-11 | Security-critical logic (upload validation, tool-argument validation, citation validation, the trust gate) MUST live in dedicated modules. Validation, a tool allowlist per agent and the separate checker give defense in depth. Misuse cases MUST be documented in the design, including at least: prompt injection inside uploaded syllabi or course descriptions; a crafted PDF (oversized, wrong type, or no text); model-generated tool calls with wrong or malicious arguments; and attempts to make the model run arbitrary SQL or code. Rate limiting does not apply because there is no public endpoint (the app is bound to `localhost`). |
+| NFR-SEC-12 | SECURITY-12 (adapted) | Passwords are at least 8 characters, hashed with scrypt (n=2^14, r=8, p=1) and a random 16-byte salt, and compared in constant time. Five failed sign-ins lock the username for 60 seconds (kept in memory, so a restart clears it). No credentials in code. **Waived for local use:** the check against breached-password lists (no list offline), MFA (no admin accounts), and server-side session expiry and cookie flags (Streamlit's session ends with the browser tab, and the app is bound to `localhost`). |
 | NFR-SEC-13 | SECURITY-13 | No `pickle`, `eval()` or `exec()`. JSON plus Pydantic only. Changes to confirmed events are auditable (FR-DL-07). No scripts are loaded from an external CDN. |
 | NFR-SEC-15 | SECURITY-15 | Every external call (database, Ollama, file I/O, `httpx` during ingestion) MUST have explicit error handling and release its resources in `finally` or a context manager. `handle_message` and the Streamlit entry point MUST have a top-level error handler that logs the error and returns a generic message. On any error, validation and checks MUST fail closed: no unvalidated schedule, citation or derived rule may be shown as verified. |
 | NFR-SEC-16 | technical-environment.md §5 | `.env` is in `.gitignore`. A `gitleaks` pre-commit hook runs on every commit. Ollama is never exposed beyond the host (no `OLLAMA_HOST=0.0.0.0` on shared networks). Containers run as a non-root user. The app collects no NetIDs, names or grades. |
 
-The Security Baseline rules SECURITY-02, 06, 07, 08, 12 and 14 are **N/A** for this deployment. See §9 for the reasons.
+The Security Baseline rules SECURITY-02, 06, 07 and 14 are **N/A** for this deployment. SECURITY-08 and 12 apply since accounts were added (DEC-42) and are adapted for local use. See §9 for the reasons.
 
 ### 5.4 Privacy (NFR-PRIV)
 | ID | Requirement |
 |---|---|
 | NFR-PRIV-01 | No student data leaves the laptop at runtime. The model, database, embeddings and solver all run locally. |
-| NFR-PRIV-02 | Data is scoped to the session and limited to what the product needs: completed courses, preferences and uploaded documents. |
+| NFR-PRIV-02 | Data is scoped to the session and limited to what the product needs: completed courses, preferences and uploaded documents. With an account (FR-ACC-04), the session is kept for that account, plus its username and password hash. |
 | NFR-PRIV-03 | Test and demo syllabi MUST be public or owned by the team. |
 
 ### 5.5 Portability and Maintainability (NFR-PORT)
@@ -364,9 +391,9 @@ The final cases are kept separate from development examples. Every result is rep
 - Enrollment, add/drop, Student Center integration, Canvas integration, and direct Google Calendar sync.
 - Scanned or image-only PDFs (OCR).
 - Rubric-based feedback on drafts, and long-term student profiles.
-- MCP servers, a Next.js frontend, user accounts and multi-user support, cloud hosting, and mobile apps.
+- MCP servers, a Next.js frontend, multi-user support on a shared server, cloud hosting, and mobile apps. Local accounts on one laptop are in scope (DEC-42, FR-ACC).
 - Hosted LLM APIs.
-- The metrics dashboard (p50/p95 latency, tokens per request, tool error rate). The evaluation runner records these numbers instead.
+- A separate metrics dashboard. The developer-only trace viewer shows request counts, errors, median and p95 latency, tokens per request and tool errors (DEC-46), and the evaluation runner records latency and tokens.
 - Self-consistency (double derivation) during ingestion (D1). It may be revisited if the prerequisite-parsing evaluation shows it is needed.
 
 ---
@@ -383,11 +410,11 @@ The final cases are kept separate from development examples. Every result is rep
 | SECURITY-05 | Compliant | NFR-SEC-05 |
 | SECURITY-06 | N/A | No cloud IAM |
 | SECURITY-07 | N/A | No cloud network. The `localhost` binding and the unpublished database port are covered by NFR-SEC-01 and NFR-SEC-04 |
-| SECURITY-08 | N/A | Single user on `localhost` with no accounts or authentication. Session data is scoped by session ID |
+| SECURITY-08 | Compliant (adapted) | NFR-SEC-08. Was N/A until accounts were added (DEC-42) |
 | SECURITY-09 | Compliant | NFR-SEC-09 requires no default database credentials. technical-environment.md §2 uses a placeholder password and refuses to start while it is set |
 | SECURITY-10 | Compliant | NFR-SEC-10. The scanner tool is chosen in NFR Requirements |
 | SECURITY-11 | Compliant | NFR-SEC-11. Misuse cases are listed and must be carried into Application Design |
-| SECURITY-12 | N/A | No authentication. No credentials are hard-coded (NFR-SEC-09 and NFR-SEC-16) |
+| SECURITY-12 | Compliant (adapted) | NFR-SEC-12. Breached-password checks, MFA and server-side session expiry are waived for local use. Was N/A until accounts were added (DEC-42) |
 | SECURITY-13 | Compliant | NFR-SEC-13 |
 | SECURITY-14 | N/A | No alerting infrastructure for a local demo (C4:A). Traces give diagnostics |
 | SECURITY-15 | Compliant | NFR-SEC-15 |
@@ -427,6 +454,10 @@ The Tier 1 demo request is "2 ML electives, no Friday classes". "Nothing too hea
 ### Scope change of 2026-12-13 (logged in `audit.md`)
 - **Deferred past December 16 (DEC-28):** FR-ING-06 and FR-ELG-02, and the parts of these that need requirement categories: category enforcement in FR-ELG-03, gap ranking in FR-ELG-06 and DEC-22, requirement progress in FR-PLN-06, category courses in the FR-PLN-07 multiselect, and checked categories in FR-UI-04.
 - **The rest of Tier 2 for U1 to U3** starts only after every unit's Tier 1 work and Build and Test are done. Anything still unbuilt then will be marked deferred here and in `stories.md`. Parts U3 already built (refinement, clarification, topic switching) stay.
+
+### Scope change of 2026-12-16 (logged in `audit.md`)
+- **Added and built** (direct edits of 2026-12-15, recorded afterwards): FR-ACC-01 to 04, FR-DL-08, FR-DL-09, FR-UI-05, and the changes to FR-DL-01, 04 and 06 (DEC-40 to DEC-47, DEC-49). FR-TRC-02 is built, for developers only (DEC-46).
+- **Deferred past December 16 (DEC-48):** FR-ING-05, FR-PLN-04, FR-MAT-05, the `TODAY_OVERRIDE` part of FR-DL-03, FR-DL-05, the suites of FR-EVAL-02 other than routing and session memory, and FR-EVAL-04.
 
 ### Tier 2: All other MUST requirements
 | Area | Requirements |
@@ -477,3 +508,6 @@ These requirements constrain **whatever code is built**, in any tier, so they ar
 | 9. Intent routing | FR-RTE-01–05 | Routing |
 | 10. Session memory | FR-MEM-01–03 | Session memory |
 | 11. Request tracing | FR-TRC-01–03 | (used for diagnosis) |
+| Added: accounts (DEC-42) | FR-ACC-01–04, NFR-SEC-08, NFR-SEC-12 | None |
+| Added: deadline editing and alerts (DEC-43, DEC-45) | FR-DL-08, FR-DL-09 | None |
+| Added: themes (DEC-41) | FR-UI-05 | None |

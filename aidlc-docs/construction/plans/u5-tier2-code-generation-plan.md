@@ -29,6 +29,8 @@ The design stage for this pass is "minimal (evaluation harness)". The harness ex
 
 The README promises these results, so the evaluation matters more for the final report than the trace viewer.
 
+> **Note, 2026-12-16 (Saifei).** The trace viewer was built on 2026-12-15 as a direct edit and is recorded in `construction/plans/direct-edits-2026-12-15-change-plan.md` as DEC-46. It answers Question 1 in part (the trace viewer is built; the suites are not) and Question 4 with option B: the page appears only when `DEVELOPER_MODE=true` in `.env`. Elise, please confirm or ask for changes. The six suites not built are deferred (DEC-48), and Question 3 is answered by that deferral of FR-EVAL-04 unless you reopen it.
+
 ## Questions
 
 ## Question 1

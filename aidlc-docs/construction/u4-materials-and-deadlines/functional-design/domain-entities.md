@@ -28,7 +28,26 @@ CREATE TABLE anchor_overrides (
 );
 ```
 
-No other table changes. The status list of `events` stays the four statuses of FR-DL-01 (Q5).
+No other table changes in `0401`. The status list of `events` stays the four statuses of FR-DL-01 (Q5).
+
+### Student-added and removed deadlines (migration `0402_student_deadlines.sql`)
+
+Added 2026-12-16 (direct edits change plan, recorded after the code was written), DEC-45.
+
+```sql
+ALTER TABLE events ALTER COLUMN document_id DROP NOT NULL;
+ALTER TABLE events ALTER COLUMN source_chunk_id DROP NOT NULL;
+ALTER TABLE events ADD COLUMN origin text NOT NULL DEFAULT 'syllabus'
+    CHECK (origin IN ('syllabus', 'student'));
+ALTER TABLE events ADD COLUMN note text NOT NULL DEFAULT '';
+ALTER TABLE events ADD CONSTRAINT syllabus_has_a_source
+    CHECK (origin = 'student' OR (document_id IS NOT NULL AND source_chunk_id IS NOT NULL));
+ALTER TABLE events DROP CONSTRAINT events_status_check;
+ALTER TABLE events ADD CONSTRAINT events_status_check
+    CHECK (status IN ('awaiting_review', 'confirmed', 'conflict', 'tbd', 'removed'));
+```
+
+A fifth status, `removed`, replaces Q5's four (FR-DL-01, DEC-45). Removed rows are kept, so they can be restored and the audit trail stays whole.
 
 ## 2. Identifiers (stable, BR-03)
 
@@ -54,11 +73,13 @@ Existing contracts are kept. New fields and models are marked **new**.
 | `ExtractedItem` **new** | `assignment` (1 to 100), `wording` (1 to 200) | One item from the model's structured output (BR-22) |
 | `ParsedWording` **new** | `kind: relative \| absolute \| tbd \| unknown`, `week`, `weekday`, `year` (only if written), `month`, `day`, `at` (time) | DT-1 parser result (BR-23) |
 | `ResolvedDate` **new** | `value: datetime \| date \| None`, `all_day`, `anchor_source: override \| term_start \| derived \| None` | DT-1 resolver result (BR-24) |
-| `CandidateEvent` | as in U0, plus **new** `document_id` | `interpreted` is a timezone-aware `datetime` (America/New_York) for timed deadlines, a `date` for all-day ones |
-| `ReviewRow` **new** | `event: CandidateEvent`, `source: Citation`, `needs_attention: bool`, `conflicts_with: list[str]` (event IDs) | What the Deadline review shows (FR-DL-04). `open_deadline_review` and `set_anchor_override` return `list[ReviewRow]` instead of `list[CandidateEvent]` (design change to `component-methods.md`, no requirements impact) |
+| `CandidateEvent` | as in U0, plus **new** `document_id`. **Since 2026-12-16:** `document_id` and `source_chunk_id` are optional, and new `origin: syllabus \| student`, `note` (≤ 300) and the property `is_students` | `interpreted` is a timezone-aware `datetime` (America/New_York) for timed deadlines, a `date` for all-day ones |
+| `ReviewRow` **new** | `event: CandidateEvent`, `source: Citation \| None` (None for a student-added deadline, since 2026-12-16), `needs_attention: bool`, `conflicts_with: list[str]` (event IDs) | What the Deadline review shows (FR-DL-04). `open_deadline_review` and `set_anchor_override` return `list[ReviewRow]` instead of `list[CandidateEvent]` (design change to `component-methods.md`, no requirements impact) |
 | `EventEdit` **new** | `action: edit \| confirm \| pick`, `interpreted: datetime \| date \| None` (a date alone means all-day, G9) | `pick` resolves a conflict in favor of this event (BR-34) |
 | `EventAudit` **new** | `id`, `event_id`, `at`, `before: dict`, `after: dict` | `before` and `after` hold `interpreted`, `all_day`, `status`, `anchor_source` (G10), and for `pick`, the removed event's source and date |
 | `AnchorOverride` **new** | `course_id`, `anchor: date` | |
+| `WeekItem` **new, 2026-12-16** | `event_id`, `course_id`, `assignment`, `kind: exam \| project \| homework \| quiz \| other`, `due: date`, `due_text`, `start_by: date` | One deadline of the week ahead (BR-54 to BR-57) |
+| `WeekLoad` **new, 2026-12-16** | `start`, `end`, `items: list[WeekItem]`, `weight`, `level: none \| light \| normal \| heavy`, `exams`, `undated` | What `service.week_ahead` returns (FR-DL-09) |
 | `IcsFile`, `NothingToExport` | as in U0 | |
 
 All strings have explicit maximum lengths (NFR-SEC-05).
@@ -96,5 +117,7 @@ Deleting a session deletes everything below it (`ON DELETE CASCADE`). Tier 1 has
                      v
               awaiting_review
 ```
+
+Since 2026-12-16 (DEC-45), every state can go to `removed` (the student removes it, with a reason). `restore` takes a removed syllabus row back to `awaiting_review`, or `tbd` with no date, and a student-added row back to `confirmed`. A student-added row starts as `confirmed`.
 
 Text version: extraction creates rows as `awaiting_review`, `tbd` or `conflict`. Editing a `tbd` row with a date, or picking a `conflict` row, makes it `awaiting_review`. Confirming needs a date and makes it `confirmed`. Editing a confirmed row's date or time sends it back to `awaiting_review`. Confirmed rows are never changed by extraction or by a new anchor override (BR-28, BR-37).

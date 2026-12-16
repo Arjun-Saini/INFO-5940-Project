@@ -100,7 +100,7 @@ def apply() -> None:
 
 
 def sidebar_brand() -> None:
-    st.html('<div class="cp-logo" title="CoursePilot">CP</div>')
+    st.html('<div class="cp-brand"><div class="cp-logo">CP</div><span>CoursePilot</span></div>')
 
 
 def page_header(eyebrow: str, title: str, subtitle: str = "") -> None:

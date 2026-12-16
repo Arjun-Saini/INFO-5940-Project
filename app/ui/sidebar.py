@@ -1,5 +1,5 @@
-"""The icon rail: pages, completed courses (US-01), the kept schedule (US-09), uploads (US-11)
-and the theme. The longer parts open in popovers, so the rail stays narrow."""
+"""The sidebar (DEC-40): pages, completed courses (US-01), the kept schedule (US-09), uploads
+(US-11) and the theme. The longer parts open in popovers, so the sidebar stays short."""
 
 from __future__ import annotations
 
@@ -84,17 +84,18 @@ def _links(active: PageName) -> None:
 def _themes() -> None:
     chosen = theme.current()
     with st.container(key="rail-themes", gap="small"):
-        for name in theme.NAMES:
-            st.button(
-                theme.SHORT[name],
-                icon=theme.ICONS[name],
-                key=f"theme-{theme.SHORT[name].lower()}",
-                type="primary" if name == chosen else "secondary",
-                help=f"{name} theme",
-                on_click=theme.choose,
-                args=[name],
-            )
         st.html('<div class="cp-rail-label">THEME</div>')
+        with st.container(key="rail-theme-row", horizontal=True, gap="small"):
+            for name in theme.NAMES:
+                st.button(
+                    theme.SHORT[name],
+                    icon=theme.ICONS[name],
+                    key=f"theme-{theme.SHORT[name].lower()}",
+                    type="primary" if name == chosen else "secondary",
+                    help=f"{name} theme",
+                    on_click=theme.choose,
+                    args=[name],
+                )
 
 
 def _save_record(page: Store, completed: list[str], equivalents: list[str]) -> bool:

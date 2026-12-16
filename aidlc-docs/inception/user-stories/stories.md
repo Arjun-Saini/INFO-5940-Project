@@ -3,6 +3,7 @@
 **Source**: `aidlc-docs/inception/requirements/requirements.md` (approved 2026-11-24)
 **Plan**: `aidlc-docs/inception/plans/story-generation-plan.md` (approved 2026-11-24)
 **Personas**: `personas.md` (P1 Jordan, P2 Sam, P3 Riley, P4 Team developer)
+**Updated**: 2026-12-16, direct edits change plan (`construction/plans/direct-edits-2026-12-15-change-plan.md`): US-23 to US-25 added; US-05, US-13, US-14, US-15, US-16, US-19, US-21 and US-22 updated; deferrals of DEC-48 marked
 
 > **Illustrative data.** Course codes, prerequisite text, meeting times, credits, syllabus passages and dates in these stories are **illustrative**. Check them against the ingested Fall 2026 data and the actual demo syllabus before reusing any criterion as a development example, test case or session-memory script (plan Q4:A).
 
@@ -59,6 +60,7 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 | **E2 Ask about materials** | A student gets fast answers they can check against their syllabi | US-11 – US-13, MS-01, MS-03 |
 | **E3 Review and export deadlines** | A student builds a calendar of deadlines they have checked | US-14 – US-16 |
 | **E4 Developer operations** | The team ingests a term, diagnoses failures and measures quality | US-17 – US-22, MS-02 |
+| **E5 Keep my work** (added 2026-12-16, DEC-42) | A student's work comes back when they return, and the deadlines stay current | US-23 – US-25 |
 
 ---
 
@@ -168,6 +170,8 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 ---
 
 ### US-05: "Nothing too heavy"
+> **Deferred past December 16 (DEC-48).** The workload signal (FR-ING-05) is not built, so FR-PLN-04 is deferred. The criteria below are kept for later.
+
 **As** Jordan (P1), **I want** "nothing too heavy alongside my project" to lower my load **so that** the schedules leave time for my project.
 
 | Tier | Personas | Owner | Requirements |
@@ -316,6 +320,8 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 |---|---|---|---|
 | 2 | P3, P1 | MAT (secondary PLAN) | FR-MAT-05; FR-RTE-03, 04, 05; FR-MEM-02 |
 
+> **Query rewriting (FR-MAT-05) is deferred past December 16 (DEC-48).** Criteria that need a rewritten query are deferred. Topic switching and session memory are built and stay.
+
 **Acceptance criteria**
 - **Given** the previous turn discussed CS 4780 Homework 3, **when** Riley asks "when is it due?", **then** the rewritten query is "CS 4780 Homework 3 due date" with a CS 4780 filter, and the answer matches US-12.
 - **Given** the conversation mentioned both HW3 and HW4, **when** Riley asks "when is it due?", **then** CoursePilot asks which assignment they mean.
@@ -350,6 +356,8 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 - **Given** the syllabus and an assignment handout give different HW3 dates, **when** both are extracted, **then** the row's status is `conflict`, and both sources are shown until Riley picks one.
 - **Given** the Final project row is `tbd`, **when** Riley tries to confirm it without a date, **then** confirmation is blocked until a date is entered.
 - **Given** Riley edits HW3's time and confirms it, **when** the change is saved, **then** an audit record stores the timestamp and the before and after values.
+- **Given** HW3's row (added 2026-12-16, DEC-44), **when** Riley looks at its source, **then** it shows the lines of the passage that hold "due Friday of Week 6 at 11:59 PM", with that wording in bold, and the whole passage on request.
+- **Given** a removed deadline (US-24), **when** the table is shown, **then** the row is not in the table but under "Removed deadlines".
 
 **UI checklist**
 - [ ] Every row's source passage can be expanded inline.
@@ -369,12 +377,16 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 - **Given** HW3 (due 23:59), **when** it is exported, **then** it is a timed event in America/New_York with a VTIMEZONE, and its description includes "cs3780-syllabus.pdf, Schedule, p. 5".
 - **Given** a confirmed date-only deadline (for example Prelim 1 after confirmation), **when** it is exported, **then** it is an **all-day** event. No time is invented.
 - **Given** no confirmed events, **when** export is requested, **then** CoursePilot says there is nothing confirmed to export and produces no file.
+- **Given** a deadline Riley added herself (US-24) with the note "extension from the TA", **when** it is exported, **then** its description says it was added in CoursePilot by her, followed by the note (DEC-45).
+- **Given** a removed deadline, **when** export runs, **then** it is not in the file.
 - **Given** a property test generates confirmed and unconfirmed events, **when** they are exported and parsed back with `icalendar`, **then** the confirmed set, times, all-day flags and descriptions round-trip exactly, and unconfirmed events never appear (NFR-TEST-05(e)).
 - **Given** the exported file, **when** it is imported into Google Calendar, **then** HW3 appears on Friday, October 2, 2026 at 11:59 PM Eastern (manual check, recorded in the evaluation report).
 
 ---
 
 ### US-16: Ask "What's due this week?"
+> **Deferred past December 16 (DEC-48).** FR-DL-05 and the `TODAY_OVERRIDE` part of FR-DL-03 are not built. The week-ahead alert (US-25) covers the next 7 days on every page in the meantime. The criteria below are kept for later.
+
 **As** Riley (P3), **I want** one answer for all my courses for this week **so that** I don't have to check each syllabus.
 
 | Tier | Personas | Owner | Requirements |
@@ -434,7 +446,7 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 ---
 
 ### US-19: Derive workload signals and requirement categories
-> **Requirement categories are deferred past December 16 (DEC-28)**, so every criterion about `REQUIREMENTS_DOC` or categories is deferred. The workload criterion stays Tier 2 and starts only after all Tier 1 work and Build and Test.
+> **Requirement categories are deferred past December 16 (DEC-28)**, so every criterion about `REQUIREMENTS_DOC` or categories is deferred. **The workload signal is deferred too (DEC-48)**, so the whole story is deferred.
 
 **As** a team developer (P4), **I want** workload signals and requirement categories derived automatically **so that** "too heavy" and requirement progress work without curation.
 
@@ -470,11 +482,13 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 
 | Tier | Personas | Owner | Requirements |
 |---|---|---|---|
-| 2 | P4 | UX (secondary PLAN) | FR-TRC-01, 02, 03; FR-UI-01 |
+| 2 | P4 | UX (secondary PLAN) | FR-TRC-01, 02, 03; FR-UI-01; NFR-SEC-08 |
 
 **Acceptance criteria**
+- **Given** `DEVELOPER_MODE=false`, the default (added 2026-12-16, DEC-46), **when** a student uses the app, **then** the rail has no Traces icon, opening `/traces` says the page is not found and opens the Plan page, and the service returns no traces.
+- **Given** `DEVELOPER_MODE=true`, **when** the developer opens Traces, **then** it lists the requests of every session on the computer, with the number of requests and errors, median and p95 latency, tokens per request and tool errors.
 - **Given** any request, **when** it completes or fails, **then** its trace records the `trace_id`, intent, agent, tool names, relevant arguments, durations, errors, model names, whether thinking was on, tokens and total latency.
-- **Given** a wrong HW3 date answer, **when** the developer opens its trace, **then** they can see the routed intent, the rewritten query, the retrieved chunk IDs and the cited IDs, and so identify the failing step.
+- **Given** a wrong HW3 date answer, **when** the developer opens its trace, **then** they can see the routed intent, the rewritten query (once query rewriting is built, DEC-48), the retrieved chunk IDs and the cited IDs, and so identify the failing step.
 - **Given** a materials request, **when** its trace is stored, **then** it contains chunk IDs but **no document text**.
 
 **UI checklist**
@@ -489,6 +503,8 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 |---|---|---|---|
 | 2 | P4 | UX (secondary all areas) | FR-EVAL-01–05; NFR-PERF-01; NFR-TEST-04 |
 
+> **Partly deferred (DEC-48).** Built: the runner, the report, and the routing and session-memory suites. The other suites and model scoring (FR-EVAL-04) are deferred.
+
 **Acceptance criteria**
 - **Given** the frozen final cases in `eval/`, **when** the developer runs `uv run python -m eval.run`, **then** the report covers planning, prerequisite parsing, topic tagging, routing, retrieval and cited Q&A, query rewriting (on vs. off), deadline extraction and session memory, with raw counts next to percentages.
 - **Given** the prerequisite-parsing suite, **when** it runs, **then** it reports the exact-match rate **and** the number of false `met` results (target 0).
@@ -496,6 +512,58 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 - **Given** the hand-labeled evaluation data, **when** the product runs, **then** nothing in `app/` reads from `eval/` (checked by test or lint rule).
 - **Given** open-ended answers, **when** they are scored, **then** a different model scores them 1–5, and about 20% of those judgments are marked for manual review.
 - **Given** `uv run pytest --cov`, **when** it runs, **then** coverage is reported against the 80% target for `app/tools/`, `app/state.py`, the checker and the trust gate.
+
+---
+
+## E5: Keep My Work
+
+Added 2026-12-16 (DEC-42, DEC-43, DEC-45). Built on 2026-12-15 as direct edits and recorded afterwards.
+
+### US-23: Sign in and keep my work
+**As** Jordan (P1), **I want** to sign in **so that** my completed courses, schedules, syllabi, deadlines and chat are there when I come back.
+
+| Tier | Personas | Owner | Requirements |
+|---|---|---|---|
+| 2 | P1, P3 | PLAN (secondary UX) | FR-ACC-01–04; NFR-SEC-08, 12, 16; NFR-PRIV-02 |
+
+**Acceptance criteria**
+- **Given** the sign-up form, **when** Jordan enters `jordan.p`, a password of at least 8 characters twice, **then** an account is made and Jordan is signed in. The form says not to use a NetID.
+- **Given** `jordan.p` kept schedule A and logged out, **when** Jordan signs in again, **then** schedule A, the completed courses and the chat come back.
+- **Given** a wrong password, or a username that does not exist, **when** Jordan signs in, **then** the same message appears: "That username and password don't match."
+- **Given** five failed sign-ins for `jordan.p`, **when** a sixth is tried within 60 seconds, **then** it is refused without checking the password.
+- **Given** Jordan continues as a guest and plans a schedule, **when** Jordan makes an account from the account menu, **then** the account owns that session and nothing is lost.
+- **Given** Jordan logs out, **when** the sign-in screen shows, **then** nothing of Jordan's session is left on screen, and the theme stays.
+
+---
+
+### US-24: Add, remove or restore a deadline
+**As** Riley (P3), **I want** to add a deadline the syllabus doesn't have and remove one that no longer holds **so that** my calendar keeps up with extensions and changed dates.
+
+| Tier | Personas | Owner | Requirements |
+|---|---|---|---|
+| 2 | P3 | MAT (secondary UX) | FR-DL-01, 06, 07, 08 |
+
+**Acceptance criteria**
+- **Given** CS 3780 in the active schedule, **when** Riley adds "HW3 extension" on 2026-10-05 at 23:59 with the note "extension from the TA", **then** it appears under "Added by you" as `confirmed`, with no source passage.
+- **Given** HW3 from the syllabus and Riley's own HW3 extension, **when** conflicts are worked out, **then** Riley's deadline never makes HW3 a `conflict`.
+- **Given** Riley removes HW3 with the reason "moved by the instructor", **when** the change is saved, **then** HW3 has status `removed`, an audit record stores the reason and the before and after values, and HW3 is listed under "Removed deadlines".
+- **Given** HW3 is removed, **when** Riley restores it, **then** it goes back to `awaiting_review`, to be checked again (a deadline Riley added goes back to `confirmed`), and the change is audited.
+- **Given** a name over 100 characters or a note over 300, **when** Riley submits, **then** the form refuses it.
+
+---
+
+### US-25: Warn me about a heavy week
+**As** Riley (P3), **I want** a warning when the coming week is heavy or holds an exam **so that** I start the big items early.
+
+| Tier | Personas | Owner | Requirements |
+|---|---|---|---|
+| 2 | P3, P1 | MAT (secondary UX) | FR-DL-09 |
+
+**Acceptance criteria**
+- **Given** dated deadlines of the active schedule's courses in the next 7 days, confirmed or not, with weight 6 or more (an exam or project weighs 3, anything else 1), two or more exams, or two or more exams and projects, **when** Riley opens any page, **then** a warning appears once per visit.
+- **Given** that warning, **when** Riley opens the week card, **then** it lists the items in a suggested order, with a day to start each one: 4 days before an exam, 5 before a project, 2 before homework, 1 before a quiz or anything else.
+- **Given** a week with only one homework, **when** Riley opens a page, **then** no warning appears.
+- **Given** "Final Project Exam Review", **when** its kind is worked out, **then** it is a project, because project names are checked before exam names.
 
 ---
 
@@ -563,7 +631,7 @@ These points came up while writing concrete criteria and were decided at the sto
 
 ## Coverage: Requirements to Stories
 
-All 79 functional requirements map to at least one story. FR-ING-06 and FR-ELG-02 are deferred with their stories, US-19 (category part) and US-06 (DEC-28).
+All 86 functional requirements map to at least one story. FR-ING-06 and FR-ELG-02 are deferred with their stories, US-19 (category part) and US-06 (DEC-28). FR-ING-05, FR-PLN-04, FR-MAT-05, FR-DL-05, FR-EVAL-04 and parts of FR-DL-03 and FR-EVAL-02 are deferred with US-05, US-13 (rewriting part), US-16, US-19 and US-22 (DEC-48).
 
 | Area | Mapping |
 |---|---|
@@ -573,13 +641,14 @@ All 79 functional requirements map to at least one story. FR-ING-06 and FR-ELG-0
 | FR-REF | 01–03 US-07 |
 | FR-SEL | 01–03 US-09 |
 | FR-MAT | 01–03 US-11, MS-03 · 04 US-12 · 05 US-13 · 06–09 US-12, MS-01 |
-| FR-DL | 01, 02, 04, 07 US-14 · 03, 05 US-16 · 06 US-15 |
+| FR-DL | 01, 02, 04, 07 US-14 · 03, 05 US-16 · 06 US-15, US-24 · 08 US-24 · 09 US-25 |
 | FR-RTE | 01–02 US-02, US-12 · 03 US-07, US-13 · 04–05 US-13 |
 | FR-AGT | 01, 03, 04, 05 US-03 · 01–03 MS-02 |
 | FR-MEM | 01 US-01, US-09 · 02 US-13 · 03 US-09 |
 | FR-TRC | 01–03 US-21 |
 | FR-EVAL | 01–05 US-22 |
-| FR-UI | 01 US-02, 03, 12, 14, 21 · 02 US-03 [Tier 2] · 03 US-04 · 04 US-06 |
+| FR-UI | 01 US-02, 03, 12, 14, 21 · 02 US-03 [Tier 2] · 03 US-04 · 04 US-06 · 05 US-23 (theme kept at log out) |
+| FR-ACC | 01–04 US-23 |
 
 | NFR | Mapping |
 |---|---|
@@ -588,6 +657,8 @@ All 79 functional requirements map to at least one story. FR-ING-06 and FR-ELG-0
 | NFR-COR-04 | US-18 |
 | NFR-COR-03 | Constraints |
 | NFR-SEC-01 | US-17 |
+| NFR-SEC-08 | US-21, US-23 |
+| NFR-SEC-12 | US-23 |
 | NFR-SEC-11 | MS-01, MS-02, MS-03 |
 | NFR-SEC-03, 04, 05, 09, 10, 13, 15, 16 | Constraints (05, 09 and 15 also MS-02, MS-03) |
 | NFR-PERF-01 | US-03 [Tier 2], US-22 |
@@ -643,6 +714,9 @@ Nothing is unmapped.
 | US-20 Resume and reconfigure | | | | ● |
 | US-21 Trace a wrong answer | | | | ● |
 | US-22 Run evaluation | | | | ● |
+| US-23 Sign in and keep my work | ● | | ○ | |
+| US-24 Add, remove or restore a deadline | | | ● | |
+| US-25 Heavy-week warning | ○ | | ● | |
 | MS-01 Prompt injection | ○ | | ● | ○ |
 | MS-02 Malicious tool arguments | ○ | ○ | ○ | ● |
 | MS-03 Crafted PDF | | | ● | |
@@ -656,6 +730,8 @@ Nothing is unmapped.
 This is the end-to-end demo conversation. It uses only Tier 1 stories, in order. Course codes, tags, meeting days, prerequisites and the week-one anchor were checked against the real FA26 ingestion on 2026-12-13. The schedules in steps 4 and 6 come from the real solver on the same data (2026-12-13). Steps 7 to 14 use a sample CS 3780 syllabus written for the demo and marked as a sample on every page (team decision, 2026-12-14, U4 design plan Question 1). U4 generates it so that its text, pages and dates match these steps exactly. The request names CS 3700 because the CS 4820 lecture meets on Fridays, so "no Friday classes" and CS 4820 cannot both hold in FA26.
 
 **Setup (P4, before the demo):** US-17 and US-18 are done. Ingestion has run with `COURSE_TERM=FA26`, `SUBJECTS=CS` and `TODAY_OVERRIDE=2026-10-14`, and the app is started with `docker compose up --build`.
+
+> **Since 2026-12-16 (DEC-40, DEC-42):** the student first signs in or continues as a guest (US-23). "The sidebar" means the left sidebar (DEC-40): completed courses are entered in its Completed menu, and syllabi are uploaded in its Syllabi menu. `TODAY_OVERRIDE` is deferred (DEC-48), so the dates below are checked by hand, not by setting it.
 
 | # | Story | Student action or message | Expected result |
 |---|---|---|---|
@@ -674,4 +750,4 @@ This is the end-to-end demo conversation. It uses only Tier 1 stories, in order.
 | 13 | US-15 | "Export my confirmed deadlines to my calendar." | The router returns `export_calendar`. An `.ics` file downloads with **one** event: HW3, Fri 2026-10-02 23:59 America/New_York, described with "cs3780-syllabus.pdf, Schedule, p. 5" |
 | 14 | US-15 | Imports the `.ics` file into Google Calendar | HW3 appears on Friday, October 2 at 11:59 PM |
 
-**Optional Tier 2 additions** once they are built: "swap out the 8am" (US-07) after step 4, the follow-up "when is it due?" (US-13) after step 8, and "What's due this week?" (US-16) after step 12.
+**Optional Tier 2 additions** once they are built: "swap out the 8am" (US-07) after step 4, the follow-up "when is it due?" (US-13) after step 8, and "What's due this week?" (US-16, deferred) after step 12. Built since 2026-12-16: adding an extension and removing a deadline (US-24) after step 12, and the heavy-week warning (US-25) with the demo syllabi in `tests/fixtures/materials/demo/` (DEC-47).

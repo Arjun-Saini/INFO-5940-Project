@@ -82,3 +82,22 @@ Messages U5 can expect, besides those of the upload checks in BR-02:
 - If a student's edit or week-one date makes two documents agree, both rows stay. Confirming both puts the deadline in the calendar twice.
 - The `icalendar` library turns the two characters `\N` in any text into a line break. The round-trip test leaves that text out.
 - The U4 evaluation suites (citations, deadlines, injection) are Tier 2 and not built. The live tests use one syllabus that the team wrote, so they do not measure accuracy on real syllabi.
+
+## Direct edits of 2026-12-15 (recorded 2026-12-16)
+
+Made outside AI-DLC and recorded afterwards in `construction/plans/direct-edits-2026-12-15-change-plan.md` (DEC-43 to DEC-45, DEC-47). The rules are BR-48 to BR-59 in `functional-design/business-rules.md`.
+
+| Part | Code | Stories |
+|---|---|---|
+| Migration: optional source, `origin`, `note`, `removed` | `app/db/migrations/0402_student_deadlines.sql` | US-24 |
+| Add, remove, restore, the student's own rows | `app/tools/review.py` (`add`, `own_rows`, `remove`, `restore`, `removed`), `app/db/events_repo.py` (`insert`, `removed_for_courses`; `for_courses` leaves out removed rows) | US-24 |
+| Student-added events left out of conflicts | `app/tools/deadlines.py` | US-24 |
+| Export of a student-added event | `app/tools/export.py` | US-15 |
+| Week ahead | `app/tools/workload.py`, `app/models/workload.py` | US-25 |
+| Changed models | `app/models/events.py`: `EventStatus.REMOVED`, `Origin`, optional `document_id` and `source_chunk_id`, `note`, `is_students`; `ReviewRow.source` optional | |
+| Demo syllabi | `scripts/make_demo_syllabi.py`, `tests/fixtures/materials/demo/` (six PDFs and a README), `tests/materials/test_demo_syllabi.py` | US-24, US-25 |
+| Fakes | `tests/fakes/materials.py` | |
+
+New service actions: `add_deadline`, `own_deadlines`, `remove_deadline`, `restore_deadline`, `removed_deadlines`, `week_ahead`.
+
+**Verification:** `0402` was applied without errors to a copy of the `events` table on a local Postgres 16 without pgvector. The full migration chain on the project's Postgres with pgvector is **not checked**. Tests: see the U5 summary.

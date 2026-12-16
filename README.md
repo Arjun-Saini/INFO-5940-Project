@@ -184,7 +184,7 @@ The order is by when to start each item, which leaves time for it: exams 4 days 
 
 ### 10. Interface and themes
 
-A narrow icon rail on the left holds the pages (Plan, Deadlines, Traces), the student’s completed courses and syllabi, the account, and the theme. The Plan page shows the interpretation panel, the three schedules as tabs with a weekly calendar and the course list, and the assistant conversation beside them. Before any plan, a start screen offers example requests and a four-step guide that marks what is done and what comes next.
+A sidebar on the left, with each item’s name beside its icon, holds the pages (Plan and Deadlines, plus Traces for the team), the student’s completed courses and syllabi, the account, and the theme. The Plan page shows the interpretation panel, the three schedules as tabs with a weekly calendar and the course list, and the assistant conversation beside them. Before any plan, a start screen offers example requests and a four-step guide that marks what is done and what comes next.
 
 There are three themes: **Apple Studio** (light), **Warm Bento** (cream, with rounded cards) and **Academic Dark**. The choice is kept in the page address, so it survives a reload. The app uses fonts that macOS already has, so it makes no request to an outside font service.
 
@@ -192,13 +192,13 @@ There are three themes: **Apple Studio** (light), **Warm Bento** (cream, with ro
 
 Each request receives a `trace_id`. The trace records its action, intent, selected agent, tool names and arguments, durations, errors, model names, token use, and total latency. Traces never hold document text.
 
-The **Traces** page lists the requests with their intent, agent, latency, tokens, tool calls and errors. Choosing a request shows each of its steps with its duration and recorded details, so the team can tell whether the router chose the wrong intent, the search targeted the wrong passage, or the answer misstated a correctly retrieved one. The page also summarizes:
+The **Traces** page is for the team, never for students: it exists only when `DEVELOPER_MODE=true` is set in `.env`, and the service refuses trace requests otherwise. It lists the requests with their intent, agent, latency, tokens, tool calls and errors. Choosing a request shows each of its steps with its duration and recorded details, so the team can tell whether the router chose the wrong intent, the search targeted the wrong passage, or the answer misstated a correctly retrieved one. The page also summarizes:
 - the median and 95th-percentile latency;
 - tokens per request;
 - the tool error rate;
 - the number of requests with errors.
 
-Page loads are hidden unless asked for. Each browser session sees only its own requests, because traces include what was typed in the chat. Setting `TRACE_VIEWER_ALL_SESSIONS=true` in `.env` shows the team every session on that laptop.
+Page loads are hidden unless asked for. In developer mode the page shows every session on that computer, so it stays off (the default) whenever students use the app, because traces include what was typed in the chat.
 
 ### 12. Evaluation
 
@@ -277,7 +277,7 @@ An answer usually takes 20 to 40 seconds and can take longer. A guest's work is 
 
 **Known security limitations.** Streamlit cannot set custom HTTP security headers, so the app relies on being reachable only from your own machine. The database is not encrypted by the app, so turn on your laptop's disk encryption (FileVault or BitLocker). Accounts protect each student's work from other people using the same laptop, but anyone with access to the database can read it.
 
-The app is available at `http://localhost:8501`. The `.env` file is excluded from version control. Internet is needed only for setup (installing Ollama, pulling models, building the image); the app itself runs offline. The 8B model needs roughly 8 GB of free memory.
+The app is available at `http://localhost:8501`. For the team’s Traces page, set `DEVELOPER_MODE=true` in `.env` and restart the app; leave it `false` when students use it. The `.env` file is excluded from version control. Internet is needed only for setup (installing Ollama, pulling models, building the image); the app itself runs offline. The 8B model needs roughly 8 GB of free memory.
 
 ## Timeline
 
@@ -308,7 +308,7 @@ docker-compose.yml           # Streamlit app and PostgreSQL services
 Dockerfile                   # The app image
 .env.example                 # Settings, with comments
 app/
-  ui/                        # Streamlit pages, the rail, themes (theme.css), accounts, traces
+  ui/                        # Streamlit pages, the sidebar, themes (theme.css), accounts, traces
   agents/                    # Planner and materials agents, and the shared tool-calling loop
   tools/                     # Python tools: courses, prerequisites, solver, materials, deadlines,
                              #   review, export, workload, traces

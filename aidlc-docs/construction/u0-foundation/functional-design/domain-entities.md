@@ -24,6 +24,13 @@
 | `event_audit` | `id` | `event_id`, `at`, `before`, `after` |
 | `sections` (changed) | | adds `enroll_group` |
 
+**Later migrations that change these tables or add new ones** (added 2026-12-16, direct edits change plan):
+
+| Migration | Unit | Change |
+|---|---|---|
+| `0402_student_deadlines.sql` | U4 | `events.document_id` and `source_chunk_id` become optional; new `origin` (`syllabus` or `student`) and `note`; a check that syllabus events have a source; the `removed` status. See the U4 domain entities |
+| `0501_accounts.sql` | U5 | New table `accounts(username PK, password_hash, session_id UNIQUE, created_at)`. One account owns one session (FR-ACC-04) |
+
 U0 adds the `documents` and `event_audit` tables only. Their Pydantic models, `DocumentMeta` and `EventAudit`, are added in U4 (team note, 2026-12-13).
 
 Requirement categories and workload signals get no tables, because they are deferred (DEC-28) or Tier 2.

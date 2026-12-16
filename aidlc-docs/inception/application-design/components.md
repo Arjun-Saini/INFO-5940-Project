@@ -12,7 +12,11 @@ Components marked 🔒 hold security-critical logic, which NFR-SEC-11 requires t
 |---|---|---|---|---|---|
 | UI-1 | Chat page | `app/ui/chat.py` | UX | The main page: the chat input and transcript, the **completed-courses sidebar** (multiselect plus free text), the **interpretation panel** (edit constraints and topic sets, the "default" credit-range label, pin or exclude solver-chosen courses), the **schedule comparison** (A, B and C, weekly view, conditions, "Keep this schedule"), the **citation viewer**, upload, and progress feedback (`st.status`). Calls only `app/service.py` | US-01–04, 07, 09, 11–13 |
 | UI-2 | Deadline review page | `app/ui/deadlines.py` | UX | The per-document review table (wording, interpreted date, source, status), editing and confirming rows, the per-course anchor override, and the `.ics` download button. Calls only `app/service.py` | US-14, 15 |
-| UI-3 | Trace viewer page | `app/ui/traces.py` | UX | Lists and filters traces and shows a trace's details. Calls only `app/service.py` | US-21 |
+| UI-3 | Trace viewer page | `app/ui/traces.py` | UX | Lists and filters traces and shows a trace's details, with request stats. **Developers only** (direct edits plan, 2026-12-16): shown only when `DEVELOPER_MODE=true`, and the service refuses it otherwise (DEC-46). Calls only `app/service.py` | US-21 |
+| UI-4 | Rail and themes | `app/ui/sidebar.py`, `app/ui/theme.py`, `app/ui/theme.css` | UX | (direct edits plan, 2026-12-16) The sidebar that is always visible, about 220 px wide with names beside the icons (Plan, Deadlines, Traces for developers, Completed, Syllabi, account), and the three themes at its foot (DEC-40, 41, 49) | US-01, 11, 23 |
+| UI-5 | Sign-in screen and account menu | `app/ui/account.py` | UX (secondary PLAN) | (direct edits plan, 2026-12-16) Sign up, sign in, continue as a guest, keep a guest's work, log out. Restores the chat from the session (DEC-42) | US-23 |
+| UI-6 | Week card and alert | `app/ui/week.py` | UX (secondary MAT) | (direct edits plan, 2026-12-16) A toast once per visit, and a card with the suggested order (DEC-43) | US-25 |
+| UI-7 | Start guide and exact passage | `app/ui/guide.py`, `app/ui/text.py` | UX | (direct edits plan, 2026-12-16) The four-step guide, and the lines of a source passage that hold the date wording (DEC-40, 44) | US-14 |
 
 ---
 
@@ -49,7 +53,7 @@ Components marked 🔒 hold security-critical logic, which NFR-SEC-11 requires t
 | T-4 | `solve_schedule` | `solve_tool.py` (tool wrapper) | DATA | Planner | Input is `ConstraintChanges` only, and the implementation calls **SV-2**. The model never passes raw solver inputs | US-07, MS-02 |
 | T-5 | `search_materials` | `materials.py` | MAT | Materials | Hybrid retrieval: full-text plus pgvector, course and document filters, 20 + 20 results fused with RRF, top 5 returned | US-12 |
 | T-6 | `extract_deadlines` | `deadlines.py` | MAT | Materials | Candidate events from a document. The `document_id` must pass `ownership.require_document`. The model extracts wording, and dates are resolved through DT-1 | US-14, 16 |
-| T-7 | `export_ics` | `export.py` | MAT | Materials | Builds an `.ics` file from **confirmed** events only, using `icalendar`. Takes **no model arguments**: the session comes from `AgentContext` | US-15 |
+| T-7 | `export_ics` | `export.py` | MAT | Materials | Builds an `.ics` file from **confirmed** events only, using `icalendar`. A student-added event is described as added by the student, with the note (DEC-45). Takes **no model arguments**: the session comes from `AgentContext` | US-15 |
 
 Every model-callable tool receives `(args, ctx: AgentContext)`. Its input model never contains a session ID or student data such as completed courses; those come from `ctx` (AD-12).
 
@@ -93,6 +97,9 @@ Every model-callable tool receives `(args, ctx: AgentContext)`. Its input model 
 | FN-6 | Session state | `app/state.py` | PLAN | The `SessionState` model (with a schema version), `load_state` and `save_state` as one `jsonb` document (Q3:A), and the running summary trigger (Tier 2) | US-01, 09, 13 |
 | FN-7 | Tracing and logging | `app/tracing.py` | UX | Creates `Trace`, records spans for tools and model calls, writes `record_trace`, and configures the structured logger (SECURITY-03). Never stores document text | US-21 |
 | FN-8 | Errors 🔒 | `app/errors.py` | SHARED | `UserFacingError`, `safe_call` and the top-level handler: log with the `trace_id`, return a generic message, fail closed (SECURITY-15) | All |
+| AC-1 | Accounts 🔒 | `app/accounts.py`, `app/db/accounts_repo.py`, `app/models/accounts.py` | PLAN | (direct edits plan, 2026-12-16) Username and password rules, scrypt hashing, constant-time compare, the dummy hash for unknown usernames, the lockout after 5 failures. One account owns one session ID (FR-ACC, NFR-SEC-12) | US-23 |
+| WL-1 | Week-ahead load | `app/tools/workload.py`, `app/models/workload.py` | MAT | (direct edits plan, 2026-12-16) Deterministic, no model: kind from the name, weight, start-by day, and the heavy, normal or light level (FR-DL-09) | US-25 |
+| TR-1 | Trace summaries | `app/tools/traces.py`, `app/models/traces.py` | UX | (direct edits plan, 2026-12-16) Turns stored traces into summaries, spans and stats (nearest-rank percentiles) for UI-3 | US-21 |
 | FN-9 | Shared models | `app/models/{courses,derived,planning,materials,events}.py` | SHARED (each area owns its file) | Pydantic models shared across components. This is the neutral module that lets the solver and the checker share **only data models** (Q4:A). It holds no logic beyond validators. Listed in technical-environment.md §1 (AD-09) | All |
 
 ---
@@ -115,10 +122,11 @@ Every model-callable tool receives `(args, ctx: AgentContext)`. Its input model 
 | FR-REF | AG-3, T-4, SV-2 |
 | FR-SEL | SV-1, FN-6 |
 | FR-MAT | SV-3, UP-1, T-5, AG-4, CV-1, UI-1 |
-| FR-DL | T-6, T-7, DT-1, UI-2, FN-5 (`events_repo`) |
+| FR-DL | T-6, T-7, DT-1, UI-2, UI-6, WL-1, FN-5 (`events_repo`) |
 | FR-RTE | AG-1, SV-1 |
 | FR-AGT | AG-2, AG-3, AG-4 |
 | FR-MEM | FN-6, AG-1 |
-| FR-TRC | FN-7, UI-3 |
+| FR-TRC | FN-7, UI-3, TR-1 |
+| FR-ACC | AC-1, UI-5, SV-1 |
 | FR-EVAL | EV-1 |
-| FR-UI | UI-1, UI-2, UI-3 |
+| FR-UI | UI-1–UI-7 |

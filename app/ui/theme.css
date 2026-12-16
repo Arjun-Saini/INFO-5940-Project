@@ -23,51 +23,68 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 hr { border-color: var(--cp-border) !important; }
 a { color: var(--cp-accent-text); }
 
-/* --- Icon rail --- */
+/* --- Sidebar (DEC-40): about 220 px, each item an icon and its name on one row --- */
 /* Always in place: Streamlit remembers a collapsed sidebar in the browser and slides it away,
-   and the rail has no button to bring it back. */
+   and the sidebar has no button to bring it back. */
 section[data-testid="stSidebar"], section[data-testid="stSidebar"][data-collapsed="true"] {
   transform: none !important; visibility: visible !important; position: relative !important;
 }
 section[data-testid="stSidebar"] {
-  width: 92px !important; min-width: 92px !important; max-width: 92px !important;
+  width: 224px !important; min-width: 224px !important; max-width: 224px !important;
   background: var(--cp-rail) !important; border-right: 1px solid var(--cp-rail-edge) !important;
 }
 [data-testid="stSidebarHeader"], [data-testid="stSidebarCollapseButton"],
 [data-testid="stSidebarResizeHandle"], [data-testid="stSidebarNav"] { display: none !important; }
 [data-testid="stSidebarContent"] { padding: 0 !important; overflow: visible !important; }
-[data-testid="stSidebarUserContent"] { padding: 18px 10px 18px !important; min-height: 100vh; }
+[data-testid="stSidebarUserContent"] { padding: 18px 12px 18px !important; min-height: 100vh; }
 [data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] {
-  gap: 6px; align-items: center; min-height: calc(100vh - 36px);
+  gap: 4px; align-items: stretch; min-height: calc(100vh - 36px);
 }
 .cp-logo {
   width: 40px; height: 40px; border-radius: 11px; background: var(--cp-accent); color: #fff;
   display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
   font-weight: 700; font-size: 14px; letter-spacing: -0.02em; font-family: var(--cp-font);
 }
+.cp-brand { display: flex; align-items: center; gap: 10px; padding: 0 6px 16px; }
+.cp-brand .cp-logo { width: 34px; height: 34px; border-radius: 10px; margin: 0; font-size: 13px; }
+.cp-brand span {
+  font-family: var(--cp-font); font-size: 17px; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--cp-rail-active-text);
+}
 section[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"],
 section[data-testid="stSidebar"] [data-testid="stPopover"] button,
 section[data-testid="stSidebar"] [data-testid="stButton"] button {
-  width: 68px !important; min-height: 56px; padding: 8px 2px 6px !important;
-  border-radius: 12px !important; border: none !important; background: transparent !important;
+  width: 100% !important; min-height: 42px; padding: 8px 12px !important;
+  border-radius: 10px !important; border: none !important; background: transparent !important;
   color: var(--cp-rail-text) !important; box-shadow: none !important;
-  display: flex !important; flex-direction: column !important; align-items: center !important;
-  justify-content: center !important; gap: 3px !important;
+  display: flex !important; flex-direction: row !important; align-items: center !important;
+  justify-content: flex-start !important; gap: 12px !important;
 }
+section[data-testid="stSidebar"] [data-testid="stElementContainer"] { margin: 0 !important; }
+/* Popovers and buttons with a tooltip sit in wrappers as wide as their text: stretch them, so a
+   whole row highlights. */
+section[data-testid="stSidebar"] [data-testid="stLayoutWrapper"]:has(> [data-testid="stPopover"]),
+section[data-testid="stSidebar"] [data-testid="stPopover"] > div,
+section[data-testid="stSidebar"] [data-testid="stPopover"] > div > div,
+section[data-testid="stSidebar"] [data-testid="stTooltipIcon"],
+section[data-testid="stSidebar"] [data-testid="stTooltipHoverTarget"] { width: 100% !important; }
+section[data-testid="stSidebar"] [data-testid="stPopover"],
+section[data-testid="stSidebar"] [data-testid="stPageLink"],
+section[data-testid="stSidebar"] [data-testid="stButton"] { width: 100% !important; }
 section[data-testid="stSidebar"] button span[data-has-shortcut] {
-  display: flex !important; flex-direction: column !important; align-items: center !important;
-  gap: 3px !important;
+  display: flex !important; flex-direction: row !important; align-items: center !important;
+  gap: 12px !important;
 }
 section[data-testid="stSidebar"] [data-testid="stPopoverButton"] div[aria-hidden="true"] {
   display: none !important;
 }
-section[data-testid="stSidebar"] [data-testid="stPopoverButton"] > div { justify-content: center; }
+section[data-testid="stSidebar"] [data-testid="stPopoverButton"] > div { justify-content: flex-start; }
 section[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] *,
 section[data-testid="stSidebar"] button * {
-  color: inherit !important; font-size: 11px !important; font-weight: 500 !important;
-  line-height: 1.2 !important; margin: 0 !important; text-align: center;
+  color: inherit !important; font-size: 14px !important; font-weight: 500 !important;
+  line-height: 1.25 !important; margin: 0 !important; text-align: left;
 }
-section[data-testid="stSidebar"] [data-testid="stIconMaterial"] { font-size: 22px !important; }
+section[data-testid="stSidebar"] [data-testid="stIconMaterial"] { font-size: 20px !important; }
 section[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"]:hover,
 section[data-testid="stSidebar"] button:hover {
   background: var(--cp-rail-active) !important; color: var(--cp-rail-active-text) !important;
@@ -75,24 +92,49 @@ section[data-testid="stSidebar"] button:hover {
 section[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"][aria-current="page"],
 section[data-testid="stSidebar"] .st-key-rail-current [data-testid="stPageLink-NavLink"] {
   background: var(--cp-rail-active) !important; color: var(--cp-rail-active-text) !important;
+  font-weight: 600 !important;
 }
 .st-key-rail-themes {
-  position: fixed !important; left: 8px; bottom: 14px; z-index: 5;
+  position: fixed !important; left: 12px; bottom: 14px; z-index: 5;
   background: var(--cp-rail-active); border-radius: 14px;
-  padding: 6px 0 4px; width: 76px !important; align-items: center;
+  padding: 8px 6px 6px; width: 200px !important;
 }
-.st-key-rail-themes [data-testid="stButton"] button { min-height: 48px; width: 64px !important; }
+section[data-testid="stSidebar"] .st-key-rail-theme-row {
+  gap: 4px !important; justify-content: space-between; flex-wrap: nowrap !important;
+}
+section[data-testid="stSidebar"] .st-key-rail-theme-row [data-testid="stElementContainer"],
+section[data-testid="stSidebar"] .st-key-rail-theme-row [data-testid="stButton"] {
+  width: auto !important; min-width: 0 !important; flex: 1 1 0 !important; margin: 0 !important;
+}
+section[data-testid="stSidebar"] .st-key-rail-themes [data-testid="stButton"] button {
+  min-height: 52px; padding: 6px 2px !important; flex-direction: column !important;
+  justify-content: center !important; align-items: center !important; gap: 3px !important;
+}
+section[data-testid="stSidebar"] .st-key-rail-themes button span[data-has-shortcut] {
+  flex-direction: column !important; align-items: center !important; gap: 3px !important;
+}
+section[data-testid="stSidebar"] .st-key-rail-themes button * {
+  font-size: 11px !important; text-align: center; white-space: nowrap;
+}
+section[data-testid="stSidebar"] .st-key-rail-themes [data-testid="stIconMaterial"] {
+  font-size: 20px !important;
+}
 .st-key-rail-themes [data-testid="stElementContainer"] { margin: 0 !important; }
 .st-key-rail-themes [data-testid="stBaseButton-primary"] {
   outline: 2px solid var(--cp-accent) !important; color: var(--cp-rail-active-text) !important;
   background: var(--cp-rail) !important;
 }
 .cp-rail-label {
-  font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--cp-rail-text);
-  text-align: center; padding-bottom: 2px;
+  font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--cp-rail-text);
+  padding: 0 6px 2px;
 }
 
 /* --- Popovers, menus and dialogs --- */
+/* Streamlit's own dialogs, such as "Page not found": white with light text in the dark theme. */
+[data-testid="stDialog"] > div { background: var(--cp-surface) !important; }
+[data-testid="stDialog"] section[role="dialog"], [data-testid="stDialog"] section[role="dialog"] * {
+  color: var(--cp-text) !important;
+}
 [data-testid="stPopoverBody"], div[data-baseweb="popover"] > div {
   background: var(--cp-surface) !important; color: var(--cp-text) !important;
   border: 1px solid var(--cp-border) !important; border-radius: var(--cp-radius) !important;

@@ -200,22 +200,26 @@ def week_ahead(session_id: str, today: date | None = None) -> WeekLoad:
 # --- Traces (FR-TRC-02) -------------------------------------------------------------------------
 
 
-def can_see_all_traces() -> bool:
-    return get_settings().trace_viewer_all_sessions
+NOT_AVAILABLE = "This page isn't available."
 
 
-def list_traces(
-    session_id: str, *, all_sessions: bool = False, page_loads: bool = False
-) -> list[TraceDetail]:
-    """The newest traces of this session, or of every session if the setting allows it. Reading
-    them is not traced, so the viewer doesn't fill its own list."""
+def developer_mode() -> bool:
+    """Whether the team's trace viewer is on (DEC-46). Students never see it."""
+    return get_settings().developer_mode
+
+
+def list_traces(session_id: str, *, page_loads: bool = False) -> list[TraceDetail]:
+    """The newest traces of every session on this computer, in developer mode only: checked here,
+    not just hidden in the UI (NFR-SEC-08). Reading them is not traced, so the viewer doesn't fill
+    its own list."""
+    if not developer_mode():
+        raise UserFacingError(NOT_AVAILABLE)
     try:
         _SESSION_ID.validate_python(session_id)
     except ValidationError as exc:
         raise UserFacingError("This session isn't valid. Reload the page.") from exc
-    scope = None if all_sessions and can_see_all_traces() else session_id
     try:
-        return traces.recent(scope, page_loads=page_loads)
+        return traces.recent(None, page_loads=page_loads)
     except Exception as exc:
         raise UserFacingError("Can't read the traces right now.") from exc
 

@@ -6,6 +6,7 @@ from datetime import UTC, date, datetime, time
 
 from hypothesis import strategies as st
 
+from app.models.accounts import Account
 from app.models.chat import ClarifyOption, PendingClarification, RouteDecision, RouteDetails
 from app.models.courses import DAYS, Course, Meeting, Section
 from app.models.derived import DerivedRecordEnvelope, PrereqRecord, PrereqRule, RecordStatus
@@ -20,6 +21,8 @@ from app.models.planning import (
     TopicCourse,
     TopicSet,
 )
+from app.models.traces import TraceDetail, TraceSpan, TraceStats, TraceSummary
+from app.models.workload import WeekItem, WeekLoad
 from app.state import SessionState, Turn
 from app.tools.dates import NEW_YORK
 from tests.fakes.catalog import all_courses
@@ -428,4 +431,71 @@ documents = st.builds(
     DocumentMeta, document_id=words, course_id=course_ids, filename=words,
     page_count=st.integers(1, 100), uploaded_at=st.datetimes(timezones=st.just(UTC)),
     deadlines_extracted=st.booleans(), already_uploaded=st.booleans(),
+)  # fmt: skip
+
+
+# --- Added 2026-12-16 (direct edits code plan, step 6): accounts, week ahead, traces
+
+
+_own_statuses = st.sampled_from([EventStatus.CONFIRMED, EventStatus.REMOVED])
+
+
+@st.composite
+def student_events(draw, status=_own_statuses):
+    """A deadline the student added: no document and no source chunk (BR-48)."""
+    value = draw(due_dates)
+    return CandidateEvent(
+        event_id=f"own-{draw(st.uuids()).hex[:16]}", document_id=None,
+        course_id=draw(course_ids), assignment=draw(words), original_wording=draw(words),
+        interpreted=value, all_day=not isinstance(value, datetime), source_chunk_id=None,
+        status=draw(status), origin="student", note=draw(st.just("") | words),
+    )  # fmt: skip
+
+
+session_ids = st.from_regex(r"[A-Za-z0-9-]{1,64}", fullmatch=True)
+usernames = st.from_regex(r"[a-z0-9][a-z0-9._-]{2,31}", fullmatch=True)
+accounts = st.builds(Account, username=usernames, session_id=session_ids)
+
+kinds = st.sampled_from(["exam", "project", "homework", "quiz", "other"])
+week_items = st.builds(
+    WeekItem, event_id=words, course_id=course_ids, assignment=words, kind=kinds,
+    due=calendar_days, due_text=words, start_by=calendar_days, confirmed=st.booleans(),
+)  # fmt: skip
+week_loads = st.builds(
+    WeekLoad, level=st.sampled_from(["none", "light", "normal", "heavy"]), start=calendar_days,
+    end=calendar_days, items=st.lists(week_items, max_size=4),
+    exams=st.lists(week_items, max_size=2), weight=st.integers(0, 40),
+    undated=st.integers(0, 9), unconfirmed=st.integers(0, 9),
+)  # fmt: skip
+
+_ms = st.integers(0, 600_000)
+_values = st.none() | words | st.integers(-9, 9999) | st.booleans()
+_attrs = st.dictionaries(words, _values, max_size=3)
+trace_spans = st.builds(
+    TraceSpan, name=words, kind=st.sampled_from(["step", "model", "tool"]), duration_ms=_ms,
+    error=st.none() | words, attrs=_attrs,
+)  # fmt: skip
+_summary = dict(
+    trace_id=words,
+    session_id=session_ids,
+    started_at=st.datetimes(timezones=st.just(UTC)),
+    action=words,
+    intent=st.none() | words,
+    agent=st.none() | words,
+    has_error=st.booleans(),
+    latency_ms=_ms,
+    tokens=st.integers(0, 100_000),
+    tool_calls=st.integers(0, 20),
+    tool_errors=st.integers(0, 20),
+)
+trace_summaries = st.builds(TraceSummary, **_summary)
+trace_details = st.builds(
+    TraceDetail, **_summary, error=st.none() | words, spans=st.lists(trace_spans, max_size=4)
+)
+trace_stats = st.builds(
+    TraceStats, requests=st.integers(0, 500), errors=st.integers(0, 500),
+    median_ms=st.none() | _ms, p95_ms=st.none() | _ms,
+    tokens_per_request=st.none() | st.floats(0, 1e6, allow_nan=False),
+    tool_calls=st.integers(0, 500), tool_errors=st.integers(0, 500),
+    by_intent=st.dictionaries(words, st.integers(0, 99), max_size=4),
 )  # fmt: skip

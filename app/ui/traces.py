@@ -29,15 +29,11 @@ def show(page: Store) -> None:
     )
     scope, loads = st.columns([2, 1], vertical_alignment="bottom")
     with scope:
-        everyone = False
-        if service.can_see_all_traces():
-            everyone = st.toggle("All sessions on this laptop", key="traces-all")
-        else:
-            st.caption("Showing this session's requests.")
+        st.caption("Developer mode: every session's requests on this computer.")
     with loads:
         page_loads = st.toggle("Include page loads", key="traces-loads")
     try:
-        shown = service.list_traces(page.session_id, all_sessions=everyone, page_loads=page_loads)
+        shown = service.list_traces(page.session_id, page_loads=page_loads)
     except service.UserFacingError as exc:
         st.error(text.plain(str(exc)))
         return

@@ -949,3 +949,61 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - direct edits change plan, gate
 
 ---
+
+## Direct Edits Change Plan Approval
+**Timestamp**: 2026-12-16T03:44:00Z
+**User Input**: "Approve & Continue, also, you use traces on the sidebar, but the user shouldn't be able to see it, only the developer should see it"
+**Status**: Approved by Saifei: the change plan. Questions 4 to 9 have no answers yet. New change request: the Traces page must be visible to developers only
+**AI Response**: "Recorded. The change request alters DEC-46, so the design is fixed in the plan first and the code follows through a code plan. Asked how developers are told apart from students, and whether the recommended answers to Questions 4 to 9 stand."
+**Context**: CONSTRUCTION - direct edits change plan approved, with a change request to DEC-46. Requirements impact check (standing rule 1): FR-TRC-02 and US-21 say the viewer is for the team, so they agree with the request; FR-UI-01 lists the trace viewer among the Streamlit pages and needs a note that it is for developers only
+
+---
+
+## Direct Edits Design Documents Updated
+**Timestamp**: 2026-12-16T03:53:02Z
+**User Input**: (none, steps 1 to 9 and 11 of the approved change plan). Answers to change plan Questions 4 to 10 given in chat: Question 10, "Developer mode in .env"; Questions 4 to 9, "Yes, A for all"
+**AI Response**: "Updated requirements.md (DEC-40 to DEC-49, FR-ACC-01 to 04, FR-DL-08, FR-DL-09, FR-UI-05, NFR-SEC-08, NFR-SEC-12, DEVELOPER_MODE, §8, §9, deferrals), stories.md (US-23 to US-25 new; US-05, 13, 14, 15, 16, 19, 21, 22, coverage, persona map and demo script updated), the application design, the U4 functional design (migration 0402, BR-48 to BR-59), the U0 data model note, the U4 and U5 code summaries, the U5 Tier 2 plan (a note for Elise) and aidlc-state.md. Found while checking: the alert reads deadlines that are not yet confirmed, and a restored syllabus deadline goes back to review. The documents say so. Commit 9da5887 (traces, README, the first version of the plan) is on main without a pull request, and the plan says so."
+**Context**: CONSTRUCTION - direct edits, design documents. Requirements impact check (standing rule 1): requirements.md and stories.md changed as approved in the change plan. The documents agree with each other. The code differs from them in three places, which the code plan fixes
+
+---
+
+## Direct Edits Code Plan, Approval Requested
+**Timestamp**: 2026-12-16T03:53:02Z
+**User Input**: (none, approval prompt)
+**AI Response**: "Wrote construction/plans/direct-edits-code-generation-plan.md: 9 steps and 1 question. Fixes the trace viewer (developers only, DEVELOPER_MODE), the NetID line on sign-up, and the missing property tests (PBT-02, PBT-03). Approval prompt: Request Changes / Approve & Continue."
+**Context**: CONSTRUCTION - direct edits, code plan gate. Requirements impact check: none beyond the change plan
+
+---
+
+## Direct Edits Code Plan Approval, with a Change Request
+**Timestamp**: 2026-12-16T03:54:00Z
+**User Input**: "Use A, also can you make the sidebar bigger"
+**Status**: Approved by Saifei: the direct edits code plan, Question 1 answered A. New change request: a bigger rail (changes DEC-40)
+**AI Response**: "Recorded. 'Bigger' can mean several layouts, so asked which before changing the design. The rail change is added to the design and the code plan before any code."
+**Context**: CONSTRUCTION - direct edits, code plan gate approved. Requirements impact check (standing rule 1): FR-UI-01 and DEC-40 describe the rail, so DEC-40 changes; no new requirement
+
+---
+
+## Direct Edits Design Updated for the Wider Sidebar
+**Timestamp**: 2026-12-16T04:00:00Z
+**User Input**: "Wide, labels beside icons (Recommended)" (answer to the sidebar question)
+**AI Response**: "Recorded as change plan Question 11:A. DEC-40 updated in requirements.md, the demo script note in stories.md and UI-4 in components.md. Added as step 3a of the code plan before any code."
+**Context**: CONSTRUCTION - direct edits, design change before code. Requirements impact check (standing rule 1): DEC-40 changed; no requirement or story criterion changed
+
+---
+
+## Direct Edits Code Generated
+**Timestamp**: 2026-12-16T04:08:10Z
+**User Input**: (none, steps 1 to 9 of the approved code plan)
+**AI Response**: "Generated the code: DEVELOPER_MODE replaces TRACE_VIEWER_ALL_SESSIONS; the Traces page and its sidebar item exist only in developer mode, and service.list_traces refuses otherwise; the NetID line on both sign-up forms; the property tests for the new models, the week ahead and percentiles; the wider sidebar; the README. Decisions G1 to G3 recorded in the plan (G1: Streamlit's dialogs now follow the theme, found unreadable in dark mode during the browser check). 912 tests pass, 47 skipped; ruff check clean; mypy clean except the stubs that were missing before. Checked in a browser with fakes. Not checked: Postgres with pgvector and the real models. Nothing committed."
+**Context**: CONSTRUCTION - direct edits, code generation. Requirements impact check (standing rule 1): no impact; G1 to G3 change no requirement or story
+
+---
+
+## Direct Edits Code Review, Approval Requested
+**Timestamp**: 2026-12-16T04:08:10Z
+**User Input**: (none, approval prompt)
+**AI Response**: "Code Generation Complete - direct edits. Review app/config.py, app/service.py, app/ui/{chat,sidebar,traces,account,theme}.py, app/ui/theme.css, .env.example, README.md and the tests, with the plan construction/plans/direct-edits-code-generation-plan.md. Approval prompt: Request Changes / Approve & Continue."
+**Context**: CONSTRUCTION - direct edits, code review gate
+
+---

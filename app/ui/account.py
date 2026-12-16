@@ -19,6 +19,9 @@ from app.ui.session import Store
 NAME = "account"  # the signed-in username; absent for a guest
 
 
+NO_NETID = "Pick any name. Don't use your NetID."  # FR-ACC-01, NFR-SEC-16
+
+
 def gate() -> bool:
     """True once the student has signed in or chosen to continue as a guest."""
     if "store" in st.session_state:
@@ -81,6 +84,7 @@ def _screen() -> None:
                 "Username", key="signup-name", autocomplete="username",
                 help="3 to 32 letters, digits, dots, dashes or underscores.",
             )  # fmt: skip
+            st.caption(NO_NETID)
             password = st.text_input(
                 "Password", type="password", key="signup-password",
                 autocomplete="new-password", help="At least 8 characters.",
@@ -113,7 +117,7 @@ def _attempt(action: Callable[[], Account]) -> None:
 
 def rail(page: Store) -> None:
     name = username()
-    label = (name if len(name) <= 10 else name[:9] + "…") if name else "Guest"
+    label = (name if len(name) <= 18 else name[:17] + "…") if name else "Guest"
     with st.popover(
         label, icon=":material/account_circle:", key="rail-account",
         help="Your account" if name else "Using CoursePilot as a guest",
@@ -135,6 +139,7 @@ def rail(page: Store) -> None:
         )
         with st.form("keep-form", border=False):
             new = st.text_input("Username", key="keep-name", autocomplete="username")
+            st.caption(NO_NETID)
             password = st.text_input(
                 "Password", type="password", key="keep-password", autocomplete="new-password",
                 help="At least 8 characters.",

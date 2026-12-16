@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from app import service
 from app.ui import (
     account,
     conversation,
@@ -88,6 +89,8 @@ def deadlines_page() -> None:
 
 def traces_page() -> None:
     theme.apply()
+    if not service.developer_mode():  # the page isn't registered then; this is a second check
+        st.switch_page(PLAN)
     if not _entered("traces"):
         return
     page = store()
@@ -118,7 +121,11 @@ TRACES = st.Page(
     icon=":material/monitoring:",
     url_path="traces",
 )
-sidebar.PAGES["plan"], sidebar.PAGES["deadlines"], sidebar.PAGES["traces"] = (
-    PLAN, DEADLINES, TRACES,
-)  # fmt: skip
-st.navigation([PLAN, DEADLINES, TRACES], position="hidden").run()
+sidebar.PAGES["plan"], sidebar.PAGES["deadlines"] = PLAN, DEADLINES
+pages = [PLAN, DEADLINES]
+if service.developer_mode():  # the team's trace viewer (DEC-46): students never get the page
+    sidebar.PAGES["traces"] = TRACES
+    pages.append(TRACES)
+else:
+    sidebar.PAGES.pop("traces", None)
+st.navigation(pages, position="hidden").run()

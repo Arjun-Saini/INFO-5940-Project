@@ -88,7 +88,16 @@ Either through chat (`handle_message`, then **[model]** router returns `export_c
 2. `icalendar` builds the file: America/New_York with a VTIMEZONE, timed or all-day events, and a source description for each.
 3. Return `IcsFile`, or `NothingToExport` if no events are confirmed.
 
-### F10: "What's due this week?" (Tier 2)
+### F8a: Add, remove or restore a deadline (direct edits plan, 2026-12-16)
+`add_deadline` → `ownership.require_active_course` → validate name, date and note → `review.add` stores a `confirmed` event with `origin = student` and no source, plus an audit record. `remove_deadline` and `restore_deadline` → `ownership.require_event` → `review.remove` or `review.restore` sets `removed`, or the status it goes back to, works out conflicts for the course again (student-added events never take part), and audits every change in one transaction.
+
+### F8b: Week-ahead alert (direct edits plan, 2026-12-16)
+Every page → `week_ahead` → `workload.week_for` reads the dated, not-removed events of the active courses for the next 7 days → `assess` gives the kinds, weights, start-by days and level. The UI toasts once per visit for a heavy or exam week. No model call.
+
+### F8c: Sign in (direct edits plan, 2026-12-16)
+`sign_in` or `sign_up` → `accounts` (hash, compare, lockout) → `accounts_repo` → the account's session ID goes into server-side session state. Every later call uses that session ID. Log out clears the session state except the theme.
+
+### F10: "What's due this week?" (Tier 2, deferred, DEC-48)
 `handle_message` →
 1. **[model]** The router returns `ask_deadline`.
 2. `dates.today()` and `week_range` give the date range. `events_repo` returns the confirmed events in range for the active courses.
@@ -110,6 +119,9 @@ Either through chat (`handle_message`, then **[model]** router returns `export_c
 1. Validate each envelope against its Pydantic schema.
 2. **Run every check of `trust_gate`**, (a) to (f), on every rule. Only a rule that passes is loaded as trusted.
 3. Replace the term's rows in one transaction. Return `SeedReport`.
+
+### F12a: Trace viewer, developers only (direct edits plan, 2026-12-16)
+The Traces page and `/traces` exist only when `developer_mode()` is true. Then `list_traces` → `traces_repo.recent(None, limit)` → `traces.recent` and `traces.summary`. When it is false, the rail has no Traces icon, the page says it is not available, and `list_traces` returns nothing (DEC-46).
 
 ### F13: Evaluation (P4)
 `python -m eval.run` → each suite calls `app.service` (end to end) or the tools directly (unit-level suites) with a fixed `TODAY_OVERRIDE` → the report records counts, metrics, configuration, tokens and latency.

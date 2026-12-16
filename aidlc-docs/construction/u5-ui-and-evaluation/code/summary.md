@@ -60,7 +60,7 @@ Several are over the 30 s soft target of NFR-PERF-01. In the 112 s answer, one m
 
 ## Known limits
 
-- Reloading the browser tab starts a new session. The conversation, kept schedule and documents are no longer shown.
+- Reloading the browser tab starts a new session. The conversation, kept schedule and documents are no longer shown. **Since 2026-12-16:** signing in again brings them back (FR-ACC-04). A guest still loses them.
 - Pin and exclude discard changes in the panel that were not yet used with "Find schedules".
 - Web and email addresses that are copied from a reply contain an invisible character, which keeps them from becoming links (G2).
 - An action that is chosen during a slow answer waits until the answer is there.
@@ -70,3 +70,31 @@ Several are over the 30 s soft target of NFR-PERF-01. In the 112 s answer, one m
 - **Service (all):** every action loads the whole session and saves all of it, without a lock. The UI now prevents overlaps, but another caller would have to as well.
 - **Planner (Saifei):** "You haven't met the prerequisites for CS 3780" does not say what is missing. The infeasible reply has no cards, so the student cannot look it up there.
 - **Course data (Arjun):** the recorded reason of an uncertain rule, such as "model score 0.10 is below 0.8", is technical. The UI shows it last, in small print.
+
+## Direct edits of 2026-12-15 (recorded 2026-12-16)
+
+Made by Saifei with Claude outside AI-DLC, and recorded afterwards in `construction/plans/direct-edits-2026-12-15-change-plan.md` (DEC-40 to DEC-49, approved by Saifei 2026-12-16, team to confirm in the pull request). Commits `c52a05c`, `e43de91` and `9da5887` on `main`, pushed without a pull request.
+
+| Part | Code | Stories |
+|---|---|---|
+| Icon rail, always visible, with the themes at its foot (DEC-40, 41, 49) | `app/ui/sidebar.py`, `app/ui/theme.py`, `app/ui/theme.css`, `.streamlit/config.toml` (light base) | US-01, US-09, US-11 |
+| Plan beside the assistant column, start guide | `app/ui/chat.py`, `app/ui/conversation.py`, `app/ui/guide.py` | US-02, US-03, US-12 |
+| Calendar as an HTML week grid, a tab per schedule (the chart is gone) | `app/ui/schedules.py` | US-03, US-09 |
+| Sign-in screen and account menu (DEC-42) | `app/ui/account.py`, `app/accounts.py`, `app/db/accounts_repo.py`, `app/models/accounts.py`, migration `0501_accounts.sql` | US-23 |
+| Week card and alert (DEC-43) | `app/ui/week.py`, `app/tools/workload.py`, `app/models/workload.py` | US-25 |
+| Exact passage, adding and removing deadlines (DEC-44, 45) | `app/ui/text.py`, `app/ui/deadlines.py` (the logic is U4's, see its summary) | US-14, US-24 |
+| Trace viewer and stats (DEC-46) | `app/ui/traces.py`, `app/tools/traces.py`, `app/models/traces.py`, `app/db/traces_repo.py`, `app/config.py`, `.env.example` | US-21 |
+
+New service actions: `sign_up`, `sign_in`, `conversation`, `week_ahead`, `add_deadline`, `own_deadlines`, `remove_deadline`, `restore_deadline`, `removed_deadlines`, `developer_mode` (was `can_see_all_traces`), `list_traces`, `trace_stats` (see `component-methods.md`).
+
+Tests rewritten to match the new code, **to be looked at in review**: `tests/ui/test_calendar.py` (tests the HTML week grid in place of the chart) and the fold test in `tests/ui/test_chat_page.py` (checks only the panel). New: `tests/ui/test_account_page.py`, `tests/ui/test_text.py` cases, `tests/foundation/test_accounts.py`, `tests/foundation/test_traces.py`.
+
+**Verification, 2026-12-15, in a copy of the project with fakes:** 903 tests passed and 47 skipped; `ruff check` and `ruff format --check` clean; `mypy` clean except the missing `sentence_transformers` stubs that were there before. Every screen checked in all three themes in a browser with fake data. On Saifei's Mac: the Completed menu adds a course, and continuing as a guest shows the rail. **Not checked:** the whole app against Postgres with pgvector and the real models, the live model tests, a screen reader, phones.
+
+**Fixed 2026-12-16 by the code plan `construction/plans/direct-edits-code-generation-plan.md`** (waiting for code review):
+- Traces only with `DEVELOPER_MODE=true`; the service refuses otherwise (DEC-46).
+- The sign-up forms say not to use a NetID (FR-ACC-01).
+- Property tests for the new models and the week-ahead rules: `tests/foundation/test_new_model_props.py` (PBT-02, PBT-03).
+- The sidebar is about 220 px wide, with names beside the icons (DEC-40, Question 11:A).
+
+After the change, 912 tests passed and 47 were skipped. The code plan lists what was checked in the browser.

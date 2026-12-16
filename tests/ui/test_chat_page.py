@@ -462,8 +462,56 @@ def test_no_week_card_before_a_schedule_is_kept():
 # --- Trace viewer ------------------------------------------------------------------------------
 
 
-def test_the_trace_viewer_lists_requests_and_shows_their_steps(replies):
+def _developer_mode(monkeypatch, on: bool) -> None:
+    from app.config import get_settings
+
+    monkeypatch.setenv("DEVELOPER_MODE", str(on).lower())
+    get_settings.cache_clear()
+
+
+def test_students_get_no_trace_viewer(monkeypatch):  # DEC-46
+    from app.ui import sidebar
+
+    _developer_mode(monkeypatch, False)
+    page = chat(session.kept())
+    assert "traces" not in sidebar.PAGES
+    assert "Traces" not in [link.proto.label for link in page.get("page_link")]
+    assert "Plan" in [link.proto.label for link in page.get("page_link")]
+
+
+def test_developers_get_the_trace_viewer_in_the_sidebar(monkeypatch):  # DEC-46
+    from app.ui import sidebar
+
+    _developer_mode(monkeypatch, True)
+    page = chat(session.kept())
+    assert "traces" in sidebar.PAGES
+    assert "Traces" in [link.proto.label for link in page.get("page_link")]
+
+
+def test_without_developer_mode_the_viewer_shows_nothing_even_if_reached(monkeypatch):
     from streamlit.testing.v1 import AppTest
+
+    from app.ui.session import Store
+
+    _developer_mode(monkeypatch, False)
+
+    def traces_only():
+        from app.ui import traces
+        from app.ui.session import guarded, store
+
+        guarded(lambda: traces.show(store()))
+
+    page = AppTest.from_function(traces_only, default_timeout=30)
+    page.session_state["store"] = Store(session_id=SESSION)
+    page.run()
+    assert "available" in page.error[0].value
+    assert not page.metric and not page.dataframe
+
+
+def test_the_trace_viewer_lists_requests_and_shows_their_steps(replies, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    _developer_mode(monkeypatch, True)
 
     from app.tracing import Trace, record_trace
     from app.ui.session import Store

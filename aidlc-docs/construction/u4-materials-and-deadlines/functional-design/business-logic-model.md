@@ -86,6 +86,22 @@ Example: override 2026-08-31 moves HW3 to 2026-10-09 23:59 ET. It stays `awaitin
 
 Example (demo step 13): only HW3 is confirmed, so the file has one timed event on 2026-10-02 at 23:59 America/New_York, described with `Due: "Friday of Week 6 at 11:59 PM"` and `Source: cs3780-syllabus.pdf, Schedule, p. 5`.
 
+## 7a. Add, remove or restore a deadline (US-24, added 2026-12-16)
+
+1. `add_deadline`: `require_active_course`, then BR-48. Stored and audited in one transaction. Returns the new `ReviewRow`, with no source.
+2. `remove_deadline`: `require_event`, then BR-50. The course's conflicts are worked out again without the removed row, and every changed row is audited in the same transaction.
+3. `restore_deadline`: `require_event`, then BR-51.
+
+Example: Riley adds "HW3 extension" for CS 3780 on 2026-10-05 at 23:59 with the note "extension from the TA". It is confirmed at once, HW3 is not marked as a conflict (BR-49), and the export describes it as added by Riley, with the note (BR-53).
+
+## 7b. Week ahead (US-25, added 2026-12-16)
+
+`week_ahead(session_id)` → `workload.week_for` (BR-54 to BR-57). No model call, nothing stored. Example: two prelims and a project due in the next 7 days weigh 9, so the week is heavy, and the card orders them by start-by day.
+
+## 7c. Misuse cases for these actions
+
+A removed or added event of another session is refused by `require_event` (BR-38). Names and notes are escaped before display (NFR-SEC-05). Student text never reaches a model.
+
 ## 7. Misuse cases handled
 
 | Case | Handling |
