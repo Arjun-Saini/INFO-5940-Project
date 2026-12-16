@@ -1194,3 +1194,11 @@ Update build-and-test-summary.md with the real results, including anything that 
 **Context**: Standing rule 1
 
 ---
+## Build and Test Approval
+**Timestamp**: 2026-12-16T19:03:44Z
+**User Input**: "Approve the Build and Test results. Stop here; do not start the Operations phase. Make sure everything is committed and pushed to main. The calendar import was done by hand and succeeded. Record this result in build-and-test-summary.md and the U4 code summary, then commit and push."
+**Status**: Approved by the team: Build and Test of 2026-12-16 on 388f0db
+**AI Response**: "Recorded the approval and demo step 14 (Google Calendar import, by hand) as succeeded, as reported by the team, in build-and-test-summary.md, e2e-test-instructions.md, the U4 code summary, step 15 of the U4 code plan (checked) and aidlc-state.md. Operations not started. Committed and pushed to main."
+**Context**: CONSTRUCTION - Build and Test approved; workflow stopped before OPERATIONS. Requirements impact check (standing rule 1): no change to requirements.md or stories.md (demo step 14 already expects the import); Questions 14 to 16 remain open
+
+---

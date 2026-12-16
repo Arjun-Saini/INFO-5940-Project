@@ -34,7 +34,7 @@
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
 - **Last Completed**: Build and Test, run again 2026-12-16 on `main` `388f0db`. Every unit's approved stages are done and merged into `main`
-- **Next Stage**: none started. Open: demo step 14 (Google Calendar import, by hand), the dark-mode defect, and the requirements impact decisions of 2026-12-16 (FR-PLN-08 and US-10, FR-SEL-04 wording, the demo script note on US-07 and US-13)
+- **Next Stage**: none. OPERATIONS not started (team decision, 2026-12-16). Open: the dark-mode defect, and the requirements impact decisions of 2026-12-16 (FR-PLN-08 and US-10, FR-SEL-04 wording, the demo script note on US-07 and US-13)
 - **Status**: All units merged into `main`. Three gates per unit: design, code plan, code review. Every approval is a team decision. Requirement categories are deferred (DEC-28). Questions 7 to 13 and the requirements impact prompts are answered and applied (DEC-29 to DEC-39). The demo script uses checked FA26 data, including the exact schedules.
 
 ## Remaining Tier 1 Work
@@ -46,7 +46,7 @@ The next session starts at the first unchecked item. Final deadline: December 16
 - [x] U3 Planner, Router, Memory
 - [x] **U4 gate 1, design.** Approved by the team 2026-12-15 (D1 to D9). Functional design and NFR design, written to `aidlc-docs/construction/u4-materials-and-deadlines/`. Ask the team which syllabus the demo uses (`cs3780-syllabus.pdf` in the demo script)
 - [x] U4 gate 2, code generation plan. Approved 2026-12-15. Commit it to a new branch from `main`
-- [x] U4 gate 3, code review. Approved 2026-12-15. Merged into `main` 2026-12-15 (pull request 1, `68d1866`). Container check done 2026-12-15 on Elise's Mac: the image built from the merged code starts, applies all four migrations, loads 76 courses and reaches Ollama. Still open: Google Calendar import (Sai, plan step 15), no result recorded yet
+- [x] U4 gate 3, code review. Approved 2026-12-15. Merged into `main` 2026-12-15 (pull request 1, `68d1866`). Container check done 2026-12-15 on Elise's Mac: the image built from the merged code starts, applies all four migrations, loads 76 courses and reaches Ollama. Google Calendar import (plan step 15): succeeded, 2026-12-16
 - [x] U5 UI and Evaluation, Tier 1: code plan and code review (no design stage). Approved 2026-12-15. Merged into `main` 2026-12-15 (pull request 2, `f1ad9af`). Still open: review of D1
 - [x] **Direct edits of 2026-12-15** (commits `c52a05c`, `e43de91`, `9da5887` on `main`, no pull request): change plan approved 2026-12-16, design documents updated 2026-12-16 (DEC-40 to DEC-49)
 - [x] Direct edits code plan: approved 2026-12-16 (with the wider sidebar, Q11:A), code generated 2026-12-16
@@ -59,7 +59,7 @@ The next session starts at the first unchecked item. Final deadline: December 16
 - [x] Team confirms the direct edits answers (Q1 to Q10) and DEC-46. Done 2026-12-16, directly on `main` (no pull request)
 - [x] Sidebar in narrow windows (DEC-40, DEC-49, FR-UI-01): fixed 2026-12-16, 940 tests pass. Browser check at a narrow width still to do
 - [x] Build and Test: run again 2026-12-16 on `main` `388f0db`. See `construction/build-and-test/build-and-test-summary.md`
-- [ ] Demo step 14, Google Calendar import: by hand by the team, result pending
+- [x] Demo step 14, Google Calendar import: done by hand, succeeded (reported by the team, 2026-12-16)
 - [ ] Defect: Streamlit's dark mode leaks into the light themes on computers in dark mode (found 2026-12-16 in Build and Test), not fixed
 - [x] Decide on Tier 2 for U1 to U3. Mark what stays unbuilt as deferred in `requirements.md` and `stories.md`. Done 2026-12-16 (DEC-48)
 
@@ -86,7 +86,7 @@ The next session starts at the first unchecked item. Final deadline: December 16
 - [x] NFR Design - EXECUTED for U0, U1, U3 (light) and U4; skipped for U2, U5 and the edits
 - [ ] Infrastructure Design - SKIPPED (local Docker Compose fixed in technical-environment.md)
 - [x] Code Generation - EXECUTED and approved for U0 to U5 Tier 1, U3 Tier 2, the direct edits, the course edits and the sidebar fix
-- [x] Build and Test - EXECUTED again 2026-12-16 on `388f0db`: build from nothing, 987 of 987 unit and database tests (after one test fix), 47 of 47 live, scans clean, demo steps 1 to 13 pass (step 8 partly), sidebar check passes. Open: step 14 by hand, and the dark-mode defect. See `construction/build-and-test/build-and-test-summary.md`
+- [x] Build and Test - EXECUTED again 2026-12-16 on `388f0db`: build from nothing, 987 of 987 unit and database tests (after one test fix), 47 of 47 live, scans clean, demo steps 1 to 13 pass (step 8 partly), sidebar check passes, step 14 (by hand) succeeded. **Approved by the team 2026-12-16.** Open: the dark-mode defect. See `construction/build-and-test/build-and-test-summary.md`
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations (PLACEHOLDER) - NOT STARTED, by the team's decision of 2026-12-16
@@ -103,7 +103,7 @@ Each coding-agent session reads this table first. Updates follow the one-at-a-ti
 | U2 Eligibility and Solver | DATA | Tier 2 | Update | — | Skip | Yes | Not built. Deferred past December 16 (DEC-28, DEC-48) |
 | U3 Planner, Router, Memory | PLAN | Tier 1 and refinement | Yes (approved) | — | Yes (approved, light) | Approved | Complete. Runs on the real solver and FA26 data, 29 of 29 live tests pass |
 | U3 Planner, Router, Memory | PLAN | Tier 2 (+3) | Update (approved 2026-12-13 with the code plan) | — | Light (approved) | Approved 2026-12-16 | Complete (code review approved by the team 2026-12-16). Started early at Saifei's request. Summarizer, US-07 offer, US-05 planner side, evaluation runner and both suites built; 590 tests pass. Live tests and the evaluation run need Ollama. Workload ranking waits for U1 and U2 Tier 2. Cases need team review |
-| U4 Materials and Deadlines | MAT | Tier 1 | Yes (approved 2026-12-15) | — | Yes (approved 2026-12-15) | Approved 2026-12-15 | Gate 2 (code plan): `construction/plans/u4-materials-and-deadlines-code-generation-plan.md`, approved 2026-12-15 with D10 to D16. Code generated 2026-12-15 (G1 to G11), code review approved 2026-12-15, merged into `main` 2026-12-15 (pull request 1, `68d1866`): `construction/u4-materials-and-deadlines/code/summary.md`. Container check done 2026-12-15. Open: Google Calendar import by hand. Plan: `construction/plans/u4-materials-and-deadlines-design-plan.md`. Adds migration 0401 (`anchor_overrides`, `documents.deadlines_extracted_at`). Requirements changes 1 and 2 (upload limits, re-uploads) approved and applied |
+| U4 Materials and Deadlines | MAT | Tier 1 | Yes (approved 2026-12-15) | — | Yes (approved 2026-12-15) | Approved 2026-12-15 | Gate 2 (code plan): `construction/plans/u4-materials-and-deadlines-code-generation-plan.md`, approved 2026-12-15 with D10 to D16. Code generated 2026-12-15 (G1 to G11), code review approved 2026-12-15, merged into `main` 2026-12-15 (pull request 1, `68d1866`): `construction/u4-materials-and-deadlines/code/summary.md`. Container check done 2026-12-15. Google Calendar import by hand: succeeded, 2026-12-16. Plan: `construction/plans/u4-materials-and-deadlines-design-plan.md`. Adds migration 0401 (`anchor_overrides`, `documents.deadlines_extracted_at`). Requirements changes 1 and 2 (upload limits, re-uploads) approved and applied |
 | U4 Materials and Deadlines | MAT | Tier 2 | Update | — | Update | Yes | Not built. Its items (FR-DL-05, `TODAY_OVERRIDE`) deferred (DEC-48); deadline editing and alerts came as direct edits |
 | U5 UI and Evaluation | UX | Tier 1 | Skip | — | Skip | Approved 2026-12-15 | Complete, merged (pull request 2). Started 2026-12-15 on `u5/ui`. Plan: `construction/plans/u5-ui-and-evaluation-code-generation-plan.md`, questions answered 2026-12-15 (all A), 11 steps, approved 2026-12-15 (gate 2). Code generated and code review approved 2026-12-15 (gate 3), merged 2026-12-15: `construction/u5-ui-and-evaluation/code/summary.md` |
 | U5 UI and Evaluation | UX | Tier 2 | Minimal (evaluation harness) | — | Skip | Yes | Questions asked 2026-12-15: `construction/plans/u5-tier2-code-generation-plan.md`. The trace viewer was built as a direct edit (DEC-46); the other suites and FR-EVAL-04 are deferred (DEC-48). DEC-46 confirmed by the team 2026-12-16 |

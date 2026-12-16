@@ -40,7 +40,7 @@
 | 11. Deadline review | Pass. HW3 Oct 2 11:59 PM ET, Prelim 1 Oct 15 all day, Final project without a date (its Confirm is disabled); each with its wording and source (Schedule, p. 5) |
 | 12. Confirm HW3 | Pass. Confirmed · 1, Need you · 2; one `event_audit` record; the button reads "Download 1 confirmed deadline (.ics)" |
 | 13. Export request | Pass. `export_calendar`; "Your calendar file is ready, with 1 confirmed deadline." The file was not downloaded in this run |
-| 14. Google Calendar import | **Pending**, done by hand by the team. The `.ics` content is covered by the automated round-trip tests in `tests/materials/test_export.py`, which read the generated file back with `icalendar` (a timed and an all-day deadline, only confirmed ones, and a property test that the file holds exactly the confirmed deadlines, NFR-TEST-05(e)) |
+| 14. Google Calendar import | Pass. **Done by hand by the team; succeeded** (reported 2026-12-16): the exported `.ics` file imported into Google Calendar. The `.ics` content is also covered by the automated round-trip tests in `tests/materials/test_export.py`, which read the generated file back with `icalendar` (a timed and an all-day deadline, only confirmed ones, and a property test that the file holds exactly the confirmed deadlines, NFR-TEST-05(e)) |
 
 No request had an error (60 traced requests).
 
@@ -74,7 +74,6 @@ Not fixed in this run. It goes against FR-UI-05 (readable text in every theme) f
 
 ## Not done
 
-- Step 14, Google Calendar import (by hand; result pending).
 - Downloading the `.ics` file from the browser (the content is covered by the tests above).
 - The two "also check" items of `e2e-test-instructions.md` (editing completed courses and changing pages while an answer runs).
 - The evaluation run, the frozen final cases, and the deferred suites (DEC-48).
@@ -82,7 +81,10 @@ Not fixed in this run. It goes against FR-UI-05 (readable text in every theme) f
 
 ## Overall
 
+**Approved by the team 2026-12-16.**
+
+
 - **Build**: success, from nothing
 - **Tests**: pass (after one test expectation was fixed)
-- **End to end**: steps 1 to 13 pass, step 8 partly; step 14 pending
+- **End to end**: steps 1 to 14 pass, step 8 partly (step 14 by hand, reported by the team)
 - **Open defect**: dark-mode leak into the light themes (above)

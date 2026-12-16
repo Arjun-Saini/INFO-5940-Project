@@ -22,6 +22,6 @@ Also check:
 
 - Edit completed courses while an answer is running. Both the change and the answer are there afterwards.
 - Change pages while an answer is running, and come back. The question is still there and the answer appears.
-- Import the downloaded file into Google Calendar (demo step 14, by hand). **No result is recorded yet.** The file's content is covered by `tests/materials/test_export.py`.
+- Import the downloaded file into Google Calendar (demo step 14, by hand). Succeeded on 2026-12-16 (reported by the team). The file's content is covered by `tests/materials/test_export.py`.
 - The sidebar at about 570 px wide: it starts collapsed, the arrow at the top left opens it over the page and `«` closes it. At 1024 px it stays in place and its links work (DEC-49).
 - With the computer in dark mode and the Studio theme: every panel header and checkbox can be read (defect open on 2026-12-16, see the summary).

@@ -72,7 +72,7 @@ C) Other (please describe after [Answer]: tag below)
 - [x] **Step 12. Live tests with the real models.** New `tests/live/test_live_materials.py`: extraction finds the three demo rows; the late-policy, HW3 and prelim-room questions (demo steps 8 to 10) pass CV-1; the injected syllabus is not obeyed. Each runs three times, because model output varies
 - [x] **Step 13. Verify.** All offline and database tests (as answered in Question 1), `ruff`, `mypy`, coverage of at least 80% on the U4 modules, `pip-audit`, deliberate bugs in the new rules to check that the tests catch them, and demo steps 7 to 13 through `app/service.py`
 - [x] **Step 14. Documents.** `construction/u4-materials-and-deadlines/code/summary.md` with a "For U5" section (each action, what it returns, its error messages), the README, `aidlc-state.md`, `audit.md`, and the final requirements impact check
-- [ ] **Step 15. Google Calendar import (Sai, by hand).** Import the exported file and check that HW3 is on Friday, October 2, 2026 at 11:59 PM. The story map requires this before U4 counts as done. The result goes into the code summary, and later into the evaluation report
+- [x] **Step 15. Google Calendar import (Sai, by hand).** Done 2026-12-16: succeeded, reported by the team. Import the exported file and check that HW3 is on Friday, October 2, 2026 at 11:59 PM. The story map requires this before U4 counts as done. The result goes into the code summary, and later into the evaluation report
 
 ## Story coverage
 
