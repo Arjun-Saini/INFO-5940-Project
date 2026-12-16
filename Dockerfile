@@ -19,6 +19,7 @@ COPY --from=build /opt/models /opt/models
 COPY --from=build /app/.venv .venv
 COPY .streamlit .streamlit
 COPY app app
+RUN chmod -R a+rX /app/app /app/.streamlit
 # HF_HUB_OFFLINE: the running app makes no internet calls.
 ENV PATH=/app/.venv/bin:$PATH PYTHONPATH=/app PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
     HF_HOME=/opt/models HF_HUB_OFFLINE=1 STREAMLIT_SERVER_ADDRESS=0.0.0.0
