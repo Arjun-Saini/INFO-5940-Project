@@ -24,7 +24,16 @@ from app.models.chat import SessionSnapshot as SessionSnapshot
 from app.models.courses import CourseCatalog, CourseId
 from app.models.events import CandidateEvent, EventEdit, IcsFile, NothingToExport, ReviewRow
 from app.models.materials import DocumentMeta
-from app.models.planning import ConstraintChanges, CourseDetails, Interpretation, PlanResponse
+from app.models.planning import (
+    ConstraintChanges,
+    CourseDetails,
+    Interpretation,
+    PlanResponse,
+    Schedule,
+    ScheduleEdit,
+    SectionGroup,
+    SolveProblem,
+)
 from app.models.traces import TraceDetail, TraceStats
 from app.models.workload import WeekLoad
 from app.router import route_message
@@ -38,6 +47,7 @@ from app.tools import (
     planning,
     prereqs,
     review,
+    schedule_edits,
     traces,
     uploads,
     workload,
@@ -324,6 +334,74 @@ def keep_schedule(session_id: str, label: str) -> SessionSnapshot:
             raise UserFacingError("That schedule is no longer available. Find schedules again.")
         state.active_schedule = chosen
         return state.snapshot()
+
+
+# --- Editing the kept schedule (FR-SEL-04, U3 BR-30 to BR-35) ---------------------------------
+
+
+def add_course(session_id: str, course_id: str, sections: list[str] | None = None) -> ScheduleEdit:
+    """Add a catalog course to the kept schedule, or switch the sections of one already there.
+    The checker decides; a refused edit changes nothing (BR-30, BR-31)."""
+    with _request("add_course", session_id) as (trace, state):
+        course = ownership.require_catalog_course(course_id)
+        kept = _kept(state)
+        asked = _edited_request(state, ConstraintChanges(pin=[course.course_id]))
+        with trace.span("add_course", course_id=course.course_id, asked=sections) as span:
+            edit = schedule_edits.add(kept, course, sections, _problem_for(state, asked))
+            span.set(**_edit_result(edit))
+        if edit.refused is None:
+            state.active_schedule, state.interpretation = edit.schedule, asked
+        return edit
+
+
+def remove_course(session_id: str, course_id: str) -> ScheduleEdit:
+    """Take a course out of the kept schedule. Its syllabi and deadlines are hidden, not deleted
+    (BR-33, DEC-51)."""
+    with _request("remove_course", session_id) as (trace, state):
+        kept = _kept(state)
+        if course_id not in kept.course_ids:
+            raise UserFacingError("That course isn't in your schedule.")
+        asked = _edited_request(state, ConstraintChanges(exclude=[course_id]))
+        with trace.span("remove_course", course_id=course_id) as span:
+            edit = schedule_edits.remove(kept, course_id, _problem_for(state, asked))
+            span.set(**_edit_result(edit))
+        if edit.refused is None:
+            state.active_schedule, state.interpretation = edit.schedule, asked
+        return edit
+
+
+def course_groups(session_id: str, course_id: str) -> list[SectionGroup]:
+    """The section choices for a course, with what each clashes with in the kept schedule."""
+    with _request("course_groups", session_id) as (_, state):
+        course = ownership.require_catalog_course(course_id)
+        return schedule_edits.groups(course, _kept(state))
+
+
+def _kept(state: SessionState) -> Schedule:
+    if state.active_schedule is None or state.interpretation is None:
+        raise UserFacingError("Keep a schedule first. Then you can add or remove its courses.")
+    return state.active_schedule
+
+
+def _edited_request(state: SessionState, changes: ConstraintChanges) -> Interpretation:
+    """The request with the edit in it: an added course is pinned, a removed one excluded, so later
+    solves keep the edit (BR-35, BR-12). The edit is checked against this request."""
+    assert state.interpretation is not None  # _kept checked it
+    return planning.apply_changes(state.interpretation, changes)
+
+
+def _problem_for(state: SessionState, asked: Interpretation) -> SolveProblem:
+    return schedule_edits.problem(asked, state.completed_courses, state.reported_equivalents)
+
+
+def _edit_result(edit: ScheduleEdit) -> dict[str, object]:
+    """For the trace: what happened, never the student's other data."""
+    return {
+        "refused": edit.refused is not None,
+        "sections": [s.section_id for s in edit.schedule.sections],
+        "warnings": len(edit.schedule.warnings),
+        "no_longer_met": len(edit.schedule.no_longer_met),
+    }
 
 
 # --- Course documents and deadlines ------------------------------------------------------------

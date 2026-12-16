@@ -1,20 +1,29 @@
 """Schedules A, B and C as tabs: a weekly calendar and the courses, with prerequisites
-(US-03, 04, 09)."""
+(US-03, 04, 09). The kept schedule's card also adds and removes courses (FR-SEL-04, US-26); once
+edited, it has a tab of its own."""
 
 from __future__ import annotations
 
 import html
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from functools import partial
 from typing import Any
 
 import streamlit as st
 
 from app import service
 from app.models.courses import DAYS, Section, format_time
-from app.models.planning import ConstraintChanges, CourseDetails, PrereqStatus, Schedule
+from app.models.planning import (
+    ConstraintChanges,
+    CourseDetails,
+    PrereqStatus,
+    Schedule,
+    ScheduleEdit,
+    SectionGroup,
+)
 from app.ui import text, theme
 from app.ui.panel import solved
-from app.ui.session import Store
+from app.ui.session import Store, show_notice
 
 STATUS = {
     PrereqStatus.MET: ("Prerequisites met", ":material/check_circle:"),
@@ -22,6 +31,8 @@ STATUS = {
     PrereqStatus.NEEDS_CONFIRMATION: ("Prerequisites to confirm", ":material/warning:"),
 }
 NOT_VERIFIED = "Derived automatically, not verified"
+EDITED_TAB = "Yours · edited"
+LOSE_EDITS = "Your changes to the kept schedule will be lost."
 
 # One color per course, in this order. Chosen to stay apart for color-blind readers, and every
 # block also carries its course code.
@@ -32,12 +43,16 @@ HOUR_HEIGHT = 44
 
 
 def show(page: Store) -> None:
-    options = page.snapshot.candidates
-    if not options:
+    options = list(page.snapshot.candidates)
+    kept = page.snapshot.active_schedule
+    if not options and kept is None:
         return
     if page.outdated:
         st.warning(f"{page.outdated} Choose Find schedules to update them.")
+    show_notice(page, "plan")
     names = [f"{s.label} · {s.credits:g} cr" + (" · kept" * _is_kept(page, s)) for s in options]
+    if kept is not None and kept.edited:  # it no longer matches A, B or C (US-26)
+        options, names = [kept, *options], [f"{EDITED_TAB} · {kept.credits:g} cr", *names]
     no_days = page.snapshot.interpretation.hard.no_days if page.snapshot.interpretation else []
     for tab, schedule in zip(st.tabs(names), options, strict=True):
         with tab:
@@ -59,7 +74,9 @@ def colors(schedule: Schedule, *, dark: bool) -> dict[str, str]:
 def _is_kept(page: Store, schedule: Schedule) -> bool:
     """By its sections, because a new schedule A is not the A the student kept (D4)."""
     kept = page.snapshot.active_schedule
-    return kept is not None and _section_ids(kept) == _section_ids(schedule)
+    return kept is not None and (
+        schedule is kept or (not kept.edited and _section_ids(kept) == _section_ids(schedule))
+    )
 
 
 def _section_ids(schedule: Schedule) -> set[str]:
@@ -68,7 +85,8 @@ def _section_ids(schedule: Schedule) -> set[str]:
 
 def _details(page: Store, schedule: Schedule) -> dict[str, CourseDetails]:
     if any(c not in page.details for c in schedule.course_ids):
-        shown = dict.fromkeys(c for s in page.snapshot.candidates for c in s.course_ids)
+        every = [*page.snapshot.candidates, *filter(None, [page.snapshot.active_schedule])]
+        shown = dict.fromkeys(c for s in every for c in s.course_ids)
         found = service.course_details(page.session_id, list(shown))
         page.details = {d.course_id: d for d in found}
     return page.details
@@ -78,12 +96,20 @@ def _option(page: Store, schedule: Schedule, no_days: Sequence[str]) -> None:
     kept = _is_kept(page, schedule)
     title, action = st.columns([3, 1.3], vertical_alignment="center")
     with title, st.container(horizontal=True, vertical_alignment="center", gap="small"):
-        st.markdown(f"#### Schedule {schedule.label}", width="content")
-        if kept:
-            st.badge("Active", color="green", icon=":material/check:")
+        name = "Your schedule" if schedule.edited else f"Schedule {schedule.label}"
+        st.markdown(f"#### {name}", width="content")
+        if schedule.edited:
+            st.badge("Edited by you", color="blue", icon=":material/edit:")
+        if kept and schedule.checked:
+            st.badge("Checked" if schedule.edited else "Active", color="green",
+                     icon=":material/check:")  # fmt: skip
         st.markdown(f"**{schedule.credits:g} credits**", width="content")
     with action:
         _keep(page, schedule, kept)
+    for warning in schedule.warnings:  # allowed, but never shown as checked (BR-30, BR-32)
+        st.markdown(f":orange[:material/warning: {text.plain(warning)}]")
+    if schedule.no_longer_met:
+        st.caption(f"No longer met: {text.plain('; '.join(schedule.no_longer_met))}")
     if schedule.preferences_met:
         st.caption(f"Preferences met: {text.plain(', '.join(schedule.preferences_met))}")
     if schedule.conditions:
@@ -94,30 +120,87 @@ def _option(page: Store, schedule: Schedule, no_days: Sequence[str]) -> None:
     if unscheduled := [s for s in schedule.sections if not s.meetings]:
         st.caption(f"No set time: {text.plain(', '.join(s.section_id for s in unscheduled))}")
     details = _details(page, schedule)
-    with st.container(key=f"card-{schedule.label}-courses", gap="small"):
+    card = "yours" if schedule.edited else schedule.label
+    with st.container(key=f"card-{card}-courses", gap="small"):
         for index, course_id in enumerate(schedule.course_ids):
             if index:
                 st.html('<div class="cp-sep"></div>')
-            _course(page, schedule, details[course_id], palette[course_id])
+            _course(page, schedule, details[course_id], palette[course_id], kept)
+    if kept:
+        _add_course(page, schedule)
+
+
+def _key(schedule: Schedule) -> str:
+    return "schedule-yours" if schedule.edited else f"schedule-{schedule.label}"
 
 
 def _keep(page: Store, schedule: Schedule, kept: bool) -> None:
+    key = _key(schedule)
+    edited = page.snapshot.active_schedule is not None and page.snapshot.active_schedule.edited
+    asked = st.session_state.get(f"{key}-keep-asked", False)
     if st.button(
         "This is your schedule" if kept else f"Keep Schedule {schedule.label}",
-        key=f"schedule-{schedule.label}-keep",
+        key=f"{key}-keep",
         type="primary",
         disabled=kept,
         width="stretch",
     ):
+        if edited and not asked:  # BR-34: a second click, after the warning
+            st.session_state[f"{key}-keep-asked"] = True
+            st.rerun()
+        st.session_state.pop(f"{key}-keep-asked", None)
         saved = page.attempt("plan", lambda: service.keep_schedule(page.session_id, schedule.label))
         if saved:
             page.snapshot = saved
             page.materials_changed()
         st.rerun()
+    if asked and not kept:
+        st.caption(f"{LOSE_EDITS} Click again to keep Schedule {schedule.label}.")
 
 
-def _course(page: Store, schedule: Schedule, course: CourseDetails, color: str) -> None:
-    course_id, key = course.course_id, f"schedule-{schedule.label}-{course.course_id}"
+def _edit(page: Store, action: Callable[[], ScheduleEdit]) -> None:
+    """Run an add, remove or switch. Show a refusal, or read the session again."""
+    edit = page.attempt("plan", action)
+    if edit is None:
+        return
+    if edit.refused:
+        page.notices["plan"] = ("error", edit.refused)
+        return
+    page.snapshot = None
+    page.materials_changed()  # its syllabi and deadlines are hidden or shown again (DEC-51)
+
+
+def _add_course(page: Store, schedule: Schedule) -> None:
+    key = _key(schedule)
+    kept = set(schedule.course_ids)
+    choices = [c.course_id for c in page.catalog.courses if c.title and c.course_id not in kept]
+    titles = {c.course_id: c.title for c in page.catalog.courses}
+    with st.container(horizontal=True, vertical_alignment="bottom", key=f"{key}-add"):
+        chosen = st.selectbox(
+            "Add a course",
+            choices,
+            index=None,
+            key=f"{key}-add-course",
+            placeholder="Type a code or title, e.g. CS 4300",
+            format_func=lambda c: f"{c} · {titles.get(c) or ''}",
+        )
+        add = st.button(
+            "Add", key=f"{key}-add-submit", disabled=chosen is None, icon=":material/add:"
+        )
+        if add and chosen is not None:
+            _edit(page, lambda: service.add_course(page.session_id, chosen))
+            st.session_state.pop(f"{key}-add-course", None)
+            st.rerun()
+    st.caption(
+        "Adding or removing a course checks your schedule again. CoursePilot doesn't enroll you "
+        "in anything."
+    )
+
+
+def _course(
+    page: Store, schedule: Schedule, course: CourseDetails, color: str, kept: bool = False
+) -> None:
+    course_id, key = course.course_id, f"{_key(schedule)}-{course.course_id}"
     times = " · ".join(_times(s) for s in schedule.sections if s.course_id == course_id)
     st.html(
         f'<div class="cp-course"><span class="cp-dot" style="background:{color}"></span><div>'
@@ -141,9 +224,47 @@ def _course(page: Store, schedule: Schedule, course: CourseDetails, color: str) 
                     page.attempt("plan", lambda: service.apply_changes(page.session_id, changes)),
                 )
             st.rerun()
+    if course_id in schedule.added:
+        st.badge("Added by you", color="gray")
     label, icon = STATUS[course.prereqs.status]
     with st.expander(label, icon=icon, key=f"{key}-prerequisites"):
         _prerequisites(course)
+    if kept:
+        _edit_controls(page, schedule, course_id, key)
+
+
+def _edit_controls(page: Store, schedule: Schedule, course_id: str, key: str) -> None:
+    """Remove the course, or switch its sections (US-26)."""
+    with st.container(horizontal=True, gap="small"):
+        with st.popover("Change sections", icon=":material/swap_horiz:", key=f"{key}-sections"):
+            mine = {s.section_id for s in schedule.sections if s.course_id == course_id}
+            choices = _choices(page, schedule, course_id)
+            for number, choice in enumerate(choices):
+                ids = [s.section_id for s in choice.sections]
+                label = " + ".join(_times(s) for s in choice.sections)
+                if choice.clashes_with:
+                    label += f" (clashes with {', '.join(choice.clashes_with)})"
+                current = set(ids) == mine
+                if st.button(
+                    label, key=f"{key}-section-{number}", width="stretch",
+                    disabled=current or bool(choice.clashes_with),
+                    help="These are your sections" if current else None,
+                ):  # fmt: skip
+                    _edit(page, partial(service.add_course, page.session_id, course_id, ids))
+                    st.rerun()
+        if st.button("Remove", key=f"{key}-remove", icon=":material/close:",
+                     help="Take this course out of your schedule"):  # fmt: skip
+            _edit(page, partial(service.remove_course, page.session_id, course_id))
+            st.rerun()
+
+
+def _choices(page: Store, schedule: Schedule, course_id: str) -> list[SectionGroup]:
+    """Read once for the schedule as it is: the popover's content runs on every page run."""
+    marker = (course_id, frozenset(_section_ids(schedule)))
+    if marker not in page.choices:
+        found = page.attempt("plan", lambda: service.course_groups(page.session_id, course_id))
+        page.choices[marker] = found or []
+    return page.choices[marker]
 
 
 def _times(section: Section) -> str:

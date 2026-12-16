@@ -17,6 +17,9 @@ from app.models.planning import (
     CreditRange,
     HardConstraints,
     Interpretation,
+    Schedule,
+    ScheduleEdit,
+    SectionGroup,
     SoftPreferences,
     TopicCourse,
     TopicSet,
@@ -499,3 +502,35 @@ trace_stats = st.builds(
     tool_calls=st.integers(0, 500), tool_errors=st.integers(0, 500),
     by_intent=st.dictionaries(words, st.integers(0, 99), max_size=4),
 )  # fmt: skip
+
+
+# --- Added 2026-12-16 (course edits code plan, step 6): edited schedules
+
+catalog_courses = st.sampled_from(sorted(all_courses()))
+
+
+@st.composite
+def edited_schedules(draw) -> Schedule:
+    """A kept schedule the student edited: some of its courses added, with warnings."""
+    base = draw(st.sampled_from(canned()))
+    return base.model_copy(
+        update={
+            "edited": True,
+            "added": draw(st.lists(st.sampled_from(base.course_ids), unique=True, max_size=2)),
+            "warnings": draw(st.lists(words, max_size=3)),
+            "no_longer_met": draw(st.lists(words, max_size=3)),
+        }
+    )
+
+
+section_groups = st.builds(
+    SectionGroup, group=st.integers(1, 5),
+    sections=catalog_courses.map(lambda c: all_courses()[c].sections[:1]),
+    clashes_with=st.lists(course_ids, max_size=3),
+)  # fmt: skip
+schedule_edits = st.builds(ScheduleEdit, schedule=edited_schedules(), refused=st.none() | words)
+edited_states = states.flatmap(
+    lambda state: edited_schedules().map(
+        lambda kept: state.model_copy(update={"active_schedule": kept})
+    )
+)

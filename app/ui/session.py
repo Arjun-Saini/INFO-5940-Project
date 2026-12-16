@@ -22,7 +22,7 @@ from app.models.chat import ChatResponse, SessionSnapshot
 from app.models.courses import CourseCatalog
 from app.models.events import IcsFile, NothingToExport, ReviewRow
 from app.models.materials import DocumentMeta
-from app.models.planning import CourseDetails
+from app.models.planning import CourseDetails, SectionGroup
 from app.models.workload import WeekLoad
 from app.ui import text
 
@@ -43,6 +43,8 @@ class Store:
     _catalog: CourseCatalog | None = None
     _documents: list[DocumentMeta] | None = None
     details: dict[str, CourseDetails] = field(default_factory=dict)
+    # A course's section choices, by the kept sections they were read for (US-26).
+    choices: dict[tuple[str, frozenset[str]], list[SectionGroup]] = field(default_factory=dict)
     reviews: dict[str, list[ReviewRow]] = field(default_factory=dict)
     export: IcsFile | NothingToExport | None = None
     week: WeekLoad | None = None  # the next seven days, read again after any change

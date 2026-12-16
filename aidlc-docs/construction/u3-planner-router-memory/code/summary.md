@@ -121,3 +121,19 @@ Design and plan: `plans/u3-tier2-design-plan.md` and `plans/u3-tier2-code-genera
 | Breaking the new code on purpose, 20 ways | 15 caught at first; tests were added for the other 5, and all 20 are now caught |
 | `ruff`, `mypy` on `app` and `eval` | Clean |
 | Live tests and the evaluation run | **Not run yet: they need Ollama.** `uv run pytest -m live` (30 tests) and `uv run python -m eval.run` |
+
+## Course edits in the kept schedule (2026-12-16)
+
+Plan: `construction/plans/course-edits-code-generation-plan.md` (design: `course-edits-design-plan.md`, DEC-50 to DEC-52, FR-SEL-04, US-26, BR-30 to BR-35). Decisions G1 to G7 are in the plan.
+
+| Part | Code | Stories |
+|---|---|---|
+| Models: `Schedule.edited`, `added`, `warnings`, `no_longer_met`, `checked`; `ScheduleEdit`; `SectionGroup` | `app/models/planning.py` | US-26 |
+| Edit logic: section choices, add, remove, sorting the checker's findings | `app/tools/schedule_edits.py` (uses `checker.check` unchanged) | US-26 |
+| Service: `add_course`, `remove_course`, `course_groups` | `app/service.py` | US-26 |
+| Page: the "Yours · edited" tab, "Add a course", Remove, "Change sections", warnings, the second click before keeping another schedule | `app/ui/schedules.py`, `app/ui/session.py`, `app/ui/sidebar.py` (a pointer in the Syllabi menu) | US-26, US-09 |
+| Tests | `tests/planner/test_schedule_edits.py`, `tests/planner/test_schedule_edits_props.py`, `tests/ui/test_course_edits_page.py`, `tests/strategies.py` | |
+
+**For Arjun (DATA):** `schedule_edits` calls `checker.check` with a `SolveProblem` built as `planning._problem` builds it, with nothing to keep or swap. Please check that the sorting by rule (BR-30) and G3 use the checker correctly.
+
+**Verification:** see the plan. Not checked: the real catalog in Postgres, and the real models.

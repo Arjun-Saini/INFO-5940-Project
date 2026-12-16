@@ -180,7 +180,10 @@ def _my_courses(page: Store) -> None:
         return
     for course_id in kept.course_ids:
         st.markdown(f"**{course_id}** {text.plain(page.title(course_id))}")
-    st.caption(f"{kept.credits:g} credits · CoursePilot doesn't enroll you in anything.")
+    st.caption(
+        f"{kept.credits:g} credits · CoursePilot doesn't enroll you in anything. "
+        "To add or remove a course, use your schedule's card on the Plan page."
+    )
 
 
 def _upload(page: Store) -> None:

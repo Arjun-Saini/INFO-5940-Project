@@ -1081,3 +1081,68 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - course edits, code plan gate still open. Requirements impact check: none
 
 ---
+
+## Question About the Running App
+**Timestamp**: 2026-12-16T04:26:00Z
+**User Input**: "the running version don't seem to allow course changes"
+**AI Response**: "Explained that course edits have no code yet: the code plan is waiting for Approve & Continue. Nothing changed."
+**Context**: CONSTRUCTION - course edits, code plan gate still open
+
+---
+
+## Course Edits Code Plan Approval
+**Timestamp**: 2026-12-16T04:27:00Z
+**User Input**: "Approve & Continue"
+**Status**: Approved by Saifei: construction/plans/course-edits-code-generation-plan.md, Question 1:A
+**AI Response**: "Generating the code, steps 1 to 8."
+**Context**: CONSTRUCTION - course edits, code plan gate approved
+
+---
+
+## Course Edits Code Generated
+**Timestamp**: 2026-12-16T04:37:29Z
+**User Input**: (none, steps 1 to 8 of the approved code plan)
+**AI Response**: "Generated the code: Schedule fields, ScheduleEdit and SectionGroup; app/tools/schedule_edits.py; service add_course, remove_course, course_groups; the edited tab, Add a course, Remove, Change sections and the keep warning on the Plan page; 25 tests. Decisions G1 to G7 recorded in the plan and written into BR-31, BR-35, component-methods.md, services.md and README section 6 before going on. 937 tests pass, 47 skipped. Checked in a browser with fakes in two themes. Nothing committed."
+**Context**: CONSTRUCTION - course edits, code generation. Requirements impact check (standing rule 1): no change to requirements.md or stories.md; G1 changes a service signature and BR-31's wording only
+
+---
+
+## Course Edits Code Review, Approval Requested
+**Timestamp**: 2026-12-16T04:37:29Z
+**User Input**: (none, approval prompt)
+**AI Response**: "Code Generation Complete - course edits. Review app/tools/schedule_edits.py, app/service.py, app/models/planning.py, app/ui/schedules.py and the tests, with construction/plans/course-edits-code-generation-plan.md and the U3 code summary. Approval prompt: Request Changes / Approve & Continue."
+**Context**: CONSTRUCTION - course edits, code review gate
+
+---
+
+## Delivery Deviation Recorded
+**Timestamp**: 2026-12-16T04:45:00Z
+**User Input**: (none; found in git while recording the course edits code)
+**AI Response**: "Recorded in aidlc-state.md: commits 1a2b608 ('U5 tier2; trace only visible for developer mode') and 6b1e256 ('AL-DLC, U2 for schduel changes') went straight to main and were pushed, instead of the docs/direct-edits pull request with a teammate's review that change plan Q9:A and course edits code plan Q1:A approved. The course edits code is uncommitted. Told Saifei."
+**Context**: CONSTRUCTION - delivery. Requirements impact check: none
+
+---
+
+## Running App Shows Old Code
+**Timestamp**: 2026-12-16T04:40:00Z
+**User Input**: "there is still no icons that allow course changes"
+**AI Response**: "Looked at the running app at localhost:8501 in the built-in browser: it still shows the narrow sidebar from before 2026-12-16, so the container runs an image built before the changes. The Dockerfile copies app/ into the image, so the app needs docker compose up --build. Also, the session shown had no kept schedule, and the controls appear only on the kept schedule's card. No code changed."
+**Context**: CONSTRUCTION - course edits, code review gate still open
+
+---
+
+## Running App Checked Again
+**Timestamp**: 2026-12-16T04:42:00Z
+**User Input**: "still the old version"
+**AI Response**: "Reloaded localhost:8501 in the built-in browser: the new code is running (sidebar 224 px wide, CoursePilot beside the logo). The page shown before had been open since before the rebuild and was never reloaded. Told Saifei to reload the page and keep a schedule to see the course controls."
+**Context**: CONSTRUCTION - course edits, code review gate still open
+
+---
+
+## Course Edits Checked in the Running App
+**Timestamp**: 2026-12-16T04:47:00Z
+**User Input**: "still the old version"
+**AI Response**: "Checked localhost:8501 in the built-in browser as a guest with the real FA26 catalog and models: planned '2 ML electives and no Friday classes', kept Schedule A, and found Change sections and Remove on each course and the Add a course box below the list. Added CS 4820 as a test: the 'Yours · edited' tab, 'Edited by you', and 'No longer met: CS 4820-001 meets on a day with no class' appeared. Found a defect: in a window narrower than about 770 px (the built-in browser pane was 570 px), Streamlit lays the sidebar over the page, and DEC-49's CSS keeps it open, so it covers the content and blocks clicks. Reported, not changed."
+**Context**: CONSTRUCTION - course edits, code review gate still open. New defect against DEC-40 and DEC-49, waiting for a decision
+
+---

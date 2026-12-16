@@ -150,6 +150,13 @@ Every output is validated with Pydantic, stored with its source text, and cached
 
 **Results.** The solver returns up to three distinct schedules when available. A separate checker validates every displayed schedule against the encoded hard constraints. If none is feasible, the planner explains the conflict it can establish, keeps the previous schedules, and says so.
 
+**Editing the kept schedule.** Plans change after registration, so the student can add a course to the kept schedule or remove one on the Plan page, and switch a course's sections. The same separate checker runs on every edit:
+- Two classes at the same time, or a course missing a required lecture or section, are refused, and nothing changes.
+- Missing prerequisites, a cross-listed pair, or a course already completed are allowed, because an instructor can permit them. The schedule then shows a warning and is never labeled checked.
+- The request's own limits, such as the credit range or no Friday classes, are listed as no longer met.
+
+An edit becomes part of the request: an added course counts as one the student named, and a removed course is excluded. Later planning therefore keeps the edits. A removed course's syllabi and deadlines are hidden, not deleted, and they return if the course is added again.
+
 ### 7. Session memory and accounts
 
 Postgres stores messages, structured state, and a running summary under a session ID. Structured state includes completed courses, hard constraints, preferences, candidate schedules, the kept schedule, and the current course or assignment. Once a conversation exceeds 20 turns, the router model summarizes older dialogue. Each specialist receives the summary, relevant state, and up to six recent turns.

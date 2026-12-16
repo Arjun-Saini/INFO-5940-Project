@@ -137,10 +137,20 @@ class Schedule(BaseModel):
     conditions: list[Condition] = Field(default_factory=list, max_length=20)
     enrollment_notes: list[EnrollmentNote] = Field(default_factory=list, max_length=40)
     solver_chosen: list[CourseId] = Field(default_factory=list, max_length=20)
+    # Set when the student added or removed a course in the kept schedule (FR-SEL-04, BR-32).
+    edited: bool = False
+    added: list[CourseId] = Field(default_factory=list, max_length=40)
+    warnings: list[str] = Field(default_factory=list, max_length=40)  # allowed, but shown (BR-30)
+    no_longer_met: list[str] = Field(default_factory=list, max_length=40)  # from the request
 
     @property
     def course_ids(self) -> list[str]:
         return list(dict.fromkeys(section.course_id for section in self.sections))
+
+    @property
+    def checked(self) -> bool:
+        """Shown as checked: a schedule CoursePilot made, or an edited one with no warning."""
+        return not self.warnings
 
 
 class SolveResult(BaseModel):
@@ -178,3 +188,18 @@ class PlanResponse(BaseModel):
     reply: str
     result: SolveResult
     interpretation: Interpretation
+
+
+class ScheduleEdit(BaseModel):
+    """The kept schedule after an add or a remove (FR-SEL-04). If `refused`, nothing changed."""
+
+    schedule: Schedule
+    refused: str | None = Field(None, max_length=300)
+
+
+class SectionGroup(BaseModel):
+    """One enrollment group of a course: one section of each component (DEC-52)."""
+
+    group: int = Field(ge=1)
+    sections: list[Section] = Field(max_length=10)
+    clashes_with: list[CourseId] = Field(default_factory=list, max_length=40)
