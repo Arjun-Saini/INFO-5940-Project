@@ -26,3 +26,16 @@ def insert(
             "VALUES (%s, %s, %s, %s, %s, %s, %s)",
             (trace_id, session_id, intent, agent, has_error, total_latency_ms, Jsonb(data)),
         )
+
+
+def recent(session_id: str | None, limit: int) -> list[dict[str, Any]]:
+    """The newest traces first, of one session or, with None, of every session."""
+    with get_conn() as conn:
+        rows: list[dict[str, Any]] = conn.execute(
+            "SELECT trace_id, session_id, created_at, intent, agent, has_error, "
+            "total_latency_ms, data FROM traces "
+            "WHERE %(session)s::text IS NULL OR session_id = %(session)s "
+            "ORDER BY created_at DESC LIMIT %(limit)s",
+            {"session": session_id, "limit": limit},
+        ).fetchall()
+    return rows

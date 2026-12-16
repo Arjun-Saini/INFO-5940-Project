@@ -933,3 +933,19 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - Build and Test for Tier 1. Requirements impact check: no change to requirements.md or stories.md
 
 ---
+
+## Direct Edits Disclosed (U5 UI, U4 Deadlines, Accounts, Traces)
+**Timestamp**: 2026-12-16T03:35:59Z
+**User Input**: Saifei's requests on 2026-12-15, carried out as direct edits with no design update, plan or gate: "can you design the UI better so that it at least matches the app store standard. You can list several designs for me and I can choose one"; "I like the sidebar of B and the calendar overview of A, also this design looks good for deadline review"; "you can add some icons that allow the user to change the layout colour(APple studio warm bento, academic dark)"; "you can start to update the code here: /Users/sophieliao/Desktop/info5940/INFO-5940-Project/app"; "you should put the theme at the bottom left, also, I am a bit confused about how to use the deadline review, record, courses"; "when I chose the syllbi, completed icon, I don't seem to be able to add anything"; "is it possible to add login/log out so that we can store user's data and be speicific about each user"; "we can setup alerts depending on how many deadlines we have this week or whether we have midterms/finals this week"; "the source pasage section seems to be very uninformative, can we make it exact"; "can you make up some fake syllabus for testing purpose and stored it?"; "for the deadlines, can I manually add new deadlines or remove them becasue it is common for the instructor to change them or give extension"; "you seem to have removed the sidebars(I mean the plan, deadline, theme, sidebars) which are important for user to choose"; "how about 10Observability, 11Evaluation listed in the readme"; "We should update the README to only include features we have built"; "you should mention them in the Planned techniques in Readme". Then: "when you made any changes, make sure you follow this rule" (the AI-DLC Construction guidance)
+**AI Response**: "All of these were direct edits outside AI-DLC. Two commits are on main (c52a05c, e43de91), pushed without a pull request. The trace viewer and the README are uncommitted. Described the changes and the documents they affect without changing anything. Saifei chose: document after the fact; SECURITY-08 and SECURITY-12 adapted for local use; the trace viewer recorded in the change plan."
+**Context**: CONSTRUCTION - direct edits to U4 and U5, disclosed after the fact. Requirements impact check (standing rule 1): impact. Accounts and the trace stats are listed in §8 Out of Scope; SECURITY-08 and SECURITY-12 are marked N/A; NFR-SEC-16, NFR-PRIV-02, FR-DL-01, FR-DL-04 and FR-DL-06 no longer match the code; new stories are needed. Put to the team in the change plan
+
+---
+
+## Direct Edits Change Plan, Approval Requested
+**Timestamp**: 2026-12-16T03:35:59Z
+**User Input**: (none, approval prompt)
+**AI Response**: "Wrote construction/plans/direct-edits-2026-12-15-change-plan.md: decisions DEC-40 to DEC-49, 8 conflicts with the requirements, 9 questions (1 to 3 answered by Saifei, team to confirm) and 11 steps. No other document changes until approval. Approval prompt: Request Changes / Approve & Continue."
+**Context**: CONSTRUCTION - direct edits change plan, gate
+
+---

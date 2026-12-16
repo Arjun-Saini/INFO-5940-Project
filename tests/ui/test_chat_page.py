@@ -457,3 +457,32 @@ def test_a_heavy_week_is_flagged_with_an_order_to_work_in(events):
 
 def test_no_week_card_before_a_schedule_is_kept():
     assert "next 7 days" not in shown(chat(session.planned()))
+
+
+# --- Trace viewer ------------------------------------------------------------------------------
+
+
+def test_the_trace_viewer_lists_requests_and_shows_their_steps(replies):
+    from streamlit.testing.v1 import AppTest
+
+    from app.tracing import Trace, record_trace
+    from app.ui.session import Store
+
+    trace = Trace(session_id=SESSION, action="handle_message", intent="ask_deadline")
+    with trace.span("route_message") as span:
+        span.set(intent="ask_deadline", confidence=0.9)
+    record_trace(trace)
+
+    def traces_only():
+        from app.ui import traces
+        from app.ui.session import guarded, store
+
+        guarded(lambda: traces.show(store()))
+
+    page = AppTest.from_function(traces_only, default_timeout=30)
+    page.session_state["store"] = Store(session_id=SESSION)
+    page.run()
+    assert not page.exception
+    assert [m.label for m in page.metric][:3] == ["Requests", "Median latency", "95th percentile"]
+    assert page.metric[0].value == "1"
+    assert page.dataframe[0].value["Action"].tolist() == ["handle_message"]

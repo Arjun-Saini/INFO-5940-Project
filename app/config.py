@@ -45,6 +45,8 @@ class Settings(BaseSettings):
     solver_time_limit_s: float = Field(5.0, gt=0, le=60)
     default_credit_range: str = Field("12-18", pattern=r"^\d{1,2}-\d{1,2}$")
     rewrite_enabled: bool = True
+    # The trace viewer shows the student's own requests. The team can see every session's.
+    trace_viewer_all_sessions: bool = False
 
     postgres_password: SecretStr = SecretStr("")
     database_url: SecretStr = SecretStr("")

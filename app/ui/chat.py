@@ -4,7 +4,17 @@ from __future__ import annotations
 
 import streamlit as st
 
-from app.ui import account, conversation, deadlines, panel, schedules, sidebar, theme, week
+from app.ui import (
+    account,
+    conversation,
+    deadlines,
+    panel,
+    schedules,
+    sidebar,
+    theme,
+    traces,
+    week,
+)  # fmt: skip
 from app.ui.session import Store, guarded, store
 
 TALK_HEIGHT = 560  # the conversation scrolls in its own box beside the plan
@@ -76,6 +86,15 @@ def deadlines_page() -> None:
     deadlines.show(page)
 
 
+def traces_page() -> None:
+    theme.apply()
+    if not _entered("traces"):
+        return
+    page = store()
+    sidebar.show(page, "traces")
+    traces.show(page)
+
+
 st.set_page_config(
     page_title="CoursePilot", page_icon=":material/explore:", layout="wide",
     initial_sidebar_state="expanded",
@@ -93,5 +112,13 @@ DEADLINES = st.Page(
     icon=":material/event_available:",
     url_path="deadlines",
 )
-sidebar.PAGES["plan"], sidebar.PAGES["deadlines"] = PLAN, DEADLINES
-st.navigation([PLAN, DEADLINES], position="hidden").run()
+TRACES = st.Page(
+    lambda: guarded(traces_page),
+    title="Traces",
+    icon=":material/monitoring:",
+    url_path="traces",
+)
+sidebar.PAGES["plan"], sidebar.PAGES["deadlines"], sidebar.PAGES["traces"] = (
+    PLAN, DEADLINES, TRACES,
+)  # fmt: skip
+st.navigation([PLAN, DEADLINES, TRACES], position="hidden").run()

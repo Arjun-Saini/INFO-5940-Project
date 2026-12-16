@@ -385,3 +385,13 @@ span[data-baseweb="tag"] *, [data-testid="stMultiSelectTagsContainer"] span[data
 [class*="st-key-quote-"] [data-testid="stCaptionContainer"] strong {
   background: none; color: inherit; padding: 0;
 }
+
+/* Traces */
+.st-key-traces-stats [data-testid="stMetric"] {
+  background: var(--cp-surface) !important; border-color: var(--cp-border) !important;
+  border-radius: var(--cp-radius) !important; min-width: 150px;
+}
+[data-testid="stMetricLabel"] p { color: var(--cp-text2) !important; }
+[data-testid="stMetricValue"] { color: var(--cp-text) !important; }
+.cp-span-bar { height: 6px; border-radius: 3px; background: var(--cp-accent); margin-bottom: 8px; }
+[data-testid="stDataFrame"] { border: 1px solid var(--cp-border); border-radius: 12px; }

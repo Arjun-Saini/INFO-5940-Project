@@ -28,6 +28,14 @@ class Storage:
         json.dumps(trace["data"])  # must be storable
         self.traces.append(trace)
 
+    def recent(self, session_id, limit):
+        rows = [
+            {**t, "created_at": t["data"]["started_at"]}
+            for t in self.traces
+            if session_id is None or t["session_id"] == session_id
+        ]
+        return sorted(rows, key=lambda r: r["created_at"], reverse=True)[:limit]
+
     def create(self, username, password_hash, session_id):
         if username in self.accounts:
             return False
@@ -50,3 +58,4 @@ class Storage:
         patch.setattr(sessions_repo, "load", self.load)
         patch.setattr(sessions_repo, "save", self.save)
         patch.setattr(traces_repo, "insert", self.insert)
+        patch.setattr(traces_repo, "recent", self.recent)

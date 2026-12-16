@@ -12,12 +12,13 @@ from app.ui import account, text, theme
 from app.ui.session import Store, seed, show_notice, store
 
 RECORD_CHANGED = "Your completed courses changed after these schedules were made."
-PageName = Literal["plan", "deadlines"]
+PageName = Literal["plan", "deadlines", "traces"]
 # Filled in by chat.py, which makes the pages.
 PAGES: dict[PageName, st.Page] = {}
 LINKS: tuple[tuple[PageName, str, str], ...] = (
     ("plan", "Plan", ":material/calendar_month:"),
     ("deadlines", "Deadlines", ":material/event_available:"),
+    ("traces", "Traces", ":material/monitoring:"),
 )
 
 

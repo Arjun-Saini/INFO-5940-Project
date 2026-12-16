@@ -14,6 +14,7 @@ from pydantic import TypeAdapter, ValidationError
 
 from app import accounts, memory
 from app.agents import materials, planner
+from app.config import get_settings
 from app.errors import UploadRejected, top_level
 from app.errors import UserFacingError as UserFacingError
 from app.models.accounts import Account
@@ -24,6 +25,7 @@ from app.models.courses import CourseCatalog, CourseId
 from app.models.events import CandidateEvent, EventEdit, IcsFile, NothingToExport, ReviewRow
 from app.models.materials import DocumentMeta
 from app.models.planning import ConstraintChanges, CourseDetails, Interpretation, PlanResponse
+from app.models.traces import TraceDetail, TraceStats
 from app.models.workload import WeekLoad
 from app.router import route_message
 from app.state import SessionState, load_state, save_state
@@ -36,6 +38,7 @@ from app.tools import (
     planning,
     prereqs,
     review,
+    traces,
     uploads,
     workload,
 )
@@ -192,6 +195,33 @@ def week_ahead(session_id: str, today: date | None = None) -> WeekLoad:
     """The next seven days of the kept courses' deadlines: how heavy, and what to start first."""
     with _request("week_ahead", session_id) as (_, state):
         return workload.week_for(session_id, state.active_course_ids, today)
+
+
+# --- Traces (FR-TRC-02) -------------------------------------------------------------------------
+
+
+def can_see_all_traces() -> bool:
+    return get_settings().trace_viewer_all_sessions
+
+
+def list_traces(
+    session_id: str, *, all_sessions: bool = False, page_loads: bool = False
+) -> list[TraceDetail]:
+    """The newest traces of this session, or of every session if the setting allows it. Reading
+    them is not traced, so the viewer doesn't fill its own list."""
+    try:
+        _SESSION_ID.validate_python(session_id)
+    except ValidationError as exc:
+        raise UserFacingError("This session isn't valid. Reload the page.") from exc
+    scope = None if all_sessions and can_see_all_traces() else session_id
+    try:
+        return traces.recent(scope, page_loads=page_loads)
+    except Exception as exc:
+        raise UserFacingError("Can't read the traces right now.") from exc
+
+
+def trace_stats(shown: list[TraceDetail]) -> TraceStats:
+    return traces.summary(shown)
 
 
 def get_session(session_id: str) -> SessionSnapshot:
