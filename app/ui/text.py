@@ -57,6 +57,46 @@ def _outside(text: str) -> str:
     return _escape(_ESCAPED.sub(r"\1", re.sub(r"\s", " ", text)))
 
 
+def excerpt(passage: str, wording: str, also: str = "", around: int = 2) -> str | None:
+    """The lines of `passage` around `wording`, with it, and `also` where it appears there, in
+    bold. Everything else is escaped as in plain(). None if the wording isn't in the passage.
+
+    Matching ignores case and how the PDF broke the words over lines."""
+    passage = passage.replace("\r\n", "\n")
+    found = _loose(wording).search(passage) if wording.strip() else None
+    if found is None:
+        return None
+    lines = passage.split("\n")
+    first = passage.count("\n", 0, found.start())
+    last = passage.count("\n", 0, found.end())
+    low, high = max(0, first - around), min(len(lines), last + around + 1)
+    window = "\n".join(lines[low:high])
+    spans = sorted(
+        (m.start(), m.end())
+        for target in (wording, also)
+        if target.strip()
+        for m in _loose(target).finditer(window)
+    )
+    parts, end = [], 0
+    for start, stop in spans:
+        if start < end:  # overlaps one already in bold
+            continue
+        parts += [_lines(window[end:start]), f"**{_escape(' '.join(window[start:stop].split()))}**"]
+        end = stop
+    parts.append(_lines(window[end:]))
+    body = "".join(parts)
+    return ("… " if low else "") + body + (" …" if high < len(lines) else "")
+
+
+def _loose(words: str) -> re.Pattern[str]:
+    return re.compile(r"\s+".join(map(re.escape, words.split())), re.IGNORECASE)
+
+
+def _lines(text: str) -> str:
+    """Escaped text that keeps its line breaks."""
+    return "  \n".join(_escape(re.sub(r"[ \t]+", " ", line)) for line in text.split("\n"))
+
+
 def when(value: datetime | date | None) -> str:
     """A deadline in words, in New York time."""
     if value is None:

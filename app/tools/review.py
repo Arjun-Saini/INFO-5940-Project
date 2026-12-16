@@ -5,6 +5,7 @@ The caller checks ownership first. Every change to an event is audited by `event
 
 from __future__ import annotations
 
+import uuid
 from collections.abc import Sequence
 from datetime import date, datetime
 from typing import Any
@@ -25,6 +26,8 @@ NEEDS_PICK = "Two documents give different dates. Pick one before confirming."
 NOTHING_TO_PICK = "This deadline has no conflict to settle."
 STALE = "This deadline has changed. Reload the review and try again."
 FAR_FROM_TERM = "That date is too far from the start of the term."
+NOT_REMOVED = "This deadline isn't removed."
+ALREADY_REMOVED = "This deadline is already removed."
 
 
 def _source(chunk: Chunk) -> Citation:
@@ -43,7 +46,9 @@ def _rows(
 ) -> list[ReviewRow]:
     """Rows for some of a course's events. The others are needed to find conflicts."""
     rivals = Rivals(course)
-    chunks = documents_repo.chunks_by_id(session_id, {e.source_chunk_id for e in shown})
+    chunks = documents_repo.chunks_by_id(
+        session_id, {e.source_chunk_id for e in shown if e.source_chunk_id}
+    )
     rows = []
     for event in shown:
         against = rivals.to_settle(event)
@@ -51,7 +56,7 @@ def _rows(
         rows.append(
             ReviewRow(
                 event=event,
-                source=_source(chunks[event.source_chunk_id]),
+                source=_source(chunks[event.source_chunk_id]) if event.source_chunk_id else None,
                 needs_attention=bool(against)
                 or event.status in (EventStatus.CONFLICT, EventStatus.TBD)
                 or (event.anchor_source == "derived" and not is_confirmed),
@@ -78,12 +83,16 @@ def _edited(event: CandidateEvent, value: datetime | date) -> CandidateEvent:
     if isinstance(value, datetime):
         value = value.astimezone(NEW_YORK)
     in_conflict = event.status is EventStatus.CONFLICT
+    if event.is_students:  # their own deadline: their date needs no review
+        status = EventStatus.CONFIRMED
+    else:
+        status = EventStatus.CONFLICT if in_conflict else EventStatus.AWAITING_REVIEW
     return event.model_copy(
         update={
             "interpreted": value,
             "all_day": not isinstance(value, datetime),
             "anchor_source": None,
-            "status": EventStatus.CONFLICT if in_conflict else EventStatus.AWAITING_REVIEW,
+            "status": status,
         }
     )
 
@@ -120,8 +129,10 @@ def _pick(session_id: str, event: CandidateEvent, course: Sequence[CandidateEven
     kept = (
         event if is_confirmed else event.model_copy(update={"status": EventStatus.AWAITING_REVIEW})
     )
-    chunks = documents_repo.chunks_by_id(session_id, {e.source_chunk_id for e in losers})
-    note = {"picked_over": [_removed(e, chunks[e.source_chunk_id]) for e in losers]}
+    # Rivals are syllabus deadlines only, so each has a source.
+    ids = {e.source_chunk_id for e in losers if e.source_chunk_id}
+    chunks = documents_repo.chunks_by_id(session_id, ids)
+    note = {"picked_over": [_removed(e, chunks[e.source_chunk_id or ""]) for e in losers]}
     _save(session_id, [Change(event, kept, note)], [e.event_id for e in losers])
 
 
@@ -166,3 +177,83 @@ def override_anchor(session_id: str, course_id: str, anchor: date) -> list[Revie
     except StaleEventError as exc:
         raise ToolFailure("missing_info", STALE) from exc
     return _rows(session_id, after, after)
+
+
+# --- The student's own deadlines, and removing and restoring -----------------------------------
+
+
+def add(
+    session_id: str, course_id: str, name: str, value: datetime | date, note: str = ""
+) -> ReviewRow:
+    """A deadline the student adds by hand, confirmed: it is their own word (no source)."""
+    if isinstance(value, datetime):
+        value = value.astimezone(NEW_YORK)
+    event = CandidateEvent(
+        event_id=f"student-{uuid.uuid4().hex[:12]}-e1",
+        course_id=course_id,
+        assignment=name,
+        original_wording=name,
+        interpreted=value,
+        all_day=not isinstance(value, datetime),
+        status=EventStatus.CONFIRMED,
+        origin="student",
+        note=note,
+    )
+    events_repo.insert(session_id, event)
+    return ReviewRow(event=event, source=None, needs_attention=False)
+
+
+def own_rows(session_id: str, course_ids: Sequence[str]) -> list[ReviewRow]:
+    """The deadlines the student added, soonest first."""
+    events = [e for e in events_repo.for_courses(session_id, course_ids) if e.is_students]
+    events.sort(key=_when)
+    return [ReviewRow(event=e, source=None, needs_attention=False) for e in events]
+
+
+def remove(session_id: str, event: CandidateEvent, reason: str = "") -> None:
+    """Take a deadline off, for example when the instructor drops it. It is kept, marked removed,
+    so that it can be restored, and the rest of the course is checked for conflicts again."""
+    if event.status is EventStatus.REMOVED:
+        raise ToolFailure("missing_info", ALREADY_REMOVED)
+    course = events_repo.for_courses(session_id, [event.course_id])
+    removed = event.model_copy(update={"status": EventStatus.REMOVED})
+    rest = [e for e in course if e.event_id != event.event_id]
+    note = {"removed_because": reason} if reason else {}
+    _save(
+        session_id,
+        [Change(event, removed, note), *deadlines.changed(rest, _settled(rest))],
+    )
+
+
+def restore(session_id: str, event: CandidateEvent) -> None:
+    """Put a removed deadline back, to be reviewed again (the student's own ones confirmed)."""
+    if event.status is not EventStatus.REMOVED:
+        raise ToolFailure("missing_info", NOT_REMOVED)
+    if event.is_students:
+        status = EventStatus.CONFIRMED
+    else:
+        status = EventStatus.TBD if event.interpreted is None else EventStatus.AWAITING_REVIEW
+    back = event.model_copy(update={"status": status})
+    course = [*events_repo.for_courses(session_id, [event.course_id]), back]
+    after = _settled(course)
+    changes = [Change(event, after[-1]), *deadlines.changed(course[:-1], after[:-1])]
+    _save(session_id, changes)
+
+
+def removed(session_id: str, course_ids: Sequence[str]) -> list[CandidateEvent]:
+    return events_repo.removed_for_courses(session_id, course_ids)
+
+
+def _settled(course: Sequence[CandidateEvent]) -> list[CandidateEvent]:
+    """Conflict marks worked out again, leaving undated rows as they are."""
+    return deadlines.with_conflicts(list(course))
+
+
+def _when(event: CandidateEvent) -> tuple[int, datetime]:
+    """Soonest first; a deadline without a date last."""
+    value = event.interpreted
+    if value is None:
+        return 1, datetime.max.replace(tzinfo=NEW_YORK)
+    if isinstance(value, datetime):
+        return 0, value.astimezone(NEW_YORK)
+    return 0, datetime.combine(value, datetime.max.time(), NEW_YORK)

@@ -24,6 +24,11 @@ hr { border-color: var(--cp-border) !important; }
 a { color: var(--cp-accent-text); }
 
 /* --- Icon rail --- */
+/* Always in place: Streamlit remembers a collapsed sidebar in the browser and slides it away,
+   and the rail has no button to bring it back. */
+section[data-testid="stSidebar"], section[data-testid="stSidebar"][data-collapsed="true"] {
+  transform: none !important; visibility: visible !important; position: relative !important;
+}
 section[data-testid="stSidebar"] {
   width: 92px !important; min-width: 92px !important; max-width: 92px !important;
   background: var(--cp-rail) !important; border-right: 1px solid var(--cp-rail-edge) !important;
@@ -345,3 +350,38 @@ span[data-baseweb="tag"] *, [data-testid="stMultiSelectTagsContainer"] span[data
   color: var(--cp-text); margin-top: 4px;
 }
 .cp-icon { font-family: "Material Symbols Rounded"; font-size: 18px; line-height: 1; font-weight: 400; }
+
+/* Sign-in */
+.st-key-signin { max-width: 440px; margin: 0 auto; width: 100%; }
+.cp-signin-hero { padding-top: 9vh; }
+.cp-signin-hero h1 { font-size: 32px !important; }
+.st-key-signin [data-testid="stTabs"] [role="tablist"] { width: 100%; }
+.st-key-signin [data-testid="stTab"] { flex: 1; justify-content: center; }
+.cp-or { display: flex; align-items: center; gap: 12px; color: var(--cp-text2); font-size: 13px; }
+.cp-or::before, .cp-or::after { content: ""; flex: 1; height: 1px; background: var(--cp-border); }
+[data-baseweb="tooltip"] > div, [data-testid="stTooltipContent"] {
+  background: var(--cp-ink) !important; color: var(--cp-ink-text) !important;
+  border-radius: 8px !important;
+}
+[data-baseweb="tooltip"] *, [data-testid="stTooltipContent"] * { color: var(--cp-ink-text) !important; }
+
+/* The week ahead */
+.st-key-card-week-heavy { border: 2px solid var(--cp-accent) !important; }
+.st-key-card-week-heavy, .st-key-card-week-normal, .st-key-card-week-light, .st-key-card-week-none {
+  margin-bottom: 4px;
+}
+[class*="st-key-card-week-"] h4 { margin: 0 !important; padding: 0 !important; }
+[class*="st-key-card-week-"] ol { margin: 0 0 0 1.1em; }
+
+/* The exact lines a deadline comes from */
+[class*="st-key-quote-"] {
+  background: var(--cp-surface2); border: 1px solid var(--cp-border-soft);
+  border-radius: 10px; padding: 10px 14px !important; gap: 2px;
+}
+[class*="st-key-quote-"] p { font-size: 14px; line-height: 1.55; }
+[class*="st-key-quote-"] strong {
+  background: var(--cp-warn); color: var(--cp-warn-text); border-radius: 4px; padding: 0 3px;
+}
+[class*="st-key-quote-"] [data-testid="stCaptionContainer"] strong {
+  background: none; color: inherit; padding: 0;
+}

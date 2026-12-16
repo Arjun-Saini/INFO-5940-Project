@@ -19,20 +19,30 @@ class EventStatus(StrEnum):
     CONFIRMED = "confirmed"
     CONFLICT = "conflict"
     TBD = "tbd"
+    REMOVED = "removed"  # taken off by the student; kept so it can be restored
+
+
+Origin = Literal["syllabus", "student"]
 
 
 class CandidateEvent(BaseModel):
     event_id: str = Field(max_length=100)
-    document_id: str = Field(max_length=100)
+    document_id: str | None = Field(None, max_length=100)  # None for a deadline the student added
     course_id: CourseId
     assignment: str = Field(max_length=300)
     original_wording: str = Field(max_length=500)
     interpreted: AwareDatetime | date | None = None  # a date alone for all-day deadlines
     all_day: bool = False
-    source_chunk_id: str = Field(max_length=100)
+    source_chunk_id: str | None = Field(None, max_length=100)  # None, too, for the student's own
     status: EventStatus = EventStatus.AWAITING_REVIEW
     # Where the week-one date came from. None if no anchor was used, or the student set the date.
     anchor_source: AnchorSource | None = None
+    origin: Origin = "syllabus"
+    note: str = Field("", max_length=300)  # the student's own words, e.g. "extension by email"
+
+    @property
+    def is_students(self) -> bool:
+        return self.origin == "student"
 
 
 class ExtractedItem(BaseModel):
@@ -64,7 +74,7 @@ class ReviewRow(BaseModel):
     """One row of the Deadline review (FR-DL-04)."""
 
     event: CandidateEvent
-    source: Citation
+    source: Citation | None  # None for a deadline the student added
     needs_attention: bool
     conflicts_with: list[str] = Field(default_factory=list)  # event IDs
 

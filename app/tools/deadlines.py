@@ -197,7 +197,8 @@ class Rivals:
     "Quiz", is not compared."""
 
     def __init__(self, events: Iterable[CandidateEvent]) -> None:
-        self._events = [(normalize_name(e.assignment), e) for e in events]
+        # A deadline the student added is their own word, so it is never in conflict.
+        self._events = [(normalize_name(e.assignment), e) for e in events if not e.is_students]
         self._uses = Counter((name, e.document_id) for name, e in self._events)
 
     def of(self, event: CandidateEvent) -> list[CandidateEvent]:
@@ -214,7 +215,11 @@ class Rivals:
 
     def _same(self, event: CandidateEvent) -> list[CandidateEvent]:
         name = normalize_name(event.assignment)
-        if event.interpreted is None or self._uses[(name, event.document_id)] > 1:
+        if (
+            event.is_students
+            or event.interpreted is None
+            or self._uses[(name, event.document_id)] > 1
+        ):
             return []
         return [
             other
@@ -232,7 +237,7 @@ def with_conflicts(events: Sequence[CandidateEvent]) -> list[CandidateEvent]:
     rivals = Rivals(events)
     return [
         e
-        if e.status is EventStatus.CONFIRMED or e.interpreted is None
+        if e.status is EventStatus.CONFIRMED or e.interpreted is None or e.is_students
         else e.model_copy(
             update={"status": EventStatus.CONFLICT if rivals.of(e) else EventStatus.AWAITING_REVIEW}
         )

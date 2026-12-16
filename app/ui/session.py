@@ -23,6 +23,7 @@ from app.models.courses import CourseCatalog
 from app.models.events import IcsFile, NothingToExport, ReviewRow
 from app.models.materials import DocumentMeta
 from app.models.planning import CourseDetails
+from app.models.workload import WeekLoad
 from app.ui import text
 
 Place = Literal["sidebar", "upload", "plan", "deadlines"]
@@ -44,6 +45,7 @@ class Store:
     details: dict[str, CourseDetails] = field(default_factory=dict)
     reviews: dict[str, list[ReviewRow]] = field(default_factory=dict)
     export: IcsFile | NothingToExport | None = None
+    week: WeekLoad | None = None  # the next seven days, read again after any change
     # Questions being answered, also by a run the student has left (G8).
     waiting: list[str] = field(default_factory=list)
     # Held by an action that changes the session. The service saves the whole session when an
@@ -77,7 +79,7 @@ class Store:
 
     def materials_changed(self) -> None:
         """Documents or deadlines may differ from what was read."""
-        self._documents, self.export = None, None
+        self._documents, self.export, self.week = None, None, None
         self.reviews.clear()
 
     def attempt[T](self, place: Place, action: Callable[[], T]) -> T | None:

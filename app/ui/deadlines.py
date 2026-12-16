@@ -10,8 +10,8 @@ import streamlit as st
 from app import service
 from app.models.events import EventEdit, EventStatus, IcsFile, ReviewRow
 from app.models.materials import DocumentMeta
-from app.ui import guide, text, theme
-from app.ui.conversation import download, source
+from app.ui import guide, text, theme, week
+from app.ui.conversation import download, source, source_heading
 from app.ui.session import Store, seed, show_notice
 
 Color = Literal["green", "orange", "gray"]
@@ -31,16 +31,26 @@ def show(page: Store) -> None:
             "Deadline review",
             "Every date found in your syllabi, with the sentence it came from. Confirm the "
             "ones that are right, change the ones that aren't, then download the confirmed "
-            "ones as an .ics file to import into Google Calendar or Apple Calendar.",
+            "ones as an .ics file to import into Google Calendar or Apple Calendar. Deadlines "
+            "change: add your own, remove dropped ones, or change a date after an extension.",
         )
     show_notice(page, "deadlines")
+    kept = page.snapshot.active_schedule is not None
+    if kept:
+        with export:
+            _add(page)
     if not page.documents:
         st.info(
             "Upload a syllabus first: open Syllabi in the left bar. Its deadlines appear here.",
             icon=":material/info:",
         )
+        if kept:
+            _own(page)
+            _removed(page)
         guide.show(page, "Getting here")
         return
+    week.show(page)
+    _own(page)
     names = {d.document_id: f"{d.course_id} · {d.filename}" for d in page.documents}
     summary, picker = st.columns([3, 2], vertical_alignment="bottom")
     with picker:
@@ -64,6 +74,7 @@ def show(page: Store) -> None:
     for row in shown:
         with st.container(key=f"card-deadline-{row.event.event_id}"):
             _row(page, document, row)
+    _removed(page)
 
 
 FILTERS = {"all": "All", "open": "Need you", "done": "Confirmed"}
@@ -174,10 +185,24 @@ def _row(page: Store, document: DocumentMeta, row: ReviewRow) -> None:
                 st.badge("Needs attention", color="orange", icon=":material/warning:")
         with st.container(horizontal=True, horizontal_alignment="right", gap="small"):
             _actions(page, row)
-    with st.expander("Source passage", key=f"deadline-{event.event_id}-source"):
-        source(row.source)
+    _passage(row, f"deadline-{event.event_id}")
     for rival in _rivals(page, document, row):
         _rival(page, rival)
+
+
+def _passage(row: ReviewRow, key: str) -> None:
+    """Exactly where the date comes from: its lines, with the date and the assignment's name in
+    bold. The whole passage stays one click away."""
+    event, cited = row.event, row.source
+    if cited is None:
+        return
+    exact = text.excerpt(cited.text, event.original_wording, also=event.assignment)
+    if exact:
+        with st.container(key=f"quote-{key}"):
+            st.caption(source_heading(cited))
+            st.markdown(exact)
+    with st.expander("Whole passage" if exact else "Source passage", key=f"{key}-source"):
+        source(cited)
 
 
 def _why(row: ReviewRow) -> str:
@@ -209,6 +234,8 @@ def _actions(page: Store, row: ReviewRow) -> None:
             _change(page, row, EventEdit(action="confirm"))
     with st.popover("Change date", key=f"{key}-edit"):
         _editor(page, row, key)
+    with st.popover("Remove", key=f"{key}-remove-menu", icon=":material/delete:"):
+        _remover(page, row, key)
 
 
 def _editor(page: Store, row: ReviewRow, key: str) -> None:
@@ -227,11 +254,129 @@ def _editor(page: Store, row: ReviewRow, key: str) -> None:
         step=60,
         format="12h",
     )
-    if row.event.status is EventStatus.CONFIRMED:
+    st.caption("Got an extension, or did the instructor move it? Enter the new date.")
+    if row.event.status is EventStatus.CONFIRMED and not row.event.is_students:
         st.caption("You'll need to confirm the new date again.")
     if st.button("Save date", key=f"{key}-save", disabled=day is None) and isinstance(day, date):
         value = datetime.combine(day, at, text.NEW_YORK) if at else day
         _change(page, row, EventEdit(action="edit", interpreted=value))
+
+
+def _remover(page: Store, row: ReviewRow, key: str) -> None:
+    st.markdown(f"**Remove {text.plain(row.event.assignment)}?**")
+    st.caption(
+        "It leaves the review, the calendar file and the week ahead. You can restore it from "
+        "Removed deadlines at the bottom of this page."
+    )
+    reason = st.text_input(
+        "Why (optional)", key=f"{key}-remove-reason", placeholder="Dropped by the instructor"
+    )
+    if st.button("Remove deadline", key=f"{key}-remove", type="primary"):
+        page.attempt(
+            "deadlines",
+            lambda: service.remove_deadline(page.session_id, row.event.event_id, reason),
+        )
+        page.materials_changed()
+        st.rerun()
+
+
+# --- The student's own deadlines, and removed ones ---------------------------------------------
+
+
+def _add(page: Store) -> None:
+    kept = page.snapshot.active_schedule
+    if kept is None:
+        return
+    with (
+        st.popover(
+            "Add a deadline", icon=":material/add:", key="deadline-add-menu", width="stretch"
+        ),
+        st.form("deadline-add-form", border=False, clear_on_submit=True),
+    ):
+        st.markdown("**Add a deadline**")
+        st.caption("For one that isn't in a syllabus, such as a new quiz or a moved exam.")
+        course = st.selectbox("Course", kept.course_ids, key="deadline-add-course")
+        name = st.text_input(
+            "What is due", key="deadline-add-name", placeholder="Quiz 5", max_chars=100
+        )
+        day = st.date_input("Date", value=None, key="deadline-add-date")
+        at = st.time_input(
+            "Time (Eastern). Leave empty for all day", value=None, key="deadline-add-time",
+            step=60, format="12h",
+        )  # fmt: skip
+        note = st.text_input(
+            "Note (optional)", key="deadline-add-note", max_chars=300,
+            placeholder="Announced in lecture on Dec 1",
+        )  # fmt: skip
+        if st.form_submit_button("Add deadline", type="primary"):
+            if not isinstance(day, date) or not name.strip():
+                page.notices["deadlines"] = ("error", "Give the deadline a name and a date.")
+            else:
+                when = datetime.combine(day, at, text.NEW_YORK) if at else day
+                added = page.attempt(
+                    "deadlines",
+                    lambda: service.add_deadline(page.session_id, course, name, when, note),
+                )
+                if added:
+                    page.notices["deadlines"] = (
+                        "success",
+                        f"Added {added.event.assignment} for {added.event.course_id}.",
+                    )
+            page.materials_changed()
+            st.rerun()
+
+
+def _own(page: Store) -> None:
+    rows = page.attempt("deadlines", lambda: service.own_deadlines(page.session_id)) or []
+    if not rows:
+        return
+    st.markdown("##### Added by you")
+    for row in rows:
+        with st.container(key=f"card-deadline-{row.event.event_id}"):
+            _own_row(page, row)
+
+
+def _own_row(page: Store, row: ReviewRow) -> None:
+    event, key = row.event, f"deadline-{row.event.event_id}"
+    what, due, actions = st.columns([3, 2.6, 2.2], vertical_alignment="center")
+    with what:
+        with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+            st.badge(text.plain(event.course_id), color="primary")
+            st.markdown(f"**{text.plain(event.assignment)}**", width="content")
+        st.caption(f"Note: {text.plain(event.note)}" if event.note else "Added by you")
+    with due:
+        st.html('<div class="cp-field-label">Date and time</div>')
+        with st.container(key=f"date-{event.event_id}"):
+            st.markdown(text.plain(text.when(event.interpreted)))
+    with actions:
+        with st.container(horizontal=True, horizontal_alignment="right", gap="small"):
+            st.badge("Added by you", color="blue", icon=":material/person:")
+        with st.container(horizontal=True, horizontal_alignment="right", gap="small"):
+            with st.popover("Change date", key=f"{key}-edit"):
+                _editor(page, row, key)
+            with st.popover("Remove", key=f"{key}-remove-menu", icon=":material/delete:"):
+                _remover(page, row, key)
+
+
+def _removed(page: Store) -> None:
+    gone = page.attempt("deadlines", lambda: service.removed_deadlines(page.session_id)) or []
+    if not gone:
+        return
+    with st.expander(f"Removed deadlines ({len(gone)})", key="deadlines-removed"):
+        for event in gone:
+            line, button = st.columns([4, 1], vertical_alignment="center")
+            line.markdown(
+                f"**{text.plain(event.course_id)} {text.plain(event.assignment)}**, "
+                f"{text.plain(text.when(event.interpreted))}"
+            )
+            if button.button("Restore", key=f"deadline-{event.event_id}-restore"):
+                _restore(page, event.event_id)
+
+
+def _restore(page: Store, event_id: str) -> None:
+    page.attempt("deadlines", lambda: service.restore_deadline(page.session_id, event_id))
+    page.materials_changed()
+    st.rerun()
 
 
 # --- Conflicts ---------------------------------------------------------------------------------
@@ -252,10 +397,10 @@ def _rival(page: Store, rival: ReviewRow) -> None:
     event = rival.event
     with st.container(border=True):
         st.markdown(
-            f"**{text.plain(rival.source.document)}** says {text.plain(event.original_wording)}: "
+            f"**{text.plain(rival.source.document if rival.source else 'You')}** says "
+            f"{text.plain(event.original_wording)}: "
             f"**{text.plain(text.when(event.interpreted))}**"
         )
-        with st.expander("Source passage", key=f"deadline-{event.event_id}-rival-source"):
-            source(rival.source)
+        _passage(rival, f"deadline-{event.event_id}-rival")
         if st.button("Use this date instead", key=f"deadline-{event.event_id}-rival-pick"):
             _change(page, rival, EventEdit(action="pick"))

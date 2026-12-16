@@ -6,23 +6,25 @@ in its response. The button actions raise UserFacingError, whose message is safe
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from datetime import date
+from datetime import date, datetime
 
 from pydantic import TypeAdapter, ValidationError
 
-from app import memory
+from app import accounts, memory
 from app.agents import materials, planner
 from app.errors import UploadRejected, top_level
 from app.errors import UserFacingError as UserFacingError
+from app.models.accounts import Account
 from app.models.agent import ToolFailure
 from app.models.chat import MAX_MESSAGE_CHARS, ChatInput, ChatResponse, RouteDecision, SessionId
 from app.models.chat import SessionSnapshot as SessionSnapshot
 from app.models.courses import CourseCatalog, CourseId
-from app.models.events import EventEdit, IcsFile, NothingToExport, ReviewRow
+from app.models.events import CandidateEvent, EventEdit, IcsFile, NothingToExport, ReviewRow
 from app.models.materials import DocumentMeta
 from app.models.planning import ConstraintChanges, CourseDetails, Interpretation, PlanResponse
+from app.models.workload import WeekLoad
 from app.router import route_message
 from app.state import SessionState, load_state, save_state
 from app.tools import (
@@ -35,6 +37,7 @@ from app.tools import (
     prereqs,
     review,
     uploads,
+    workload,
 )
 from app.tracing import Trace, record_trace
 
@@ -47,6 +50,8 @@ _SESSION_ID = TypeAdapter(SessionId)
 _COURSE_IDS: TypeAdapter[list[str]] = TypeAdapter(list[CourseId])
 MAX_EQUIVALENT_CHARS = 200
 MAX_EQUIVALENTS = 30
+MAX_DEADLINE_NAME = 100
+MAX_DEADLINE_NOTE = 300
 
 
 @contextmanager
@@ -146,6 +151,47 @@ def _dispatch(decision: RouteDecision, state: SessionState, trace: Trace) -> Cha
 
 
 # --- Buttons -----------------------------------------------------------------------------------
+
+
+# --- Accounts ----------------------------------------------------------------------------------
+
+
+def sign_up(username: str, password: str, confirm: str, session_id: str | None = None) -> Account:
+    """A new account, with a session of its own, or the guest session given. Raises
+    UserFacingError if it can't be made."""
+    if session_id is not None:
+        try:
+            _SESSION_ID.validate_python(session_id)
+        except ValidationError as exc:
+            raise UserFacingError("This session isn't valid. Reload the page.") from exc
+    return _account("sign_up", lambda: accounts.sign_up(username, password, confirm, session_id))
+
+
+def sign_in(username: str, password: str) -> Account:
+    """The account, if the password matches. Raises UserFacingError otherwise."""
+    return _account("sign_in", lambda: accounts.sign_in(username, password))
+
+
+def _account(action: str, call: Callable[[], Account]) -> Account:
+    # Traced without the username: a trace may be read by developers, the name is personal.
+    trace = Trace(session_id="accounts", action=action)
+    try:
+        with top_level(trace):
+            return call()
+    finally:
+        record_trace(trace)
+
+
+def conversation(session_id: str) -> list[tuple[str, str]]:
+    """The recent turns, (student, assistant), to show again after signing in."""
+    with _request("conversation", session_id) as (_, state):
+        return [(turn.user, turn.assistant) for turn in state.turns]
+
+
+def week_ahead(session_id: str, today: date | None = None) -> WeekLoad:
+    """The next seven days of the kept courses' deadlines: how heavy, and what to start first."""
+    with _request("week_ahead", session_id) as (_, state):
+        return workload.week_for(session_id, state.active_course_ids, today)
 
 
 def get_session(session_id: str) -> SessionSnapshot:
@@ -305,6 +351,45 @@ def set_anchor_override(session_id: str, course_id: str, anchor: date) -> list[R
     with _request("set_anchor_override", session_id) as (_, state):
         ownership.require_active_course(state.context(), course_id)
         return review.override_anchor(session_id, course_id, anchor)
+
+
+def add_deadline(
+    session_id: str, course_id: str, name: str, when: datetime | date, note: str = ""
+) -> ReviewRow:
+    """A deadline the student adds for a course of the kept schedule, such as a new quiz."""
+    name, note = " ".join(name.split()), " ".join(note.split())
+    if not 1 <= len(name) <= MAX_DEADLINE_NAME:
+        raise UserFacingError(f"Give the deadline a name of 1 to {MAX_DEADLINE_NAME} characters.")
+    if len(note) > MAX_DEADLINE_NOTE:
+        raise UserFacingError(f"Keep the note under {MAX_DEADLINE_NOTE} characters.")
+    with _request("add_deadline", session_id) as (_, state):
+        ownership.require_active_course(state.context(), course_id)
+        return review.add(session_id, course_id, name, when, note)
+
+
+def own_deadlines(session_id: str) -> list[ReviewRow]:
+    """The deadlines the student added for the kept courses."""
+    with _request("own_deadlines", session_id) as (_, state):
+        return review.own_rows(session_id, state.active_course_ids)
+
+
+def remove_deadline(session_id: str, event_id: str, reason: str = "") -> None:
+    """Take a deadline off the review, the calendar file and the week ahead. It can be restored."""
+    reason = " ".join(reason.split())[:MAX_DEADLINE_NOTE]
+    with _request("remove_deadline", session_id) as (_, state):
+        event = ownership.require_event(state.context(), event_id)
+        review.remove(session_id, event, reason)
+
+
+def restore_deadline(session_id: str, event_id: str) -> None:
+    with _request("restore_deadline", session_id) as (_, state):
+        event = ownership.require_event(state.context(), event_id)
+        review.restore(session_id, event)
+
+
+def removed_deadlines(session_id: str) -> list[CandidateEvent]:
+    with _request("removed_deadlines", session_id) as (_, state):
+        return review.removed(session_id, state.active_course_ids)
 
 
 def export_calendar(session_id: str) -> IcsFile | NothingToExport:

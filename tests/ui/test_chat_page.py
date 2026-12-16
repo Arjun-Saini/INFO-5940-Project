@@ -429,3 +429,31 @@ def test_an_unexpected_error_is_logged_without_its_message(monkeypatch, caplog):
     assert "private words" not in page.error[0].value
     assert "RuntimeError" in caplog.text and "private words" not in caplog.text
     assert page.session_state["store"].waiting == []
+
+
+# --- The week ahead ----------------------------------------------------------------------------
+
+
+def test_a_heavy_week_is_flagged_with_an_order_to_work_in(events):
+    from datetime import timedelta
+
+    from app.models.events import CandidateEvent, EventStatus
+    from app.tools.workload import today
+
+    def due(name, days, n):
+        return CandidateEvent(
+            event_id=f"doc-e{n}", document_id="doc", course_id="CS 4780", assignment=name,
+            original_wording=name, interpreted=today() + timedelta(days=days),
+            source_chunk_id="c", status=EventStatus.CONFIRMED,
+        )  # fmt: skip
+
+    events.add(due("HW3", 1, 1), due("Prelim 1", 3, 2), due("Final project", 5, 3))
+    page = chat(session.kept())
+    text = shown(page)
+    assert "Heavy week ahead" in text and "3 deadlines" in text and "Suggested order" in text
+    assert text.index("Prelim 1") < text.index("HW3")  # the exam needs starting first
+    assert page.toast and "Heavy week ahead" in page.toast[0].value
+
+
+def test_no_week_card_before_a_schedule_is_kept():
+    assert "next 7 days" not in shown(chat(session.planned()))

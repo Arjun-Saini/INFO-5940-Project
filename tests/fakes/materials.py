@@ -13,7 +13,7 @@ import pytest
 from app import embeddings
 from app.db import documents_repo, events_repo
 from app.db.events_repo import StaleEventError
-from app.models.events import CandidateEvent, EventAudit
+from app.models.events import CandidateEvent, EventAudit, EventStatus
 from app.models.materials import Chunk, DocumentMeta
 from tests.fakes.session import SESSION
 
@@ -143,11 +143,23 @@ class Events:
         owner, event = self.events.get(event_id, (None, None))
         return event if owner == session_id else None
 
-    def for_courses(self, session_id, course_ids):
+    def for_courses(self, session_id, course_ids, *, removed=False):
         mine = [e for owner, e in self.events.values() if owner == session_id]
         return sorted(
-            (e for e in mine if e.course_id in course_ids), key=events_repo._reading_order
+            (
+                e
+                for e in mine
+                if e.course_id in course_ids and (e.status is EventStatus.REMOVED) == removed
+            ),
+            key=events_repo._reading_order,
         )
+
+    def removed_for_courses(self, session_id, course_ids):
+        return self.for_courses(session_id, course_ids, removed=True)
+
+    def insert(self, session_id, event):
+        assert event.event_id not in self.events
+        self.add(event, session=session_id)
 
     def _apply(self, session_id, changes):
         changes = list(changes)
@@ -193,8 +205,8 @@ class Events:
 
     def install(self, patch: pytest.MonkeyPatch) -> None:
         for name in (
-            "get", "for_courses", "save", "store_extraction", "audit", "get_override",
-            "set_override",
+            "get", "for_courses", "removed_for_courses", "insert", "save", "store_extraction",
+            "audit", "get_override", "set_override",
         ):  # fmt: skip
             patch.setattr(events_repo, name, getattr(self, name))
 

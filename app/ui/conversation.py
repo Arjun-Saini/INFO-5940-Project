@@ -126,12 +126,15 @@ def _citation(citation: Citation, key: str) -> None:
 
 def source(citation: Citation) -> None:
     """Where a passage is, and its text."""
+    st.markdown(source_heading(citation))
+    st.markdown(text.reply(citation.text))
+
+
+def source_heading(citation: Citation) -> str:
+    """The document, section and page, as Markdown."""
     section = f", {text.plain(citation.section)}" if citation.section else ""
     page = "pp." if "-" in citation.pages else "p."
-    st.markdown(
-        f"**{text.plain(citation.document)}**{section}, {page} {text.plain(citation.pages)}"
-    )
-    st.markdown(text.reply(citation.text))
+    return f"**{text.plain(citation.document)}**{section}, {page} {text.plain(citation.pages)}"
 
 
 def download(file: IcsFile, key: str, *, primary: bool = False) -> None:

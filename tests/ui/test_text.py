@@ -103,3 +103,43 @@ def test_dates_in_words():
     assert text.when(datetime(2026, 10, 3, 3, 59, tzinfo=UTC)) == "Fri, Oct 2, 2026, 11:59 PM ET"
     assert text.when(date(2026, 10, 15)) == "Thu, Oct 15, 2026, all day"
     assert text.when(None) == "No date yet"
+
+
+# --- The exact lines a deadline comes from ------------------------------------------------------
+
+TABLE = "\n".join(
+    [
+        "Week Date Topic Assessment",
+        "4 Tue Sep 15",
+        "Hands-on session: API calls,",
+        "and chatbot structure",
+        "In-class notebook",
+        "4 Thu Sep 17",
+        "RAG and context engineering",
+        "5 Tue Sep 22",
+        "Retrieval foundations",
+    ]
+)
+
+
+def test_an_excerpt_is_the_lines_around_the_wording_with_it_in_bold():
+    from app.ui.text import excerpt
+
+    found = excerpt(TABLE, "Thu Sep 17", also="In-class notebook")
+    assert "**Thu Sep 17**" in found and "**In\\-class notebook**" in found
+    assert "Retrieval" not in found and found.startswith("… ") and found.endswith(" …")
+
+
+def test_an_excerpt_finds_wording_broken_over_lines_in_any_case():
+    from app.ui.text import excerpt
+
+    found = excerpt("HW3: due Friday of\nWeek 6 at 11:59 PM", "DUE FRIDAY OF WEEK 6", also="HW3")
+    assert "**due Friday of Week 6**" in found and "**HW3**" in found
+
+
+def test_an_excerpt_is_escaped_and_none_when_the_wording_is_missing():
+    from app.ui.text import excerpt
+
+    found = excerpt("![x](http://evil.example) due Oct 2 <b>", "due Oct 2")
+    assert "](http" not in found and "<b>" not in found
+    assert excerpt("nothing here", "Oct 2") is None

@@ -4,16 +4,27 @@ from __future__ import annotations
 
 import streamlit as st
 
-from app.ui import conversation, deadlines, panel, schedules, sidebar, theme
+from app.ui import account, conversation, deadlines, panel, schedules, sidebar, theme, week
 from app.ui.session import Store, guarded, store
 
 TALK_HEIGHT = 560  # the conversation scrolls in its own box beside the plan
 
 
+def _entered(active: sidebar.PageName) -> bool:
+    """True once signed in or a guest. Until then the sign-in screen shows, with the rail."""
+    if account.gate():
+        return True
+    sidebar.show_signed_out(active)
+    return False
+
+
 def chat_page() -> None:
     theme.apply()
+    if not _entered("plan"):
+        return
     page = store()
     sidebar.show(page, "plan")
+    week.alert(page)
     if page.snapshot.interpretation is None and not page.snapshot.candidates:
         _start(page)
     else:
@@ -38,6 +49,7 @@ def _planning(page: Store) -> None:
     # The plan is drawn first, so that it is already folded while the answer is awaited.
     with plan:
         _next_step(page)
+        week.show(page)
         panel.show(page)
         schedules.show(page)
     with talk:
@@ -56,8 +68,11 @@ def _next_step(page: Store) -> None:
 
 def deadlines_page() -> None:
     theme.apply()
+    if not _entered("deadlines"):
+        return
     page = store()
     sidebar.show(page, "deadlines")
+    week.alert(page)
     deadlines.show(page)
 
 

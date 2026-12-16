@@ -24,7 +24,7 @@ def source_line(chunk: Chunk) -> str:
     return ", ".join(part for part in (chunk.document, chunk.heading, f"p. {chunk.pages}") if part)
 
 
-def _entry(event: CandidateEvent, source: Chunk, now: datetime) -> Event:
+def _entry(event: CandidateEvent, source: Chunk | None, now: datetime) -> Event:
     entry = Event()
     entry.add("uid", f"{event.event_id}@coursepilot")
     entry.add("dtstamp", now)
@@ -35,7 +35,11 @@ def _entry(event: CandidateEvent, source: Chunk, now: datetime) -> Event:
     elif due:
         entry.add("dtstart", due)
         entry.add("dtend", due + timedelta(days=1))
-    entry.add("description", f'Due: "{event.original_wording}"\nSource: {source_line(source)}')
+    if source is None:
+        note = f"\nNote: {event.note}" if event.note else ""
+        entry.add("description", f"Added in CoursePilot by you.{note}")
+    else:
+        entry.add("description", f'Due: "{event.original_wording}"\nSource: {source_line(source)}')
     return entry
 
 
@@ -48,13 +52,16 @@ def build(session_id: str, course_ids: list[str]) -> IcsFile | NothingToExport:
     ]
     if not events:
         return NothingToExport()
-    sources = documents_repo.chunks_by_id(session_id, {e.source_chunk_id for e in events})
+    sources = documents_repo.chunks_by_id(
+        session_id, {e.source_chunk_id for e in events if e.source_chunk_id}
+    )
     calendar = Calendar()
     calendar.add("prodid", "-//CoursePilot//EN")
     calendar.add("version", "2.0")
     now = datetime.now(UTC)
     for event in events:
-        calendar.add_component(_entry(event, sources[event.source_chunk_id], now))
+        source = sources[event.source_chunk_id] if event.source_chunk_id else None
+        calendar.add_component(_entry(event, source, now))
     calendar.add_missing_timezones()
     return IcsFile(filename=FILENAME, content=calendar.to_ical(), event_count=len(events))
 

@@ -8,7 +8,7 @@ from typing import Literal
 import streamlit as st
 
 from app import service
-from app.ui import text, theme
+from app.ui import account, text, theme
 from app.ui.session import Store, seed, show_notice, store
 
 RECORD_CHANGED = "Your completed courses changed after these schedules were made."
@@ -51,6 +51,21 @@ def show(page: Store, active: PageName) -> None:
             )
             _my_courses(page)
             _upload(page)
+        account.rail(page)
+        _themes()
+
+
+def show_signed_out(active: PageName) -> None:
+    """The rail on the sign-in screen: pages and themes work; the record and the syllabi wait for
+    a session to save to."""
+    later = "Sign in or continue as a guest first"
+    with st.sidebar:
+        theme.sidebar_brand()
+        _links(active)
+        st.button("Completed", icon=":material/school:", key="rail-record-off", disabled=True,
+                  help=later)  # fmt: skip
+        st.button("Syllabi", icon=":material/description:", key="rail-courses-off",
+                  disabled=True, help=later)  # fmt: skip
         _themes()
 
 
@@ -106,13 +121,14 @@ def _completed(page: Store) -> None:
             st.session_state["completed-courses"] = page.snapshot.completed_courses
 
     st.multiselect(
-        "Completed courses",
+        "Add a Cornell course you've passed",
         list(titles),
         format_func=lambda c: f"{c} {titles[c]}" if titles.get(c) else c,
         key="completed-courses",
         on_change=save,
-        placeholder="Search by code or title",
+        placeholder="Type a code or title, e.g. CS 2110",
         select_all=False,  # otherwise Enter picks every match instead of the first
+        help="Type to search, then pick the course. It's saved right away. Remove one with its ×.",
     )
 
 
@@ -128,7 +144,9 @@ def _equivalents(page: Store) -> None:
         rest = [e for i, e in enumerate(page.snapshot.reported_equivalents) if i != index]
         _save_record(page, page.snapshot.completed_courses, rest)
 
-    with st.expander("Courses from elsewhere", expanded=bool(page.snapshot.reported_equivalents)):
+    with st.expander(
+        "Add a course from another school", expanded=bool(page.snapshot.reported_equivalents)
+    ):
         st.caption(
             "Transfer or other courses that aren't in the list. CoursePilot can't verify these, so "
             "they never count as completed."
@@ -147,10 +165,16 @@ def _equivalents(page: Store) -> None:
 
 
 def _my_courses(page: Store) -> None:
-    st.markdown("##### My courses")
+    st.markdown("##### Your courses")
     kept = page.snapshot.active_schedule
     if kept is None:
-        theme.empty_card("Keep a schedule from the plan to pin your courses here.")
+        st.info(
+            "Keep a schedule first. Syllabi belong to the courses of the schedule you keep:\n\n"
+            "1. Ask for a plan in the chat, for example *2 ML electives, no Fridays*.\n"
+            "2. Pick Schedule A, B or C and click **Keep Schedule**.\n\n"
+            "Its courses then appear here, each with a place to upload its syllabus.",
+            icon=":material/lock:",
+        )
         return
     for course_id in kept.course_ids:
         st.markdown(f"**{course_id}** {text.plain(page.title(course_id))}")
@@ -158,18 +182,15 @@ def _my_courses(page: Store) -> None:
 
 
 def _upload(page: Store) -> None:
-    st.markdown("##### Course documents")
     show_notice(page, "upload")
     kept = page.snapshot.active_schedule
     if kept is None:
-        theme.empty_card(
-            "Keep a schedule first, then upload a syllabus PDF for one of its courses."
-        )
-        return
+        return  # _my_courses says what to do first
+    st.markdown("##### Upload a syllabus")
     for listed in page.documents:
         pages = "1 page" if listed.page_count == 1 else f"{listed.page_count} pages"
         st.caption(f"{listed.course_id}: {text.plain(listed.filename)}, {pages}")
-    course_id = st.selectbox("Course", kept.course_ids, key="upload-course")
+    course_id = st.selectbox("Which course is it for?", kept.course_ids, key="upload-course")
     file = st.file_uploader("Syllabus (PDF with text, up to 20 MB)", type="pdf", key="upload-file")
     if (
         st.button("Add document", key="upload-submit", disabled=file is None, width="stretch")

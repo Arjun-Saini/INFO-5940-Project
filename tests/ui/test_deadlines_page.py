@@ -8,7 +8,7 @@ import pytest
 
 from app import service
 from app.errors import LLMUnavailableError
-from app.models.events import EventStatus
+from app.models.events import EventEdit, EventStatus, NothingToExport
 from app.state import save_state
 from tests.fakes import materials as fake
 from tests.fakes import session
@@ -176,3 +176,76 @@ def test_hostile_syllabus_text_is_only_text(store, model):  # MS-01
     page = deadlines()
     assert bad in shown(page)
     assert not any("](http" in m.value or "<b>" in m.value for m in page.markdown)
+
+
+# --- Adding, removing and restoring --------------------------------------------------------------
+
+
+def test_a_student_can_add_their_own_deadline_and_it_is_exported(ids):
+    when = date(2026, 12, 3)
+    row = service.add_deadline(SESSION, fake.COURSE, "Quiz 5", when, "announced in lecture")
+    assert row.event.status is S.CONFIRMED and row.event.is_students and row.source is None
+    assert [r.event.assignment for r in service.own_deadlines(SESSION)] == ["Quiz 5"]
+    exported = service.export_calendar(SESSION)
+    assert b"Quiz 5" in exported.content and b"Added in CoursePilot by you" in exported.content
+    text = shown(deadlines())
+    assert "Added by you" in text and "Note: announced in lecture" in text
+
+
+def test_the_add_form_adds_a_deadline(ids):
+    page = deadlines()
+    page.text_input(key="deadline-add-name").set_value("Make-up quiz")
+    page.date_input(key="deadline-add-date").set_value(date(2026, 12, 4))
+    page.button(key="FormSubmitter:deadline-add-form-Add deadline").click().run()
+    assert "Added Make-up quiz" in shown(page)
+    assert [r.event.assignment for r in service.own_deadlines(SESSION)] == ["Make-up quiz"]
+
+
+def test_adding_needs_a_kept_course_and_a_name(ids):
+    with pytest.raises(service.UserFacingError):
+        service.add_deadline(SESSION, "CS 9999", "Quiz", date(2026, 12, 4))
+    with pytest.raises(service.UserFacingError, match="name"):
+        service.add_deadline(SESSION, fake.COURSE, "   ", date(2026, 12, 4))
+
+
+def test_changing_your_own_deadline_keeps_it_confirmed(ids):
+    row = service.add_deadline(SESSION, fake.COURSE, "Quiz 5", date(2026, 12, 3))
+    service.update_event(
+        SESSION, row.event.event_id, EventEdit(action="edit", interpreted=date(2026, 12, 8))
+    )
+    (own,) = service.own_deadlines(SESSION)
+    assert own.event.interpreted == date(2026, 12, 8) and own.event.status is S.CONFIRMED
+
+
+def test_removing_takes_a_deadline_off_everywhere_and_restoring_brings_it_back(ids, events):
+    click(deadlines(), f"deadline-{ids[0]}-confirm")
+    page = deadlines()
+    page.text_input(key=f"deadline-{ids[0]}-remove-reason").set_value("Dropped in lecture")
+    click(page, f"deadline-{ids[0]}-remove")
+    assert status(ids[0]) is None  # gone from the review
+    assert isinstance(service.export_calendar(SESSION), NothingToExport)
+    assert "Removed deadlines (1)" in shown(page)
+    assert events.records[-1].after["removed_because"] == "Dropped in lecture"
+    click(page, f"deadline-{ids[0]}-restore")
+    assert status(ids[0]).status is S.AWAITING_REVIEW  # to be checked again
+
+
+def test_removing_one_side_of_a_conflict_settles_it(ids, rival):
+    service.remove_deadline(SESSION, rival)
+    assert status(ids[0]).status is S.AWAITING_REVIEW
+    assert "Another source" not in shown(deadlines())
+
+
+def test_your_own_deadline_never_conflicts_with_a_syllabus(ids):
+    service.add_deadline(SESSION, fake.COURSE, "HW3", date(2026, 10, 9))
+    assert status(ids[0]).status is S.AWAITING_REVIEW
+
+
+def test_own_deadlines_can_be_added_before_any_upload():
+    save_state(session.kept())
+    page = deadlines()
+    assert page.button(key="FormSubmitter:deadline-add-form-Add deadline")
+    service.add_deadline(
+        SESSION, session.kept().active_schedule.course_ids[0], "Quiz", date(2026, 12, 4)
+    )
+    assert "Added by you" in shown(deadlines())

@@ -17,7 +17,7 @@ _NEW_YORK = ZoneInfo("America/New_York")
 
 _EVENT = """
 SELECT event_id, document_id, course_id, assignment, original_wording, due_date, due_at, all_day,
-       source_chunk_id, status, anchor_source
+       source_chunk_id, status, anchor_source, origin, note
 FROM events
 WHERE session_id = %(session)s
 """
@@ -55,7 +55,7 @@ def _events(query: str, params: dict[str, Any]) -> list[CandidateEvent]:
 
 def _reading_order(event: CandidateEvent) -> tuple[str, int]:
     document, _, number = event.event_id.rpartition("-e")
-    return document, int(number)
+    return document, int(number) if number.isdigit() else 0
 
 
 def get(session_id: str, event_id: str) -> CandidateEvent | None:
@@ -64,10 +64,38 @@ def get(session_id: str, event_id: str) -> CandidateEvent | None:
 
 
 def for_courses(session_id: str, course_ids: Sequence[str]) -> list[CandidateEvent]:
+    """The courses' deadlines, without the ones the student removed."""
     return _events(
-        _EVENT + "AND course_id = ANY(%(courses)s)",
+        _EVENT + "AND course_id = ANY(%(courses)s) AND status <> 'removed'",
         {"session": session_id, "courses": list(course_ids)},
     )
+
+
+def removed_for_courses(session_id: str, course_ids: Sequence[str]) -> list[CandidateEvent]:
+    return _events(
+        _EVENT + "AND course_id = ANY(%(courses)s) AND status = 'removed'",
+        {"session": session_id, "courses": list(course_ids)},
+    )
+
+
+def insert(session_id: str, event: CandidateEvent) -> None:
+    """A deadline the student added, with an audit record of its creation."""
+    with get_conn() as conn:
+        conn.execute(
+            "INSERT INTO events (event_id, session_id, document_id, course_id, assignment, "
+            "original_wording, due_date, due_at, all_day, source_chunk_id, status, "
+            "anchor_source, origin, note) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+            (
+                event.event_id, session_id, event.document_id, event.course_id, event.assignment,
+                event.original_wording, *_due(event), event.all_day, event.source_chunk_id,
+                event.status, event.anchor_source, event.origin, event.note,
+            ),
+        )  # fmt: skip
+        conn.execute(
+            "INSERT INTO event_audit (event_id, before, after) VALUES (%s, %s, %s)",
+            (event.event_id, Jsonb({}), Jsonb(_audited(event) | {"added_by": "student"})),
+        )
 
 
 def _audited(event: CandidateEvent) -> dict[str, Any]:
