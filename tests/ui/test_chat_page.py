@@ -344,18 +344,19 @@ def folded(page):
     return {e.label: not e.proto.expanded for e in page.main.expander if e.label.startswith("**")}
 
 
-PANEL, OPTIONS = "**How I read your request**", "**Schedules A, B and C**"
+PANEL = "**How I read your request**"
 
 
-def test_the_plan_folds_while_chatting_and_opens_for_planning(replies, solver):  # G5
+def test_the_panel_opens_for_planning_and_folds_once_schedules_are_found(replies, solver):  # G5
+    """The schedules stay in view beside the conversation, so only the panel folds."""
     state = session.planned()
     page = chat(state)
-    assert folded(page) == {PANEL: True, OPTIONS: False}
+    assert folded(page) == {PANEL: True}
     replies[1].append(answer("48 hours"))
-    assert folded(send(page, "late policy?")) == {PANEL: True, OPTIONS: True}
+    assert folded(send(page, "late policy?")) == {PANEL: True}
     replies[1].append(answer(interpretation=state.interpretation))
-    assert folded(send(page, "no Mondays")) == {PANEL: False, OPTIONS: False}
-    assert folded(click(page, "panel-find")) == {PANEL: True, OPTIONS: False}
+    assert folded(send(page, "no Mondays")) == {PANEL: False}
+    assert folded(click(page, "panel-find")) == {PANEL: True}
 
 
 def test_a_time_limit_can_be_cleared(solver):

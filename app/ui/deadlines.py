@@ -10,7 +10,7 @@ import streamlit as st
 from app import service
 from app.models.events import EventEdit, EventStatus, IcsFile, ReviewRow
 from app.models.materials import DocumentMeta
-from app.ui import text
+from app.ui import guide, text, theme
 from app.ui.conversation import download, source
 from app.ui.session import Store, seed, show_notice
 
@@ -24,27 +24,65 @@ STATUS: dict[EventStatus, tuple[str, Color]] = {
 
 
 def show(page: Store) -> None:
-    st.header("Deadline review")
+    head, export = st.columns([3, 1.5], vertical_alignment="bottom")
+    with head:
+        theme.page_header(
+            "Course documents",
+            "Deadline review",
+            "Every date found in your syllabi, with the sentence it came from. Confirm the "
+            "ones that are right, change the ones that aren't, then download the confirmed "
+            "ones as an .ics file to import into Google Calendar or Apple Calendar.",
+        )
     show_notice(page, "deadlines")
     if not page.documents:
-        st.info("Upload a syllabus on the Plan and ask page first. Its deadlines appear here.")
+        st.info(
+            "Upload a syllabus first: open Syllabi in the left bar. Its deadlines appear here.",
+            icon=":material/info:",
+        )
+        guide.show(page, "Getting here")
         return
-    names = {d.document_id: f"{d.course_id}: {d.filename}" for d in page.documents}
-    chosen = st.selectbox(
-        "Document", list(names), format_func=names.__getitem__, key="deadlines-document"
-    )
+    names = {d.document_id: f"{d.course_id} · {d.filename}" for d in page.documents}
+    summary, picker = st.columns([3, 2], vertical_alignment="bottom")
+    with picker:
+        chosen = st.selectbox(
+            "Document", list(names), format_func=names.__getitem__, key="deadlines-document"
+        )
     document = next((d for d in page.documents if d.document_id == chosen), page.documents[0])
     if not document.deadlines_extracted:
         _find(page, document)
         return
     rows = _rows(page, document)
-    _export(page)
+    with export:
+        _export(page)
+    with summary:
+        shown = _filter(rows)
     _week_one(page, document)
     if not rows:
         st.info("I found no deadlines in this document.")
-    for row in rows:
-        with st.container(border=True, key=f"deadline-{row.event.event_id}"):
+    elif not shown:
+        st.caption("Nothing here. Choose All to see every deadline.")
+    for row in shown:
+        with st.container(key=f"card-deadline-{row.event.event_id}"):
             _row(page, document, row)
+
+
+FILTERS = {"all": "All", "open": "Need you", "done": "Confirmed"}
+
+
+def _filter(rows: list[ReviewRow]) -> list[ReviewRow]:
+    """Counts, which double as a filter."""
+    done = [r for r in rows if r.event.status is EventStatus.CONFIRMED]
+    open_ = [r for r in rows if r.event.status is not EventStatus.CONFIRMED]
+    counts = {"all": len(rows), "open": len(open_), "done": len(done)}
+    chosen = st.segmented_control(
+        "Show",
+        list(FILTERS),
+        format_func=lambda k: f"{FILTERS[k]} · {counts[k]}",
+        default="all",
+        key="deadlines-filter",
+        label_visibility="collapsed",
+    )
+    return {"open": open_, "done": done}.get(chosen or "all", rows)
 
 
 def _find(page: Store, document: DocumentMeta) -> None:
@@ -88,7 +126,7 @@ def _export(page: Store) -> None:
     if page.export is None:
         page.export = service.export_calendar(page.session_id)
     if isinstance(page.export, IcsFile):
-        download(page.export, "deadlines-export")
+        download(page.export, "deadlines-export", primary=True)
         st.caption("Includes the confirmed deadlines of all your current courses.")
     else:
         st.caption(text.plain(page.export.reason))
@@ -116,20 +154,26 @@ def _week_one(page: Store, document: DocumentMeta) -> None:
 
 def _row(page: Store, document: DocumentMeta, row: ReviewRow) -> None:
     event = row.event
-    what, due, actions = st.columns([3, 2, 2])
+    what, due, actions = st.columns([3, 2.6, 2.2], vertical_alignment="center")
     with what:
-        st.markdown(f"**{text.plain(event.assignment)}**")
-        st.markdown(f"Syllabus says: {text.plain(event.original_wording)}")
+        with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+            st.badge(text.plain(document.course_id), color="primary")
+            st.markdown(f"**{text.plain(event.assignment)}**", width="content")
+        st.caption(f"Syllabus says: {text.plain(event.original_wording)}")
     with due:
-        st.markdown(f"**{text.plain(text.when(event.interpreted))}**")
+        st.html('<div class="cp-field-label">Date and time</div>')
+        with st.container(key=f"date-{event.event_id}"):
+            st.markdown(text.plain(text.when(event.interpreted)))
+        if why := _why(row):
+            st.caption(why)
+    with actions:
         label, color = STATUS[event.status]
-        with st.container(horizontal=True):
+        with st.container(horizontal=True, horizontal_alignment="right", gap="small"):
             st.badge(label, color=color)
             if row.needs_attention:
                 st.badge("Needs attention", color="orange", icon=":material/warning:")
-        st.caption(_why(row))
-    with actions:
-        _actions(page, row)
+        with st.container(horizontal=True, horizontal_alignment="right", gap="small"):
+            _actions(page, row)
     with st.expander("Source passage", key=f"deadline-{event.event_id}-source"):
         source(row.source)
     for rival in _rivals(page, document, row):

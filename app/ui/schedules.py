@@ -1,7 +1,10 @@
-"""Schedules A, B and C side by side, with prerequisites and a weekly calendar (US-03, 04, 09)."""
+"""Schedules A, B and C as tabs: a weekly calendar and the courses, with prerequisites
+(US-03, 04, 09)."""
 
 from __future__ import annotations
 
+import html
+from collections.abc import Sequence
 from typing import Any
 
 import streamlit as st
@@ -9,9 +12,9 @@ import streamlit as st
 from app import service
 from app.models.courses import DAYS, Section, format_time
 from app.models.planning import ConstraintChanges, CourseDetails, PrereqStatus, Schedule
-from app.ui import text
+from app.ui import text, theme
 from app.ui.panel import solved
-from app.ui.session import Store, seed
+from app.ui.session import Store
 
 STATUS = {
     PrereqStatus.MET: ("Prerequisites met", ":material/check_circle:"),
@@ -32,21 +35,25 @@ def show(page: Store) -> None:
     options = page.snapshot.candidates
     if not options:
         return
-    is_open = page.focus == "plan"
-    labels = " and ".join(", ".join(s.label for s in options).rsplit(", ", 1))
-    name = f"Schedules {labels}" if len(options) > 1 else "Schedule A"
-    with st.expander(
-        f"**{name}**", expanded=is_open, key=f"schedules-{is_open}-{len(page.history)}"
-    ):
-        if page.outdated:
-            st.warning(f"{page.outdated} Choose Find schedules to update them.")
-        for column, schedule in zip(st.columns(3), options, strict=False):
-            with column, st.container(border=True, gap="small"):
-                _card(page, schedule)
-        _week(options)
+    if page.outdated:
+        st.warning(f"{page.outdated} Choose Find schedules to update them.")
+    names = [f"{s.label} · {s.credits:g} cr" + (" · kept" * _is_kept(page, s)) for s in options]
+    no_days = page.snapshot.interpretation.hard.no_days if page.snapshot.interpretation else []
+    for tab, schedule in zip(st.tabs(names), options, strict=True):
+        with tab:
+            _option(page, schedule, no_days)
 
 
-# --- Cards -------------------------------------------------------------------------------------
+def colors(schedule: Schedule, *, dark: bool) -> dict[str, str]:
+    """Each course's color, by its place in the schedule. Not reused: past eight, gray."""
+    palette = DARK if dark else LIGHT
+    return {
+        course: palette[i] if i < len(palette) else OTHER
+        for i, course in enumerate(schedule.course_ids)
+    }
+
+
+# --- One option --------------------------------------------------------------------------------
 
 
 def _is_kept(page: Store, schedule: Schedule) -> bool:
@@ -67,28 +74,36 @@ def _details(page: Store, schedule: Schedule) -> dict[str, CourseDetails]:
     return page.details
 
 
-def _card(page: Store, schedule: Schedule) -> None:
+def _option(page: Store, schedule: Schedule, no_days: Sequence[str]) -> None:
     kept = _is_kept(page, schedule)
-    with st.container(horizontal=True, vertical_alignment="center"):
+    title, action = st.columns([3, 1.3], vertical_alignment="center")
+    with title, st.container(horizontal=True, vertical_alignment="center", gap="small"):
         st.markdown(f"#### Schedule {schedule.label}", width="content")
         if kept:
             st.badge("Active", color="green", icon=":material/check:")
-    st.markdown(f"**{schedule.credits:g} credits**")
+        st.markdown(f"**{schedule.credits:g} credits**", width="content")
+    with action:
+        _keep(page, schedule, kept)
     if schedule.preferences_met:
-        st.markdown(f"Preferences met: {text.plain(', '.join(schedule.preferences_met))}")
+        st.caption(f"Preferences met: {text.plain(', '.join(schedule.preferences_met))}")
     if schedule.conditions:
         courses = ", ".join(c.course_id for c in schedule.conditions)
-        st.markdown(f"To confirm before you enroll: {courses}")
-    _keep(page, schedule, kept)
+        st.caption(f"To confirm before you enroll: {courses}")
+    palette = colors(schedule, dark=theme.is_dark())
+    st.html(week_html(schedule, palette, no_days))
+    if unscheduled := [s for s in schedule.sections if not s.meetings]:
+        st.caption(f"No set time: {text.plain(', '.join(s.section_id for s in unscheduled))}")
     details = _details(page, schedule)
-    for course_id in schedule.course_ids:
-        with st.container(gap="xsmall"):
-            _course(page, schedule, details[course_id])
+    with st.container(key=f"card-{schedule.label}-courses", gap="small"):
+        for index, course_id in enumerate(schedule.course_ids):
+            if index:
+                st.html('<div class="cp-sep"></div>')
+            _course(page, schedule, details[course_id], palette[course_id])
 
 
 def _keep(page: Store, schedule: Schedule, kept: bool) -> None:
     if st.button(
-        "This is your schedule" if kept else "Keep this schedule",
+        "This is your schedule" if kept else f"Keep Schedule {schedule.label}",
         key=f"schedule-{schedule.label}-keep",
         type="primary",
         disabled=kept,
@@ -101,16 +116,20 @@ def _keep(page: Store, schedule: Schedule, kept: bool) -> None:
         st.rerun()
 
 
-def _course(page: Store, schedule: Schedule, course: CourseDetails) -> None:
+def _course(page: Store, schedule: Schedule, course: CourseDetails, color: str) -> None:
     course_id, key = course.course_id, f"schedule-{schedule.label}-{course.course_id}"
-    st.markdown(f"**{course_id}** {text.plain(course.title)}")
-    st.caption("  \n".join(_times(s) for s in schedule.sections if s.course_id == course_id))
+    times = " · ".join(_times(s) for s in schedule.sections if s.course_id == course_id)
+    st.html(
+        f'<div class="cp-course"><span class="cp-dot" style="background:{color}"></span><div>'
+        f'<div class="cp-course-title">{html.escape(course_id)} · {html.escape(course.title)}</div>'
+        f'<div class="cp-course-meta">{html.escape(times)}</div></div></div>'
+    )
     for note in schedule.enrollment_notes:
         if note.course_id == course_id:
             st.markdown(text.plain(note.text))
     if course_id in schedule.solver_chosen:
-        st.badge("Solver-chosen, to reach your credits", color="blue")
-        with st.container(horizontal=True):
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.badge("Solver-chosen, to reach your credits", color="blue")
             pin = st.button("Pin", key=f"{key}-pin", help="Always include this course")
             drop = st.button("Exclude", key=f"{key}-exclude", help="Never include this course")
         if pin or drop:
@@ -133,7 +152,7 @@ def _times(section: Section) -> str:
         for m in section.meetings
     )
     number = section.section_id.rpartition("-")[2]
-    return text.plain(f"{section.component} {number}: {meetings or 'no set time'}")
+    return f"{section.component} {number}: {meetings or 'no set time'}"
 
 
 def _prerequisites(course: CourseDetails) -> None:
@@ -146,30 +165,6 @@ def _prerequisites(course: CourseDetails) -> None:
         # Not a badge: a badge is cut off in a narrow card.
         st.markdown(f":orange[:material/help: {NOT_VERIFIED}]")
     st.caption(f"Why: {text.plain(found.reason)}")
-
-
-# --- Weekly calendar ---------------------------------------------------------------------------
-
-
-def _week(options: list[Schedule]) -> None:
-    labels = [s.label for s in options]
-    seed("calendar", labels, {"calendar-schedule": labels[0]})
-    st.subheader("Week")
-    chosen = st.segmented_control("Show schedule", labels, key="calendar-schedule")
-    schedule = next((s for s in options if s.label == chosen), options[0])
-    blocks = week_blocks(schedule)
-    if blocks:
-        dark = st.context.theme.type == "dark"
-        st.vega_lite_chart(
-            blocks,
-            week_chart(schedule, blocks, dark=dark),
-            theme=None,
-            width="stretch",
-            key="calendar-week",
-            alt=f"Weekly calendar of schedule {schedule.label}. Its card lists the same times.",
-        )
-    if unscheduled := [s for s in schedule.sections if not s.meetings]:
-        st.caption(f"No set time: {text.plain(', '.join(s.section_id for s in unscheduled))}")
 
 
 def week_blocks(schedule: Schedule) -> list[dict[str, Any]]:
@@ -190,76 +185,65 @@ def week_blocks(schedule: Schedule) -> list[dict[str, Any]]:
     ]
 
 
-def week_chart(schedule: Schedule, blocks: list[dict[str, Any]], *, dark: bool) -> dict[str, Any]:
-    ink, faint = ("#efefef", "#9c9c9c") if dark else ("#191919", "#666666")
-    palette = DARK if dark else LIGHT
-    courses = schedule.course_ids
-    colors = [palette[i] if i < len(palette) else OTHER for i in range(len(courses))]
+# --- Weekly calendar ---------------------------------------------------------------------------
+
+
+def week_html(schedule: Schedule, palette: dict[str, str], no_days: Sequence[str]) -> str:
+    """The week as positioned blocks. Every text in it is escaped."""
+    blocks = week_blocks(schedule)
     days = [d for d in DAYS if d not in ("Sat", "Sun") or any(b["day"] == d for b in blocks)]
+    first, last = hours(blocks)
+    height = (last - first) * HOUR_HEIGHT
+    grid = f"grid-template-columns: 52px repeat({len(days)}, minmax(0, 1fr))"
+    cells = ["<div></div>"] + [f'<div class="cp-week-day">{d}</div>' for d in days]
+    labels = "".join(
+        f'<span style="top:{(h - first) * HOUR_HEIGHT}px">{_hour(h)}</span>'
+        for h in range(first, last + 1, 2)
+    )
+    cells.append(f'<div class="cp-week-hours" style="height:{height}px">{labels}</div>')
+    lines = (
+        f"background: repeating-linear-gradient(to bottom, transparent 0 {HOUR_HEIGHT * 2 - 1}px,"
+        f" var(--cp-border-soft) {HOUR_HEIGHT * 2 - 1}px {HOUR_HEIGHT * 2}px)"
+    )
+    for day in days:
+        todays = [b for b in blocks if b["day"] == day]
+        if not todays and day in no_days:
+            cells.append(
+                f'<div class="cp-week-col cp-week-free" style="height:{height}px">'
+                "<span>Kept free</span></div>"
+            )
+            continue
+        inner = "".join(_block(b, first, palette.get(b["course"], OTHER)) for b in todays)
+        cells.append(f'<div class="cp-week-col" style="height:{height}px;{lines}">{inner}</div>')
+    alt = f"Weekly calendar of schedule {schedule.label}. The list below has the times."
+    return (
+        f'<div class="cp-week" role="img" aria-label="{alt}">'
+        f'<div class="cp-week-grid" style="{grid}">{"".join(cells)}</div></div>'
+    )
+
+
+def hours(blocks: list[dict[str, Any]]) -> tuple[int, int]:
+    """The first and last hour shown: at least 8 AM to 6 PM, more if a block needs it."""
+    if not blocks:
+        return 8, 18
     first = min(8, int(min(b["start"] for b in blocks)))
-    last = max(17, -int(-max(b["end"] for b in blocks) // 1))
-    y = {
-        "field": "start",
-        "type": "quantitative",
-        "title": None,
-        "scale": {"domain": [last, first], "nice": False, "zero": False},
-        "axis": {
-            "values": list(range(first, last + 1)),
-            "labelExpr": "(datum.value % 12 || 12) + (datum.value < 12 ? ' AM' : ' PM')",
-            "labelColor": faint,
-            "gridColor": faint,
-            "gridOpacity": 0.25,
-            "domain": False,
-            "ticks": False,
-        },
-    }
-    x = {
-        "field": "day",
-        "type": "nominal",
-        "sort": days,
-        "title": None,
-        "scale": {"domain": days, "paddingInner": 0.06},
-        "axis": {
-            "orient": "top", "labelAngle": 0, "labelColor": ink, "labelFontSize": 13,
-            "domain": False, "ticks": False,
-        },
-    }  # fmt: skip
-    color = {
-        "field": "course",
-        "type": "nominal",
-        "scale": {"domain": courses, "range": colors},
-        "legend": None,  # every block names its course
-    }
-    words = {"align": "left", "baseline": "top", "color": ink, "dx": 9, "clip": True}
-    edge = {**x, "bandPosition": 0}
-    return {
-        "height": (last - first) * HOUR_HEIGHT,
-        "background": None,
-        "view": {"stroke": None},
-        "encoding": {
-            "y": y,
-            "tooltip": [
-                {"field": "section", "title": "Section"},
-                {"field": "kind", "title": "Type"},
-                {"field": "time", "title": "Time"},
-            ],
-        },
-        "layer": [
-            {
-                "mark": {"type": "bar", "fillOpacity": 0.22, "cornerRadius": 4},
-                "encoding": {"x": x, "y2": {"field": "end"}, "color": color},
-            },
-            {
-                "mark": {"type": "rule", "strokeWidth": 4},
-                "encoding": {"x": edge, "y2": {"field": "end"}, "color": color},
-            },
-            {
-                "mark": {"type": "text", "fontWeight": "bold", "fontSize": 12, "dy": 5, **words},
-                "encoding": {"x": edge, "text": {"field": "course"}},
-            },
-            {
-                "mark": {"type": "text", "fontSize": 11, "dy": 20, **words},
-                "encoding": {"x": edge, "text": {"field": "kind"}},
-            },
-        ],
-    }
+    last = max(18, -int(-max(b["end"] for b in blocks) // 1))
+    return first, last
+
+
+def _hour(hour: int) -> str:
+    return f"{hour % 12 or 12} {'AM' if hour < 12 else 'PM'}"
+
+
+def _block(block: dict[str, Any], first: int, color: str) -> str:
+    top = (block["start"] - first) * HOUR_HEIGHT
+    height = max(22.0, (block["end"] - block["start"]) * HOUR_HEIGHT - 2)
+    fill = f"color-mix(in srgb, {color} var(--cp-block-mix), var(--cp-surface))"
+    edge = f"color-mix(in srgb, {color} 35%, transparent)"
+    time = block["time"].replace(" to ", "–")
+    title = html.escape(f"{block['section']}, {block['kind']}, {block['time']}")
+    return (
+        f'<div class="cp-block" title="{title}" style="top:{top:.1f}px;height:{height:.1f}px;'
+        f'background:{fill};box-shadow:inset 0 0 0 1px {edge}">'
+        f"<b>{html.escape(block['course'])}</b><br>{html.escape(time)}</div>"
+    )

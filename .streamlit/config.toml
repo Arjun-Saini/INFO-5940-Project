@@ -13,6 +13,11 @@ gatherUsageStats = false
 showErrorDetails = "none"
 toolbarMode = "minimal"
 
+# Streamlit draws its widgets in light mode; app/ui/theme.css repaints them for each of the
+# three themes the student can pick, including Academic Dark.
+[theme]
+base = "light"
+
 # Streamlit's default red makes ordinary selections look like errors. White text on these blues
 # has a contrast of at least 4.5 to 1.
 [theme.light]

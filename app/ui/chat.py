@@ -1,38 +1,82 @@
-"""The entry page: navigation, and the chat page with the sidebar and the current plan."""
+"""The entry page: navigation, and the plan page with the rail, the week and the assistant."""
 
 from __future__ import annotations
 
 import streamlit as st
 
-from app.ui import conversation, deadlines, panel, schedules, sidebar
-from app.ui.session import guarded, store
+from app.ui import conversation, deadlines, panel, schedules, sidebar, theme
+from app.ui.session import Store, guarded, store
+
+TALK_HEIGHT = 560  # the conversation scrolls in its own box beside the plan
 
 
 def chat_page() -> None:
+    theme.apply()
     page = store()
-    sidebar.show(page)
+    sidebar.show(page, "plan")
+    if page.snapshot.interpretation is None and not page.snapshot.candidates:
+        _start(page)
+    else:
+        _planning(page)
+
+
+def _start(page: Store) -> None:
+    """Before any plan: one centered conversation, with the message box at the bottom."""
     message = conversation.ask(page)
-    talk, plan = st.container(), st.container()
-    # The plan is drawn first, so that it is already folded while the answer is awaited.
-    with plan:
-        panel.show(page)
-        schedules.show(page)
-    with talk:
+    with st.container(key="solo"):
         conversation.show(page, message)
 
 
+def _planning(page: Store) -> None:
+    """The plan on the left, the assistant on the right."""
+    theme.page_header(f"{page.catalog.term} · Cornell CS", "Your week")
+    plan, assistant = st.columns([1.75, 1], gap="large")
+    with assistant, st.container(key="assistant"):
+        st.html('<div class="cp-panel-title">Assistant</div>')
+        talk = st.container(height=TALK_HEIGHT, border=False, autoscroll=True)
+        message = conversation.ask(page, "Ask or refine…")
+    # The plan is drawn first, so that it is already folded while the answer is awaited.
+    with plan:
+        _next_step(page)
+        panel.show(page)
+        schedules.show(page)
+    with talk:
+        conversation.show(page, message, welcome=False)
+
+
+def _next_step(page: Store) -> None:
+    """What to do after keeping a schedule, until a syllabus is uploaded."""
+    if page.snapshot.active_schedule is not None and not page.documents:
+        st.info(
+            "Next: open **Syllabi** in the left bar and upload a syllabus PDF for one of your "
+            "courses. Then ask about it here, or check its dates in **Deadlines**.",
+            icon=":material/arrow_forward:",
+        )
+
+
 def deadlines_page() -> None:
+    theme.apply()
     page = store()
-    sidebar.show_courses(page)
+    sidebar.show(page, "deadlines")
     deadlines.show(page)
 
 
-st.set_page_config(page_title="CoursePilot", layout="wide", initial_sidebar_state=340)
-current = st.navigation(
-    [
-        st.Page(lambda: guarded(chat_page), title="Plan and ask", url_path="chat", default=True),
-        st.Page(lambda: guarded(deadlines_page), title="Deadline review", url_path="deadlines"),
-    ],
-    position="top",
+st.set_page_config(
+    page_title="CoursePilot", page_icon=":material/explore:", layout="wide",
+    initial_sidebar_state="expanded",
+)  # fmt: skip
+PLAN = st.Page(
+    lambda: guarded(chat_page),
+    title="Plan",
+    icon=":material/calendar_month:",
+    url_path="chat",
+    default=True,
 )
-current.run()
+DEADLINES = st.Page(
+    lambda: guarded(deadlines_page),
+    title="Deadline review",
+    icon=":material/event_available:",
+    url_path="deadlines",
+)
+sidebar.PAGES["plan"], sidebar.PAGES["deadlines"] = PLAN, DEADLINES
+st.navigation([PLAN, DEADLINES], position="hidden").run()

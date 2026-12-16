@@ -1,30 +1,84 @@
-"""The sidebar: completed courses (US-01), the kept schedule (US-09) and uploads (US-11)."""
+"""The icon rail: pages, completed courses (US-01), the kept schedule (US-09), uploads (US-11)
+and the theme. The longer parts open in popovers, so the rail stays narrow."""
 
 from __future__ import annotations
+
+from typing import Literal
 
 import streamlit as st
 
 from app import service
-from app.ui import text
+from app.ui import text, theme
 from app.ui.session import Store, seed, show_notice, store
 
 RECORD_CHANGED = "Your completed courses changed after these schedules were made."
+PageName = Literal["plan", "deadlines"]
+# Filled in by chat.py, which makes the pages.
+PAGES: dict[PageName, st.Page] = {}
+LINKS: tuple[tuple[PageName, str, str], ...] = (
+    ("plan", "Plan", ":material/calendar_month:"),
+    ("deadlines", "Deadlines", ":material/event_available:"),
+)
 
 
-def show(page: Store) -> None:
+def show(page: Store, active: PageName) -> None:
     with st.sidebar:
-        st.caption(f"Courses for {text.plain(page.catalog.term)}")
-        show_notice(page, "sidebar")
-        _completed(page)
-        _equivalents(page)
-        _my_courses(page)
-        _upload(page)
+        theme.sidebar_brand()
+        _links(active)
+        with st.popover(
+            "Completed",
+            icon=":material/school:",
+            key="rail-record",
+            help="Courses you've already passed, for prerequisite checks",
+        ):
+            show_notice(page, "sidebar")
+            st.markdown("##### Courses you've completed")
+            st.caption(
+                "CoursePilot checks prerequisites against this list. You can change it any "
+                "time; schedules made before the change are marked as outdated."
+            )
+            _completed(page)
+            _equivalents(page)
+        with st.popover(
+            "Syllabi",
+            icon=":material/description:",
+            key="rail-courses",
+            help="Your kept courses and their syllabus PDFs",
+        ):
+            st.caption(
+                "Upload the syllabus of a course you're taking. Then ask about it in the chat, "
+                "for example *When is Homework 3 due?*, or check its dates in Deadlines."
+            )
+            _my_courses(page)
+            _upload(page)
+        _themes()
 
 
-def show_courses(page: Store) -> None:
-    with st.sidebar:
-        st.caption(f"Courses for {text.plain(page.catalog.term)}")
-        _my_courses(page)
+def _links(active: PageName) -> None:
+    for name, label, icon in LINKS:
+        if name not in PAGES:
+            continue
+        if name == active:
+            with st.container(key="rail-current"):
+                st.page_link(PAGES[name], label=label, icon=icon)
+        else:
+            st.page_link(PAGES[name], label=label, icon=icon)
+
+
+def _themes() -> None:
+    chosen = theme.current()
+    with st.container(key="rail-themes", gap="small"):
+        for name in theme.NAMES:
+            st.button(
+                theme.SHORT[name],
+                icon=theme.ICONS[name],
+                key=f"theme-{theme.SHORT[name].lower()}",
+                type="primary" if name == chosen else "secondary",
+                help=f"{name} theme",
+                on_click=theme.choose,
+                args=[name],
+            )
+        st.html('<div class="cp-rail-label">THEME</div>')
 
 
 def _save_record(page: Store, completed: list[str], equivalents: list[str]) -> bool:
@@ -93,26 +147,35 @@ def _equivalents(page: Store) -> None:
 
 
 def _my_courses(page: Store) -> None:
-    st.subheader("My courses")
+    st.markdown("##### My courses")
     kept = page.snapshot.active_schedule
     if kept is None:
-        st.caption("Keep a schedule to see its courses here.")
+        theme.empty_card("Keep a schedule from the plan to pin your courses here.")
         return
     for course_id in kept.course_ids:
         st.markdown(f"**{course_id}** {text.plain(page.title(course_id))}")
-    st.caption(f"{kept.credits:g} credits. CoursePilot doesn't enroll you in anything.")
+    st.caption(f"{kept.credits:g} credits · CoursePilot doesn't enroll you in anything.")
 
 
 def _upload(page: Store) -> None:
-    st.subheader("Course documents")
+    st.markdown("##### Course documents")
     show_notice(page, "upload")
     kept = page.snapshot.active_schedule
     if kept is None:
-        st.caption("Keep a schedule first, then upload a syllabus for one of its courses.")
+        theme.empty_card(
+            "Keep a schedule first, then upload a syllabus PDF for one of its courses."
+        )
         return
+    for listed in page.documents:
+        pages = "1 page" if listed.page_count == 1 else f"{listed.page_count} pages"
+        st.caption(f"{listed.course_id}: {text.plain(listed.filename)}, {pages}")
     course_id = st.selectbox("Course", kept.course_ids, key="upload-course")
     file = st.file_uploader("Syllabus (PDF with text, up to 20 MB)", type="pdf", key="upload-file")
-    if st.button("Add document", key="upload-submit", disabled=file is None) and file and course_id:
+    if (
+        st.button("Add document", key="upload-submit", disabled=file is None, width="stretch")
+        and file
+        and course_id
+    ):
         with st.spinner("Reading the document..."):
             name, data = file.name, file.getvalue()
             document = page.attempt(
@@ -125,9 +188,6 @@ def _upload(page: Store) -> None:
                     f"You already uploaded this file for {course_id}."
                     if document.already_uploaded
                     else f"Added {document.filename} for {course_id}. Ask about it in the chat, or "
-                    "open Deadline review.",
+                    "open Deadlines.",
                 )
         st.rerun()
-    for document in page.documents:
-        pages = "1 page" if document.page_count == 1 else f"{document.page_count} pages"
-        st.caption(f"{document.course_id}: {text.plain(document.filename)}, {pages}")

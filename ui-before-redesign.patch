@@ -1,0 +1,435 @@
+diff --git a/app/ui/chat.py b/app/ui/chat.py
+index 1d1fa3c..2fab73c 100644
+--- a/app/ui/chat.py
++++ b/app/ui/chat.py
+@@ -4,11 +4,12 @@ from __future__ import annotations
+ 
+ import streamlit as st
+ 
+-from app.ui import conversation, deadlines, panel, schedules, sidebar
++from app.ui import conversation, deadlines, panel, schedules, sidebar, theme
+ from app.ui.session import guarded, store
+ 
+ 
+ def chat_page() -> None:
++    theme.apply()
+     page = store()
+     sidebar.show(page)
+     message = conversation.ask(page)
+@@ -22,6 +23,7 @@ def chat_page() -> None:
+ 
+ 
+ def deadlines_page() -> None:
++    theme.apply()
+     page = store()
+     sidebar.show_courses(page)
+     deadlines.show(page)
+@@ -30,8 +32,19 @@ def deadlines_page() -> None:
+ st.set_page_config(page_title="CoursePilot", layout="wide", initial_sidebar_state=340)
+ current = st.navigation(
+     [
+-        st.Page(lambda: guarded(chat_page), title="Plan and ask", url_path="chat", default=True),
+-        st.Page(lambda: guarded(deadlines_page), title="Deadline review", url_path="deadlines"),
++        st.Page(
++            lambda: guarded(chat_page),
++            title="Plan and ask",
++            icon=":material/chat_bubble:",
++            url_path="chat",
++            default=True,
++        ),
++        st.Page(
++            lambda: guarded(deadlines_page),
++            title="Deadline review",
++            icon=":material/event_available:",
++            url_path="deadlines",
++        ),
+     ],
+     position="top",
+ )
+diff --git a/app/ui/conversation.py b/app/ui/conversation.py
+index 69802d0..380bd62 100644
+--- a/app/ui/conversation.py
++++ b/app/ui/conversation.py
+@@ -13,30 +13,33 @@ from app.ui.session import Store
+ 
+ UNVERIFIED = "Could not verify from your materials. Check the source before relying on this."
+ GOALS_CHANGED = "These schedules are from before your last change."
+-WELCOME = (
+-    "Tell me what you want from next semester, for example: I need 2 ML electives and no Friday "
+-    "classes. Once you keep a schedule, you can upload a syllabus and ask about it."
++STARTERS = (
++    "I need 2 ML electives and no Friday classes",
++    "When is CS 1110 offered this term?",
++    "What's due this week in my courses?",
+ )
+ HEIGHT = 420  # with a plan below, the conversation scrolls in its own box
+ 
+ 
+ def ask(page: Store) -> str | None:
+     """The message box. Streamlit keeps it at the bottom of the window, wherever it is called."""
++    starter: str | None = st.session_state.pop("starter-prompt", None)
+     message = st.chat_input(
+         "Ask about schedules or your course materials",
+         max_chars=MAX_MESSAGE_CHARS,
+         key="chat-message-input",
+     )
+-    if message:
++    chosen = message or starter
++    if chosen:
+         page.focus = "chat"
+-    return message
++    return chosen
+ 
+ 
+ def show(page: Store, message: str | None) -> None:
+     planning = page.snapshot.interpretation is not None and len(page.history) > 2
+     with st.container(height=HEIGHT if planning else "content", border=planning, autoscroll=True):
+-        if not page.history:
+-            st.markdown(text.plain(WELCOME))
++        if not page.history and not message:
++            _welcome()
+         for number, entry in enumerate(page.history):
+             if isinstance(entry, str):
+                 _student(entry)
+@@ -44,17 +47,36 @@ def show(page: Store, message: str | None) -> None:
+                 _answer(entry, number)
+         for earlier in page.waiting:
+             _student(earlier)
+-            with st.chat_message("assistant"):
++            with st.chat_message("assistant", avatar=":material/auto_awesome:"):
+                 st.caption("Still working on this...")
+         if page.waiting and not message:
+             _watch(page, len(page.history))
+         if message:
+             _student(message)
+-            with st.chat_message("assistant"), st.spinner("Thinking..."):
++            with st.chat_message("assistant", avatar=":material/auto_awesome:"), st.spinner(
++                "Thinking..."
++            ):
+                 _send(page, message)
+             st.rerun()
+ 
+ 
++def _welcome() -> None:
++    st.markdown(
++        """
++        <div class="cp-hero">
++            <h2>Plan your semester, stay on top of deadlines.</h2>
++            <p>Ask for schedule options, check prerequisites, or upload a syllabus to ask
++            questions and export confirmed deadlines.</p>
++        </div>
++        """,
++        unsafe_allow_html=True,
++    )
++    for col, prompt in zip(st.columns(len(STARTERS)), STARTERS, strict=True):
++        if col.button(prompt, key=f"starter-{prompt}", width="stretch"):
++            st.session_state["starter-prompt"] = prompt
++            st.rerun()
++
++
+ @st.fragment(run_every=2)
+ def _watch(page: Store, seen: int) -> None:
+     """Show the answer of a run the student left, once it is there."""
+@@ -80,12 +102,12 @@ def _send(page: Store, message: str) -> None:
+ 
+ 
+ def _student(message: str) -> None:
+-    with st.chat_message("user"):
++    with st.chat_message("user", avatar=":material/person:"):
+         st.markdown(text.reply(message))
+ 
+ 
+ def _answer(answer: ChatResponse, number: int) -> None:
+-    with st.chat_message("assistant"):
++    with st.chat_message("assistant", avatar=":material/auto_awesome:"):
+         if answer.error:
+             st.error(text.plain(answer.reply))
+             return
+diff --git a/app/ui/deadlines.py b/app/ui/deadlines.py
+index cef9e45..a2cabed 100644
+--- a/app/ui/deadlines.py
++++ b/app/ui/deadlines.py
+@@ -30,15 +30,18 @@ def show(page: Store) -> None:
+         st.info("Upload a syllabus on the Plan and ask page first. Its deadlines appear here.")
+         return
+     names = {d.document_id: f"{d.course_id}: {d.filename}" for d in page.documents}
+-    chosen = st.selectbox(
+-        "Document", list(names), format_func=names.__getitem__, key="deadlines-document"
+-    )
++    top_left, top_right = st.columns([3, 2], vertical_alignment="bottom")
++    with top_left:
++        chosen = st.selectbox(
++            "Document", list(names), format_func=names.__getitem__, key="deadlines-document"
++        )
+     document = next((d for d in page.documents if d.document_id == chosen), page.documents[0])
+     if not document.deadlines_extracted:
+         _find(page, document)
+         return
+     rows = _rows(page, document)
+-    _export(page)
++    with top_right:
++        _export(page)
+     _week_one(page, document)
+     if not rows:
+         st.info("I found no deadlines in this document.")
+diff --git a/app/ui/sidebar.py b/app/ui/sidebar.py
+index 528d59b..1683668 100644
+--- a/app/ui/sidebar.py
++++ b/app/ui/sidebar.py
+@@ -5,7 +5,7 @@ from __future__ import annotations
+ import streamlit as st
+ 
+ from app import service
+-from app.ui import text
++from app.ui import text, theme
+ from app.ui.session import Store, seed, show_notice, store
+ 
+ RECORD_CHANGED = "Your completed courses changed after these schedules were made."
+@@ -13,7 +13,7 @@ RECORD_CHANGED = "Your completed courses changed after these schedules were made
+ 
+ def show(page: Store) -> None:
+     with st.sidebar:
+-        st.caption(f"Courses for {text.plain(page.catalog.term)}")
++        theme.sidebar_brand(page.catalog.term)
+         show_notice(page, "sidebar")
+         _completed(page)
+         _equivalents(page)
+@@ -23,7 +23,7 @@ def show(page: Store) -> None:
+ 
+ def show_courses(page: Store) -> None:
+     with st.sidebar:
+-        st.caption(f"Courses for {text.plain(page.catalog.term)}")
++        theme.sidebar_brand(page.catalog.term)
+         _my_courses(page)
+ 
+ 
+@@ -93,26 +93,33 @@ def _equivalents(page: Store) -> None:
+ 
+ 
+ def _my_courses(page: Store) -> None:
+-    st.subheader("My courses")
++    st.markdown("##### My courses")
+     kept = page.snapshot.active_schedule
+     if kept is None:
+-        st.caption("Keep a schedule to see its courses here.")
++        theme.empty_card("Keep a schedule from the chat to pin your courses here.")
+         return
+-    for course_id in kept.course_ids:
+-        st.markdown(f"**{course_id}** {text.plain(page.title(course_id))}")
+-    st.caption(f"{kept.credits:g} credits. CoursePilot doesn't enroll you in anything.")
++    with st.container(border=True):
++        for course_id in kept.course_ids:
++            st.markdown(f"**{course_id}** {text.plain(page.title(course_id))}")
++        st.caption(f"{kept.credits:g} credits · CoursePilot doesn't enroll you in anything.")
+ 
+ 
+ def _upload(page: Store) -> None:
+-    st.subheader("Course documents")
++    st.markdown("##### Course documents")
+     show_notice(page, "upload")
+     kept = page.snapshot.active_schedule
+     if kept is None:
+-        st.caption("Keep a schedule first, then upload a syllabus for one of its courses.")
++        theme.empty_card(
++            "Keep a schedule first, then upload a syllabus PDF for one of its courses."
++        )
+         return
+     course_id = st.selectbox("Course", kept.course_ids, key="upload-course")
+     file = st.file_uploader("Syllabus (PDF with text, up to 20 MB)", type="pdf", key="upload-file")
+-    if st.button("Add document", key="upload-submit", disabled=file is None) and file and course_id:
++    if (
++        st.button("Add document", key="upload-submit", disabled=file is None, width="stretch")
++        and file
++        and course_id
++    ):
+         with st.spinner("Reading the document..."):
+             name, data = file.name, file.getvalue()
+             document = page.attempt(
+diff --git a/app/ui/theme.py b/app/ui/theme.py
+new file mode 100644
+index 0000000..844c787
+--- /dev/null
++++ b/app/ui/theme.py
+@@ -0,0 +1,182 @@
++"""Visual theme and static layout helpers (Apple HIG + Cornell Carnelian)."""
++
++from __future__ import annotations
++
++import html
++
++import streamlit as st
++
++
++def apply() -> None:
++    """Inject global CSS once per rerun. Contains only static styling."""
++    st.markdown(
++        """
++        <style>
++        html, body, [class*="css"] {
++            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
++            -webkit-font-smoothing: antialiased;
++        }
++
++        .block-container {
++            padding-top: 1.25rem !important;
++            padding-bottom: 5rem !important;
++            max-width: 1080px !important;
++        }
++
++        /* --- Sidebar --- */
++        section[data-testid="stSidebar"] {
++            background-color: #FFFFFF !important;
++            border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
++        }
++        section[data-testid="stSidebar"] > div {
++            padding-top: 1rem !important;
++        }
++
++        /* Replace harsh blue multiselect tags with subtle macOS chips */
++        span[data-baseweb="tag"] {
++            background-color: #F2F2F7 !important;
++            color: #1D1D1F !important;
++            border: 1px solid rgba(0, 0, 0, 0.08) !important;
++            border-radius: 8px !important;
++            font-size: 0.8rem !important;
++            font-weight: 500 !important;
++        }
++        span[data-baseweb="tag"] svg {
++            fill: #6E6E73 !important;
++        }
++
++        /* --- Brand mark in sidebar --- */
++        .cp-brand {
++            display: flex;
++            align-items: center;
++            gap: 10px;
++            padding-bottom: 0.85rem;
++            margin-bottom: 0.85rem;
++            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
++        }
++        .cp-logo {
++            width: 34px;
++            height: 34px;
++            border-radius: 9px;
++            background: linear-gradient(135deg, #B31B1B 0%, #8A1111 100%);
++            color: #FFFFFF;
++            display: flex;
++            align-items: center;
++            justify-content: center;
++            font-weight: 700;
++            font-size: 14px;
++            letter-spacing: -0.02em;
++            box-shadow: 0 2px 6px rgba(179, 27, 27, 0.22);
++            flex-shrink: 0;
++        }
++        .cp-brand-name {
++            font-size: 1.05rem;
++            font-weight: 600;
++            letter-spacing: -0.02em;
++            line-height: 1.15;
++            color: #1D1D1F;
++        }
++        .cp-term-pill {
++            display: inline-block;
++            font-size: 0.7rem;
++            font-weight: 600;
++            color: #B31B1B;
++            background: rgba(179, 27, 27, 0.08);
++            padding: 1px 7px;
++            border-radius: 999px;
++            margin-top: 2px;
++        }
++
++        /* --- Empty state card --- */
++        .cp-empty-card {
++            background: #F9F9FB;
++            border: 1px dashed rgba(0, 0, 0, 0.14);
++            border-radius: 12px;
++            padding: 12px 14px;
++            font-size: 0.83rem;
++            color: #6E6E73;
++            line-height: 1.45;
++            margin: 4px 0 12px 0;
++        }
++
++        /* --- Chat messages --- */
++        div[data-testid="stChatMessage"] {
++            border-radius: 16px !important;
++            padding: 0.85rem 1.1rem !important;
++            margin-bottom: 0.6rem !important;
++        }
++        div[data-testid="stChatMessage"]:has([aria-label="Chat message from assistant"]),
++        div[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) {
++            background-color: #FFFFFF !important;
++            border: 1px solid rgba(0, 0, 0, 0.07) !important;
++            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
++        }
++        div[data-testid="stChatMessage"]:has([aria-label="Chat message from user"]),
++        div[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
++            background-color: #E8E8ED !important;
++            border: 1px solid transparent !important;
++        }
++
++        /* --- Floating frosted chat input --- */
++        div[data-testid="stChatInput"] {
++            background-color: rgba(255, 255, 255, 0.92) !important;
++            backdrop-filter: blur(12px);
++            border: 1px solid rgba(0, 0, 0, 0.12) !important;
++            border-radius: 14px !important;
++            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
++        }
++
++        /* --- Welcome hero --- */
++        .cp-hero {
++            padding: 1.5rem 0 0.75rem 0;
++        }
++        .cp-hero h2 {
++            font-size: 1.55rem;
++            font-weight: 650;
++            letter-spacing: -0.025em;
++            margin: 0 0 0.35rem 0;
++            color: #1D1D1F;
++        }
++        .cp-hero p {
++            font-size: 0.95rem;
++            color: #6E6E73;
++            margin: 0;
++            max-width: 560px;
++            line-height: 1.5;
++        }
++
++        /* --- Cards & expanders --- */
++        div[data-testid="stExpander"] {
++            background-color: #FFFFFF !important;
++            border: 1px solid rgba(0, 0, 0, 0.08) !important;
++            border-radius: 12px !important;
++        }
++        </style>
++        """,
++        unsafe_allow_html=True,
++    )
++
++
++def sidebar_brand(term: str) -> None:
++    """Render the CoursePilot mark and term pill at the top of the sidebar."""
++    safe_term = html.escape(term)
++    st.markdown(
++        f"""
++        <div class="cp-brand">
++            <div class="cp-logo">CP</div>
++            <div>
++                <div class="cp-brand-name">CoursePilot</div>
++                <span class="cp-term-pill">{safe_term} · Cornell CS</span>
++            </div>
++        </div>
++        """,
++        unsafe_allow_html=True,
++    )
++
++
++def empty_card(message: str) -> None:
++    """Render a subtle dashed empty-state card."""
++    st.markdown(
++        f'<div class="cp-empty-card">{html.escape(message)}</div>',
++        unsafe_allow_html=True,
++    )

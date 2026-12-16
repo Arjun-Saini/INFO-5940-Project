@@ -8,51 +8,70 @@ from app import service
 from app.models.chat import MAX_MESSAGE_CHARS, ChatResponse
 from app.models.events import IcsFile
 from app.models.materials import Citation
-from app.ui import text
+from app.ui import guide, text
 from app.ui.session import Store
 
 UNVERIFIED = "Could not verify from your materials. Check the source before relying on this."
 GOALS_CHANGED = "These schedules are from before your last change."
-WELCOME = (
-    "Tell me what you want from next semester, for example: I need 2 ML electives and no Friday "
-    "classes. Once you keep a schedule, you can upload a syllabus and ask about it."
+STARTERS = (
+    "I need 2 ML electives and no Friday classes",
+    "When is CS 1110 offered this term?",
+    "What's due this week in my courses?",
 )
-HEIGHT = 420  # with a plan below, the conversation scrolls in its own box
+ASSISTANT = ":material/auto_awesome:"
+PLACEHOLDER = "Ask about schedules or your course materials"
 
 
-def ask(page: Store) -> str | None:
-    """The message box. Streamlit keeps it at the bottom of the window, wherever it is called."""
-    message = st.chat_input(
-        "Ask about schedules or your course materials",
-        max_chars=MAX_MESSAGE_CHARS,
-        key="chat-message-input",
-    )
-    if message:
+def ask(page: Store, placeholder: str = PLACEHOLDER) -> str | None:
+    """The message box. At the top level Streamlit keeps it at the bottom of the window; in a
+    column it stays where it is called."""
+    starter: str | None = st.session_state.pop("starter-prompt", None)
+    message = st.chat_input(placeholder, max_chars=MAX_MESSAGE_CHARS, key="chat-message-input")
+    chosen = message or starter
+    if chosen:
         page.focus = "chat"
-    return message
+    return chosen
 
 
-def show(page: Store, message: str | None) -> None:
-    planning = page.snapshot.interpretation is not None and len(page.history) > 2
-    with st.container(height=HEIGHT if planning else "content", border=planning, autoscroll=True):
-        if not page.history:
-            st.markdown(text.plain(WELCOME))
-        for number, entry in enumerate(page.history):
-            if isinstance(entry, str):
-                _student(entry)
-            else:
-                _answer(entry, number)
-        for earlier in page.waiting:
-            _student(earlier)
-            with st.chat_message("assistant"):
-                st.caption("Still working on this...")
-        if page.waiting and not message:
-            _watch(page, len(page.history))
-        if message:
-            _student(message)
-            with st.chat_message("assistant"), st.spinner("Thinking..."):
-                _send(page, message)
-            st.rerun()
+def show(page: Store, message: str | None, *, welcome: bool = True) -> None:
+    """The messages, then the answer to `message`, which is awaited here."""
+    if welcome and not page.history and not page.waiting and not message:
+        _welcome()
+        guide.show(page)
+    for number, entry in enumerate(page.history):
+        if isinstance(entry, str):
+            _student(entry)
+        else:
+            _answer(entry, number)
+    for earlier in page.waiting:
+        _student(earlier)
+        with st.chat_message("assistant", avatar=ASSISTANT):
+            st.caption("Still working on this...")
+    if page.waiting and not message:
+        _watch(page, len(page.history))
+    if message:
+        _student(message)
+        with st.chat_message("assistant", avatar=ASSISTANT), st.spinner("Thinking..."):
+            _send(page, message)
+        st.rerun()
+
+
+def _welcome() -> None:
+    st.html(
+        """
+        <div class="cp-hero">
+          <div class="cp-logo">CP</div>
+          <h1>Plan your semester, stay on top of deadlines.</h1>
+          <p>Ask for schedule options and check prerequisites. Once you keep a schedule, upload a
+          syllabus to ask about it and export confirmed deadlines.</p>
+        </div>
+        """
+    )
+    with st.container(key="starters"):
+        for col, prompt in zip(st.columns(len(STARTERS)), STARTERS, strict=True):
+            if col.button(prompt, key=f"starter-{prompt}", width="stretch"):
+                st.session_state["starter-prompt"] = prompt
+                st.rerun()
 
 
 @st.fragment(run_every=2)
@@ -80,12 +99,12 @@ def _send(page: Store, message: str) -> None:
 
 
 def _student(message: str) -> None:
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar=":material/person:"):
         st.markdown(text.reply(message))
 
 
 def _answer(answer: ChatResponse, number: int) -> None:
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=ASSISTANT):
         if answer.error:
             st.error(text.plain(answer.reply))
             return
@@ -115,7 +134,7 @@ def source(citation: Citation) -> None:
     st.markdown(text.reply(citation.text))
 
 
-def download(file: IcsFile, key: str) -> None:
+def download(file: IcsFile, key: str, *, primary: bool = False) -> None:
     plural = "" if file.event_count == 1 else "s"
     st.download_button(
         f"Download {file.event_count} confirmed deadline{plural} (.ics)",
@@ -125,4 +144,6 @@ def download(file: IcsFile, key: str) -> None:
         key=key,
         on_click="ignore",
         icon=":material/calendar_month:",
+        type="primary" if primary else "secondary",
+        width="stretch" if primary else "content",
     )

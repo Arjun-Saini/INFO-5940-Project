@@ -2,8 +2,14 @@
 
 from __future__ import annotations
 
-from app.ui.schedules import DARK, LIGHT, OTHER, week_blocks, week_chart
+import re
+
+from app.ui.schedules import DARK, LIGHT, OTHER, colors, hours, week_blocks, week_html
 from tests.fakes.planning import canned
+
+
+def days(page: str) -> list[str]:
+    return re.findall(r'class="cp-week-day">(\w+)<', page)
 
 
 def test_one_block_for_each_meeting_day():
@@ -17,29 +23,43 @@ def test_one_block_for_each_meeting_day():
 
 def test_the_week_shows_monday_to_friday_and_weekends_only_if_used():
     schedule = canned()[0]
-    blocks = week_blocks(schedule)
-    bar = week_chart(schedule, blocks, dark=False)["layer"][0]["encoding"]
-    assert bar["x"]["scale"]["domain"] == ["Mon", "Tue", "Wed", "Thu", "Fri"]
-    blocks[0] = blocks[0] | {"day": "Sat"}
-    bar = week_chart(schedule, blocks, dark=False)["layer"][0]["encoding"]
-    assert bar["x"]["scale"]["domain"][-1] == "Sat"
+    palette = colors(schedule, dark=False)
+    assert days(week_html(schedule, palette, [])) == ["Mon", "Tue", "Wed", "Thu", "Fri"]
+    section = schedule.sections[0]
+    meeting = section.meetings[0].model_copy(update={"days": ["Sat"]})
+    weekend = schedule.model_copy(
+        update={"sections": [section.model_copy(update={"meetings": [meeting]})]}
+    )
+    assert days(week_html(weekend, palette, []))[-1] == "Sat"
+
+
+def test_a_day_kept_free_is_marked_and_every_block_is_drawn():
+    schedule = canned()[0]
+    page = week_html(schedule, colors(schedule, dark=False), ["Fri"])
+    assert page.count("Kept free") == 1
+    assert page.count('class="cp-block"') == len(week_blocks(schedule))
 
 
 def test_every_block_fits_in_the_hours_shown():
-    schedule = canned()[0]
-    late = [b | {"start": 19.5, "end": 21 + 25 / 60} for b in week_blocks(schedule)]
-    last, first = week_chart(schedule, late, dark=False)["encoding"]["y"]["scale"]["domain"]
-    assert (first, last) == (8, 22)
+    late = [b | {"start": 19.5, "end": 21 + 25 / 60} for b in week_blocks(canned()[0])]
+    assert hours(late) == (8, 22)
+    assert hours(week_blocks(canned()[0])) == (8, 18)
 
 
 def test_colors_follow_the_course_order_and_are_not_reused():
-    schedule, blocks = canned()[0], week_blocks(canned()[0])
+    schedule = canned()[0]
     for dark, palette in ((False, LIGHT), (True, DARK)):
-        scale = week_chart(schedule, blocks, dark=dark)["layer"][0]["encoding"]["color"]["scale"]
-        assert scale == {"domain": schedule.course_ids, "range": palette[:3]}
+        assert list(colors(schedule, dark=dark).values()) == palette[:3]
     section = schedule.sections[0]
     many = schedule.model_copy(
         update={"sections": [section.model_copy(update={"course_id": f"CS {n}"}) for n in range(9)]}
     )
-    colors = week_chart(many, blocks, dark=False)["layer"][0]["encoding"]["color"]["scale"]["range"]
-    assert colors == [*LIGHT, OTHER]
+    assert list(colors(many, dark=False).values()) == [*LIGHT, OTHER]
+
+
+def test_course_text_is_escaped():
+    schedule = canned()[0]
+    section = schedule.sections[0].model_copy(update={"course_id": "<b>CS</b>"})
+    bad = schedule.model_copy(update={"sections": [section]})
+    page = week_html(bad, colors(bad, dark=False), [])
+    assert "<b>CS</b>" not in page and "&lt;b&gt;CS&lt;/b&gt;" in page
