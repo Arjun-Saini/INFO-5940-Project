@@ -4,7 +4,7 @@
 
 A student can ask for “two ML electives and no Friday classes,” compare schedules, and say “swap out the 8am.” Once they choose a schedule, they can upload a syllabus for one of its courses and ask “When is Homework 3 due?” CoursePilot will show the supporting passage and let the student add the confirmed deadline to their calendar.
 
-## Run CoursePilot on your Mac
+## Setup on Mac
 
 CoursePilot runs entirely on your laptop. The models run in Ollama, and the app and database run in Docker. You need a Mac with 16 GB of memory, about 15 GB of free disk space, and an internet connection for the first setup only.
 
