@@ -139,6 +139,8 @@ def test_later_migrations_apply_to_a_database_that_already_has_data(monkeypatch,
             "0002_catalog_and_materials",
             "0101_catalog_notes",
             "0401_materials",
+            "0402_student_deadlines",
+            "0501_accounts",
         ]
         assert courses_repo.get_course("CS 1110").sections[0].enroll_group == 1
         conn.execute(f"DROP SCHEMA {schema} CASCADE")

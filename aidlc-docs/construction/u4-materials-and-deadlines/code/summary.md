@@ -71,7 +71,7 @@ Messages U5 can expect, besides those of the upload checks in BR-02:
 
 **Not checked yet**
 - The app container. There is no Docker on this Mac, so a teammate should run `docker compose up --build` on the branch before the merge.
-- The import into Google Calendar (US-15, plan step 15), which Sai does by hand. Result: pending.
+- Checked since: the import into Google Calendar (US-15, plan step 15), done by hand, **succeeded** (reported by the team, 2026-12-16, Build and Test on `388f0db`).
 
 ## Known limits
 

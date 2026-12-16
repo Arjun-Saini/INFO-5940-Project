@@ -24,16 +24,26 @@ hr { border-color: var(--cp-border) !important; }
 a { color: var(--cp-accent-text); }
 
 /* --- Sidebar (DEC-40): about 220 px, each item an icon and its name on one row --- */
-/* Always in place: Streamlit remembers a collapsed sidebar in the browser and slides it away,
-   and the sidebar has no button to bring it back. */
-section[data-testid="stSidebar"], section[data-testid="stSidebar"][data-collapsed="true"] {
-  transform: none !important; visibility: visible !important; position: relative !important;
+/* DEC-49: in windows 768 px wide or more (Streamlit's `md` breakpoint) the sidebar is always in
+   place: Streamlit remembers a collapsed sidebar in the browser and slides it away, and these
+   rules hide the button that would bring it back. Below 768 px Streamlit lays the sidebar over
+   the page, so there it starts collapsed and keeps Streamlit's own open and close buttons. */
+@media (min-width: 768px) {
+  section[data-testid="stSidebar"], section[data-testid="stSidebar"][data-collapsed="true"] {
+    transform: none !important; visibility: visible !important; position: relative !important;
+  }
+  [data-testid="stSidebarHeader"], [data-testid="stSidebarCollapseButton"] { display: none !important; }
+}
+@media (max-width: 767.98px) {
+  [data-testid="stHeader"] { height: auto !important; }
+  [data-testid="stToolbar"] { display: flex !important; }
+  [data-testid="stToolbarActions"], [data-testid="stMainMenu"],
+  [data-testid="stAppDeployButton"] { display: none !important; }
 }
 section[data-testid="stSidebar"] {
   width: 224px !important; min-width: 224px !important; max-width: 224px !important;
   background: var(--cp-rail) !important; border-right: 1px solid var(--cp-rail-edge) !important;
 }
-[data-testid="stSidebarHeader"], [data-testid="stSidebarCollapseButton"],
 [data-testid="stSidebarResizeHandle"], [data-testid="stSidebarNav"] { display: none !important; }
 [data-testid="stSidebarContent"] { padding: 0 !important; overflow: visible !important; }
 [data-testid="stSidebarUserContent"] { padding: 18px 12px 18px !important; min-height: 100vh; }

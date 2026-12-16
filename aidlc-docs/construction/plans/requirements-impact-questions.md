@@ -187,3 +187,40 @@ X) Other (please describe after [Answer]: tag below)
 | 11:A | DEC-37, DEC-19, FR-ING-08, NFR-COR-02, NFR-TEST-05(c), US-04, README section 7 and known limitations |
 | 12:A | DEC-38, DEC-16, US-02, demo script steps 2 and 4, README section 7. The code change waits for Saifei, with the rest of U3 |
 | 13:A | DEC-39, FR-ELG-01, NFR-TEST-05(c), US-04, README section 7 |
+
+## Final Document Check, 2026-12-16
+
+Found while checking that `requirements.md` and `stories.md` match what was built (Build and Test of 2026-12-16 on `388f0db`). Nothing in those two files has been changed yet.
+
+## Question 14
+FR-PLN-08 (Tier 3, SHOULD) and its story US-10 ("Enter completed courses in chat") were never built: completed courses are entered only in the sidebar's Completed menu. Neither file marks them deferred, unlike the items of DEC-48. This affects `requirements.md` (FR-PLN-08, DEC-48, §10) and `stories.md` (US-10, the coverage note).
+
+A) Mark FR-PLN-08 and US-10 deferred past December 16 under DEC-48, and list them in the README as future work (recommended)
+
+B) Leave them as they are
+
+X) Other (please describe after [Answer]: tag below)
+
+[Answer]:
+
+## Question 15
+`requirements.md` §10 still lists FR-SEL-04 as "Added 2026-12-16, designed before code". The course edits are now built and approved (`79e9575`). This affects `requirements.md` §10 only.
+
+A) Change it to "Added 2026-12-16, designed before code, and built (course edits, approved 2026-12-16)" (recommended)
+
+B) Leave it as it is
+
+X) Other (please describe after [Answer]: tag below)
+
+[Answer]:
+
+## Question 16
+The note under the demo script in `stories.md` says "Optional Tier 2 additions once they are built: 'swap out the 8am' (US-07) ... the follow-up 'when is it due?' (US-13)". Both are built (U3 Tier 2, approved 2026-12-16), except the query rewriting part of US-13 (DEC-48). This affects `stories.md` only.
+
+A) Say that US-07 and the US-13 follow-up are built and can be shown after steps 4 and 8, and keep "What's due this week?" (US-16) as deferred (recommended)
+
+B) Leave it as it is
+
+X) Other (please describe after [Answer]: tag below)
+
+[Answer]:

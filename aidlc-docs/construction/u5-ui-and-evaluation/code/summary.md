@@ -73,11 +73,11 @@ Several are over the 30 s soft target of NFR-PERF-01. In the 112 s answer, one m
 
 ## Direct edits of 2026-12-15 (recorded 2026-12-16)
 
-Made by Saifei with Claude outside AI-DLC, and recorded afterwards in `construction/plans/direct-edits-2026-12-15-change-plan.md` (DEC-40 to DEC-49, approved by Saifei 2026-12-16, team to confirm in the pull request). Commits `c52a05c`, `e43de91` and `9da5887` on `main`, pushed without a pull request.
+Made by Saifei with Claude outside AI-DLC, and recorded afterwards in `construction/plans/direct-edits-2026-12-15-change-plan.md` (DEC-40 to DEC-49, approved by Saifei 2026-12-16, confirmed by the team 2026-12-16, which reviewed the commits on `main` directly instead of through a pull request). Commits `c52a05c`, `e43de91` and `9da5887` on `main`, pushed without a pull request.
 
 | Part | Code | Stories |
 |---|---|---|
-| Icon rail, always visible, with the themes at its foot (DEC-40, 41, 49) | `app/ui/sidebar.py`, `app/ui/theme.py`, `app/ui/theme.css`, `.streamlit/config.toml` (light base) | US-01, US-09, US-11 |
+| Icon rail, always visible in windows 768 px wide or more and collapsible below that (since 2026-12-16), with the themes at its foot (DEC-40, 41, 49) | `app/ui/sidebar.py`, `app/ui/theme.py`, `app/ui/theme.css`, `.streamlit/config.toml` (light base) | US-01, US-09, US-11 |
 | Plan beside the assistant column, start guide | `app/ui/chat.py`, `app/ui/conversation.py`, `app/ui/guide.py` | US-02, US-03, US-12 |
 | Calendar as an HTML week grid, a tab per schedule (the chart is gone) | `app/ui/schedules.py` | US-03, US-09 |
 | Sign-in screen and account menu (DEC-42) | `app/ui/account.py`, `app/accounts.py`, `app/db/accounts_repo.py`, `app/models/accounts.py`, migration `0501_accounts.sql` | US-23 |
@@ -96,5 +96,7 @@ Tests rewritten to match the new code, **to be looked at in review**: `tests/ui/
 - The sign-up forms say not to use a NetID (FR-ACC-01).
 - Property tests for the new models and the week-ahead rules: `tests/foundation/test_new_model_props.py` (PBT-02, PBT-03).
 - The sidebar is about 220 px wide, with names beside the icons (DEC-40, Question 11:A).
+
+**Fixed 2026-12-16, sidebar in narrow windows (DEC-49, team decision):** below 768 px the sidebar starts collapsed and Streamlit's own buttons open and close it, so it no longer covers the page and blocks clicks. `app/ui/theme.css`, `app/ui/chat.py` (`initial_sidebar_state="auto"`), test `tests/ui/test_sidebar_css.py`. 940 tests pass. Not yet checked in a browser.
 
 After the change, 912 tests passed and 47 were skipped. The code plan lists what was checked in the browser.

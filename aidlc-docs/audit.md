@@ -1146,11 +1146,68 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - course edits, code review gate still open. New defect against DEC-40 and DEC-49, waiting for a decision
 
 ---
+<<<<<<< HEAD
 
 ## Screenshot of the Running App
 **Timestamp**: 2026-12-16T04:56:00Z
 **User Input**: "this is what I got" (screenshot of localhost:8501: the wide sidebar with CoursePilot beside the logo, the start screen of a new guest session, no plan yet)
 **AI Response**: "The screenshot shows the new version. The session has no kept schedule yet, so there is nothing to edit. Explained the steps to reach the course controls."
 **Context**: CONSTRUCTION - course edits, code review gate still open
+=======
+## Session Resumed
+**Timestamp**: 2026-12-16T15:00:00Z
+**User Input**: "Continue with AIDLC"
+**AI Response**: "Read aidlc-state.md and audit.md. Found that the course edits code, recorded as uncommitted, was committed straight to main and pushed as 79e9575 ('U2 schedule changes', 2026-12-15 23:49 ET), not through the pull request of course edits code plan Q1:A. Recorded this in aidlc-state.md as part of the existing deviation. Ran the tests: 937 passed, 47 skipped. Presented the two open items: the course edits code review gate and the narrow-window sidebar defect (DEC-40, DEC-49)."
+**Context**: CONSTRUCTION - course edits, code review gate still open. Requirements impact check (standing rule 1): none, only aidlc-state.md changed
+
+---
+## Course Edits Code Review Approval
+**Timestamp**: 2026-12-16T18:36:27Z
+**User Input**: "Approve & Continue: the team has reviewed and approves the course edits code (gate 3), including the use of the checker, decisions G1 to G7, and the commits already on main (1a2b608, 6b1e256, 79e9575) that skipped the planned pull request. Record in audit.md that the team reviewed these commits directly instead of through the docs/direct-edits pull request, which is no longer needed, and keep the deviation note. The team also approves the U3 Tier 2 code and confirms DEC-46.
+
+Fix the sidebar bug now: let the sidebar collapse below about 770 px. Update DEC-40, DEC-49 and the affected design documents first, then the code and a test, and run the tests. Then commit and push to main."
+**Status**: Approved by the team: course edits code review (gate 3), including the use of the checker (Arjun's review item) and decisions G1 to G7. U3 Tier 2 code review approved. DEC-46 confirmed.
+**AI Response**: "Recorded the approvals. The team reviewed commits 1a2b608, 6b1e256 and 79e9575 directly on main instead of through the docs/direct-edits pull request; that pull request is no longer needed (supersedes change plan Q9:A and course edits code plan Q1:A for delivery). The deviation note stays in aidlc-state.md. Started the sidebar fix: design documents first (DEC-40, DEC-49, FR-UI-01, components.md, U5 code summary, direct edits code plan), then code, test, test run, commit and push to main."
+**Context**: CONSTRUCTION - course edits gate 3 approved; U3 Tier 2 gate 3 approved; delivery deviation reviewed. Requirements impact check (standing rule 1): the sidebar fix changes DEC-40, DEC-49 and FR-UI-01 in requirements.md; the team asked for this change directly, so no further prompt. stories.md: no impact (line 754 refers to the sidebar's menus, which are unchanged)
+
+---
+## Sidebar Fix for Narrow Windows
+**Timestamp**: 2026-12-16T18:38:49Z
+**User Input**: (none, continuing the team's instruction of 2026-12-16T18:36:27Z)
+**AI Response**: "Design documents first: DEC-40, DEC-49 and FR-UI-01 in requirements.md, UI-4 in components.md, the U5 code summary, and steps 10 to 13 added to construction/plans/direct-edits-code-generation-plan.md. Then code: in app/ui/theme.css the keep-in-place rules and the hidden collapse button apply only at 768 px or more (Streamlit's md breakpoint); below that the header shows only Streamlit's expand button. app/ui/chat.py uses initial_sidebar_state='auto', so the sidebar starts collapsed in narrow windows. New test tests/ui/test_sidebar_css.py. 940 passed, 47 skipped; ruff check and format clean. Browser check not done: Docker was not running. Updated aidlc-state.md: course edits, U3 Tier 2 and the direct edits are approved; next is Build and Test."
+**Context**: CONSTRUCTION - sidebar fix (DEC-40, DEC-49). Requirements impact check (standing rule 1): requirements.md changed (DEC-40, DEC-49, FR-UI-01) as the team asked; stories.md no impact
+
+---
+## Build and Test, Run Again
+**Timestamp**: 2026-12-16T18:39:55Z
+**User Input**: "Do not proceed to Operations. Docker Desktop and Ollama are now running. Run Build and Test again on current main (388f0db): a build from nothing, the unit and database tests, the live tests, the security scans, and demo steps 1 to 13 in the browser. Include the sidebar check: view the app at about 570 px and at 1024 px wide and confirm the sidebar collapses in the narrow window and still works in the wide one. For step 14, the Google Calendar import, we will do it by hand and tell you the result; until then, list it as pending in build-and-test-summary.md, noting that the .ics export is covered by the automated round-trip tests.
+
+Update build-and-test-summary.md with the real results, including anything that fails. Update aidlc-state.md so every unit's completed stages and Build and Test are checked, and Operations is not started. Then do a final check that requirements.md, stories.md, vision.md, technical-environment.md and the README match what we built. Commit and push, and stop: do not start the Operations phase."
+**AI Response**: "Operations not started. Running Build and Test again on main 388f0db. Also corrected the timestamp of the previous entry 'Sidebar Fix for Narrow Windows' from 18:50:00Z, which was a guess, to the commit time of 388f0db, 18:38:49Z."
+**Context**: CONSTRUCTION - Build and Test (rerun)
+
+---
+## Build and Test Results, 2026-12-16
+**Timestamp**: 2026-12-16T19:03:08Z
+**User Input**: (none, continuing the request of 2026-12-16T18:39:55Z)
+**AI Response**: "Ran Build and Test on main 388f0db. Build from nothing (no cache, no image, no volume, new .env with a random password): success, 2.54 GB, health ok, six migrations, 76 courses and 454 sections, port on 127.0.0.1 only. Unit tests 940 passed, 47 skipped, 95% coverage. Database tests: first run 1 failed (test_later_migrations_apply_to_a_database_that_already_has_data expected migrations up to 0401 only; 0402 and 0501 from the direct edits apply correctly); fixed the test's expected list; second run 987 of 987. Live tests 47 of 47. pip-audit: no known vulnerabilities. gitleaks: no leaks in 60 commits. Demo steps 1 to 13 in Chrome as a guest: all pass except step 8, partial (cited Late Policy p. 3 correctly but left out the 48 hours and 10% per day). Step 14 pending, by hand. Sidebar check in frames of exactly 570 and 1024 px (the Chrome window could not be resized): pass at both. Defect found: on a Mac in dark mode, Streamlit's 'System' theme and the [theme.dark] section of .streamlit/config.toml draw Streamlit's widgets dark under the Studio theme (unreadable open panel header, black unchecked checkboxes); not fixed. Routing 3.5 to 4.1 s, answers 12.4 to 21.7 s, no errors in 60 traces. Wrote build-and-test-summary.md and updated e2e-test-instructions.md and aidlc-state.md (Construction stages and Build and Test checked, Operations not started). Final document check: fixed README (sidebar in narrow windows, five demo syllabi plus a handout, the direct review of the last commits), technical-environment.md (accounts, deferred derivations, models, .env list) and vision.md (an As Built section). Requirements impact check (standing rule 1): requirements.md and stories.md have three mismatches (FR-PLN-08 and US-10 not built and not deferred; FR-SEL-04 status; the demo script note on US-07 and US-13), asked as Questions 14 to 16 in construction/plans/requirements-impact-questions.md; those two files are not changed."
+**Context**: CONSTRUCTION - Build and Test complete. OPERATIONS not started (team decision)
+
+---
+
+## Requirements Impact Questions 14 to 16, Asked
+**Timestamp**: 2026-12-16T19:03:08Z
+**User Input**: (none, approval prompt)
+**AI Response**: "Asked the team Questions 14 to 16 in construction/plans/requirements-impact-questions.md before any edit to requirements.md or stories.md."
+**Context**: Standing rule 1
+
+---
+## Build and Test Approval
+**Timestamp**: 2026-12-16T19:03:44Z
+**User Input**: "Approve the Build and Test results. Stop here; do not start the Operations phase. Make sure everything is committed and pushed to main. The calendar import was done by hand and succeeded. Record this result in build-and-test-summary.md and the U4 code summary, then commit and push."
+**Status**: Approved by the team: Build and Test of 2026-12-16 on 388f0db
+**AI Response**: "Recorded the approval and demo step 14 (Google Calendar import, by hand) as succeeded, as reported by the team, in build-and-test-summary.md, e2e-test-instructions.md, the U4 code summary, step 15 of the U4 code plan (checked) and aidlc-state.md. Operations not started. Committed and pushed to main."
+**Context**: CONSTRUCTION - Build and Test approved; workflow stopped before OPERATIONS. Requirements impact check (standing rule 1): no change to requirements.md or stories.md (demo step 14 already expects the import); Questions 14 to 16 remain open
+>>>>>>> 0ebb3e974e76a05141578f88d8eeeb2b1296b4b8
 
 ---
