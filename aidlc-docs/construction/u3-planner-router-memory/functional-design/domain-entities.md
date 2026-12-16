@@ -12,6 +12,9 @@
 | `Interpretation`, `ConstraintChanges`, `Schedule`, `SolveResult`, `PlanResponse` | see component-methods.md section 1 | `app/models/planning.py` |
 | `SessionState` | completed courses, equivalents, interpretation, candidates, active schedule, turns (up to 40, normally 6 to 20), running summary (up to 1,200 characters), pending clarification, schema version | `app/state.py` |
 | `PendingClarification` (Tier 2 fields) | `yes_no`: a yes-or-no question, where a short yes picks the first option. `ClarifyOption.request`: the request to run when that option is chosen | `app/models/chat.py` |
+| `Schedule` (course edits, 2026-12-16) | new `edited: bool`, `added: list[CourseId]`, `warnings: list[str]`, `no_longer_met: list[str]` (each ≤ 40 items) | `app/models/planning.py` |
+| `ScheduleEdit` (2026-12-16) | `schedule: Schedule`, `refused: str \| None` (≤ 300) | `app/models/planning.py` |
+| `SectionGroup` (2026-12-16) | `group: int`, `sections: list[Section]`, `clashes_with: list[str]` | `app/models/planning.py` |
 | `EvalCase`, `SuiteResult`, report | a labeled case with `reviewed`; counts, totals, latencies and tokens per suite; the Markdown and JSON report | `eval/harness/` |
 
 ## Testable Properties

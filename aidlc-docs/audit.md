@@ -1007,3 +1007,77 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - direct edits, code review gate
 
 ---
+
+## Direct Edits Code Review Approval
+**Timestamp**: 2026-12-16T04:15:46Z
+**User Input**: "Approve the review, then plan this (Recommended)" (answer in chat, with the course edits request below)
+**Status**: Approved by Saifei: the direct edits code (developer mode for traces, the NetID line, the property tests, the wider sidebar), G1 to G3
+**AI Response**: "Recorded. The changes stay uncommitted on main until the docs/direct-edits branch is made in GitHub Desktop."
+**Context**: CONSTRUCTION - direct edits, code review gate approved. Requirements impact check: no impact
+
+---
+
+## Course Edits in the Kept Schedule, Design Plan, Questions Asked
+**Timestamp**: 2026-12-16T04:15:46Z
+**User Input**: "same as for deadline, can I manually add or remove courses". Answers in chat: "Edit, then check it (Recommended)"; "Hide, and restore if re-added (Recommended)"
+**AI Response**: "Described the problem without changing code. The kept schedule comes from the solver and the checker, and NFR-COR-01 allows no hard-rule violation in a displayed schedule, so manual edits conflict with it. Wrote construction/plans/course-edits-design-plan.md: DEC-50 to DEC-52 proposed, Questions 1 and 2 answered, Questions 3 to 6 asked. Approval prompt after the answers: Request Changes / Approve & Continue."
+**Context**: CONSTRUCTION - new change, design stage. Requirements impact check (standing rule 1): impact. NFR-COR-01 and FR-ELG-08 must change, FR-SEL-04 and US-26 are new. Put to Saifei in Question 3 before any document changes
+
+---
+
+## Course Edits Design Plan, Answers Recorded, Process Correction
+**Timestamp**: 2026-12-16T04:17:03Z
+**User Input**: Answers in chat: "Refuse impossible, warn the rest (Recommended)"; "Auto-pick, you can switch (Recommended)"; "On the Plan page (Recommended)"; and for Question 6: "Also, you should follow the AL-DLC"
+**AI Response**: "Recorded Questions 3 to 5 as A in construction/plans/course-edits-design-plan.md. Question 6 has no valid answer and is left open in the file. Process correction: the question format guide says questions are never asked in chat, only in files. Since 2026-12-16T03:35Z, questions were asked in chat several times (the direct edits plan, the developer mode question, the sidebar layout, these questions); their answers are recorded in the plan files, marked 'answered in chat'. Also, 'Use A' was taken as approval of the direct edits code plan without an explicit 'Approve & Continue'. From now on, questions go only in files, and gates wait for an explicit approval."
+**Context**: CONSTRUCTION - course edits, design stage. Requirements impact check (standing rule 1): as in the previous entry; no document changed yet
+
+---
+
+## Course Edits Design Plan, Question 6 Answered, Approval Requested
+**Timestamp**: 2026-12-16T04:18:37Z
+**User Input**: "A"
+**AI Response**: "Recorded Question 6 as A in construction/plans/course-edits-design-plan.md. Checked the six answers for contradictions and ambiguities: none. Filled three gaps as design assumptions in the plan (SCH-10 to SCH-12 don't apply to edits, the last course can't be removed, 'no longer met' compares with the request the schedule was solved for). Approval prompt: Request Changes / Approve & Continue."
+**Context**: CONSTRUCTION - course edits, design gate. Requirements impact check (standing rule 1): impact as recorded before (NFR-COR-01, FR-ELG-08, new FR-SEL-04 and US-26); no document changed yet
+
+---
+
+## Course Edits Design Plan Approval
+**Timestamp**: 2026-12-16T04:19:00Z
+**User Input**: "Approve & Continue"
+**Status**: Approved by Saifei: the course edits design plan, Questions 1 to 6 (all A) and the three design assumptions
+**AI Response**: "Updating the design documents (plan steps 1 to 5), then writing the code generation plan for approval."
+**Context**: CONSTRUCTION - course edits, design gate approved
+
+---
+
+## Course Edits Design Documents Updated, Clarification Asked
+**Timestamp**: 2026-12-16T04:20:46Z
+**User Input**: (none, design plan steps 1 to 5)
+**AI Response**: "Updated requirements.md (DEC-50 to DEC-52, FR-SEL-04, NFR-COR-01, FR-ELG-08, the scope change note), stories.md (US-26 new, US-09 updated, E5, coverage and persona map), the application design (add_course, remove_course, course_groups, flow F5a, UI-1) and the U3 functional design (Schedule fields, ScheduleEdit, SectionGroup, BR-30 to BR-35, logic 8a). Found while writing: how a later solve treats the edits is not settled, so BR-35 waits for construction/plans/course-edits-clarification-questions.md. Also found: US-09 said no earlier session is ever loaded, which accounts (FR-ACC-04) changed on 2026-12-15 and the direct edits update missed. Fixed in US-09."
+**Context**: CONSTRUCTION - course edits, design documents. Requirements impact check (standing rule 1): requirements.md and stories.md changed as approved; US-09 corrected for FR-ACC-04
+
+---
+
+## Course Edits Clarification Answered
+**Timestamp**: 2026-12-16T04:21:00Z
+**User Input**: "A"
+**AI Response**: "Recorded clarification Question 1 as A (answered in chat) in construction/plans/course-edits-clarification-questions.md. BR-35 and DEC-50 updated: edits become pins and exclusions in the request. Writing the code generation plan."
+**Context**: CONSTRUCTION - course edits, design complete. Requirements impact check (standing rule 1): DEC-50 wording only; no new requirement or story criterion
+
+---
+
+## Course Edits Code Plan, Approval Requested
+**Timestamp**: 2026-12-16T04:22:27Z
+**User Input**: (none, approval prompt)
+**AI Response**: "Wrote construction/plans/course-edits-code-generation-plan.md: 8 steps and 1 question (one pull request with the direct edits, or a separate branch). New PLAN module app/tools/schedule_edits.py; the checker, solver and planning.py are not changed. Also aligned DEC-52 in the design plan with requirements.md, where it had been numbered differently. Approval prompt: Request Changes / Approve & Continue."
+**Context**: CONSTRUCTION - course edits, code plan gate. Requirements impact check (standing rule 1): none beyond the approved design
+
+---
+
+## Course Edits Code Plan, Question 1 Answered
+**Timestamp**: 2026-12-16T04:23:00Z
+**User Input**: "A"
+**AI Response**: "Recorded Question 1 as A (one pull request with the direct edits). Asked for an explicit Approve & Continue before code, as the gate requires."
+**Context**: CONSTRUCTION - course edits, code plan gate still open. Requirements impact check: none
+
+---

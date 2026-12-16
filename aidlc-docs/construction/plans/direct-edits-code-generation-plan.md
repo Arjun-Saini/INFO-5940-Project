@@ -2,7 +2,7 @@
 
 **Raised by**: Saifei. **Written**: 2026-12-16. **Deadline**: 2026-12-16
 **Design**: `construction/plans/direct-edits-2026-12-15-change-plan.md` (approved 2026-12-16), DEC-42 and DEC-46, FR-ACC-01, FR-TRC-02, NFR-SEC-08, and the U4 business rules BR-54 to BR-57
-**Status**: approved by Saifei 2026-12-16 ("Use A"), with a change request for a bigger sidebar (change plan Question 11:A), added as step 3a. Code generated 2026-12-16. Waiting for code review (gate).
+**Status**: approved by Saifei 2026-12-16 ("Use A"), with a change request for a bigger sidebar (change plan Question 11:A), added as step 3a. Code generated 2026-12-16. Code review approved by Saifei 2026-12-16.
 **Branch**: `docs/direct-edits` from `main` (`9da5887`), as in change plan Question 9. Create it in GitHub Desktop, because git can't remove its lock files from this session. Not created yet at code generation: the changes are uncommitted on `main` in Saifei's working copy, and GitHub Desktop can take them to the new branch.
 
 ## What this plan fixes

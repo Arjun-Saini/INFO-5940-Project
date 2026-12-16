@@ -79,6 +79,10 @@ Receives the active courses and up to 6 recent turns, never the planner's solver
 
 When `solve_schedule` was asked to replace a section and the result is infeasible with "<course> has no other section that fits", the refine reply names the course and asks whether to replace it instead (BR-28). The question is saved as a yes-or-no pending clarification whose first option is the request "replace <course> with a different course". A short yes resumes that request through the refine stage; anything else is routed normally.
 
+## 8a. Editing the kept schedule (2026-12-16)
+
+`add_course` and `remove_course` follow F5a in `services.md` and BR-30 to BR-35. Example (US-26): kept A is CS 2024, CS 3700, CS 3780 and CS 4787. Adding CS 4820 takes its first group that clashes with nothing; the checker reports SCH-04 (a Friday meeting), so A is saved as "Edited by you" with "No class on Fri" no longer met. Adding CS 4789 instead gives SCH-05 (prerequisites not met) as a warning.
+
 ## 9. Evaluation suites (Tier 2)
 
 `uv run python -m eval.run` runs the routing and session-memory suites (U3) with the real models and solver on the FA26 catalog in memory, and writes `eval/reports/<time>.md` and `.json`. The routing suite calls only the router. The session-memory suite runs scripted conversations through `app.service` and compares the state after every step. Cases live in `eval/cases/{dev,final}/<suite>/` and are never read by the app (FR-EVAL-05).

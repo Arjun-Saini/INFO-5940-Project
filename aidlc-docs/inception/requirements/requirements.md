@@ -76,6 +76,9 @@ This table lists the decisions behind these requirements. "Superseded" marks an 
 | DEC-47 | Demo syllabi | Six made-up syllabi for five courses, owned by the team (NFR-PRIV-03), are test and demo data in `tests/fixtures/materials/demo/` | Direct edits plan, 2026-12-16, Q1:A |
 | DEC-48 | Deferred past December 16 | Not built, so deferred, and listed in the README as future work: FR-ING-05 and FR-PLN-04 (workload signal, "nothing too heavy"), FR-MAT-05 (query rewriting), the `TODAY_OVERRIDE` part of FR-DL-03, FR-DL-05 ("What's due this week?" in chat), the six evaluation suites not built (FR-EVAL-02, in part) and FR-EVAL-04. Requirement categories were deferred earlier (DEC-28) | Direct edits plan, 2026-12-16, Q7:A |
 | DEC-49 | Sidebar always visible | The rail cannot be collapsed and also shows on the sign-in screen, so the pages are always reachable | Direct edits plan, 2026-12-16, Q1:A |
+| DEC-50 | Editing the kept schedule | The student can add a catalog course to the kept schedule or remove one (FR-SEL-04). The checker runs on every edit. A time clash, a missing lecture or section, or a course not in the catalog is refused. Missing prerequisites, cross-listed or forbidden pairs and completed courses are allowed with a warning. The request's preferences (credits, days and times, named courses, topic counts) are shown as "no longer met". The solver-only rules SCH-10 to SCH-12 don't apply. The schedule is labeled "Edited by you" and never "checked" while a warning remains. The last course can't be removed. An edit also updates the request: an added course becomes a named (pinned) course and a removed one an exclusion, so later solves keep the edits where the rules allow | Course edits plan, 2026-12-16, Q1:A, Q3:A, clarification Q1:A |
+| DEC-51 | A removed course's materials | Its syllabi and deadlines are hidden, kept in the database, and shown again if the course is added again | Course edits plan, 2026-12-16, Q2:A |
+| DEC-52 | Sections and the other schedules | Adding a course picks its first enrollment group that clashes with nothing kept, and the student can switch to another group. Proposed schedules A, B and C stay; keeping one of them replaces the edited schedule after a warning | Course edits plan, 2026-12-16, Q4:A, Q6:A |
 
 ---
 
@@ -162,7 +165,7 @@ Each requirement has an ID for traceability. **MUST** marks MVP scope, and **SHO
 | FR-ELG-05 | Each schedule MUST list its outstanding conditions: every `needs_confirmation` course with its rule, source text and reason. It MUST also show the catalog's enrollment note, as written, for every course that has one (DEC-34). |
 | FR-ELG-06 | Soft preferences (for example, preferring Fridays free, a lower credit target, low workload) MUST affect only scoring and ranking, never feasibility. Solver-chosen fill courses MUST be ranked by soft preferences and, once requirement categories exist (FR-ING-06 and FR-ELG-02, Tier 2), by how much they close remaining requirement gaps (DEC-22). |
 | FR-ELG-07 | **Distinctness (DEC-08).** The solver MUST first look for schedules whose course sets differ pairwise. Only if fewer than 3 exist may it add schedules that differ only in sections. |
-| FR-ELG-08 | A **separate checker**, independent of the solver, MUST re-validate every schedule against the hard constraints in FR-ELG-03 before it is displayed, **including** explicit inclusions (every named or pinned course is present) and the rule that solver-chosen courses are never `unmet`, excluded or outside the fill pool (DEC-27), and the rules on cross-listed and completed courses (DEC-30) and forbidden overlaps (DEC-35). A schedule that fails MUST NOT be displayed, and the failure MUST be traced. |
+| FR-ELG-08 | A **separate checker**, independent of the solver, MUST re-validate every schedule against the hard constraints in FR-ELG-03 before it is displayed, **including** explicit inclusions (every named or pinned course is present) and the rule that solver-chosen courses are never `unmet`, excluded or outside the fill pool (DEC-27), and the rules on cross-listed and completed courses (DEC-30) and forbidden overlaps (DEC-35). A schedule that fails MUST NOT be displayed, and the failure MUST be traced. Edits the student makes to the kept schedule are checked too, with the outcomes of DEC-50 (FR-SEL-04). |
 | FR-ELG-09 | When no schedule is feasible, the solver MUST return a structured infeasible result that names the conflicting constraints it can identify. The planner MUST explain the conflict and ask which constraint the student will relax. |
 | FR-ELG-10 | Tools MUST return structured results that distinguish invalid arguments, missing information, and a valid search with no matches. |
 
@@ -181,6 +184,7 @@ Each requirement has an ID for traceability. **MUST** marks MVP scope, and **SHO
 | FR-SEL-01 | The student MUST explicitly mark one schedule as active. Its course IDs and section IDs are saved in session state. |
 | FR-SEL-02 | The active schedule's course IDs MUST become the course list for materials questions and multi-course deadline queries. |
 | FR-SEL-03 | The system MUST NOT enroll the student or contact any registration system. |
+| FR-SEL-04 | The student MUST be able to add a catalog course to the kept schedule and remove one, on the Plan page. Each edit MUST be checked by the separate checker (FR-ELG-08) before it is saved, with the outcomes of DEC-50. Removing a course MUST hide, not delete, its documents and deadlines (DEC-51). Keeping another proposed schedule MUST warn that the edits will be lost (DEC-52). |
 
 ### 4.6 Course Materials and Cited Q&A (FR-MAT)
 
@@ -292,7 +296,7 @@ Added 2026-12-16 (DEC-42). Local to the laptop: accounts live in the app's own d
 ### 5.2 Correctness as a Safety Property (NFR-COR)
 | ID | Requirement |
 |---|---|
-| NFR-COR-01 | **Zero hard-rule violations** in any displayed schedule (enforced by FR-ELG-08). |
+| NFR-COR-01 | **Zero hard-rule violations** in any schedule CoursePilot proposes (enforced by FR-ELG-08). A kept schedule the student edited (FR-SEL-04) may hold only the violations DEC-50 allows, each shown as a warning, and is never labeled checked while one remains. |
 | NFR-COR-02 | **Fail-safe derivation.** `met` may come only from a **none** status found by Python (FR-ING-02a), where no cross-listed twin in the catalog has prerequisite text (DEC-37), or from a rule tree that passed every trust-gate check (FR-ING-07). A missing field or an uncertain rule never gives `met`. Evaluation counts every false `met` (§7). |
 | NFR-COR-03 | Every hard rule (conflicts, credits, prerequisites, topic constraints, citation validity) MUST be enforced in Python, never by the model. |
 | NFR-COR-04 | Running ingestion again on unchanged input with the same model and prompt version MUST give identical stored output (FR-ING-10). |
@@ -456,6 +460,7 @@ The Tier 1 demo request is "2 ML electives, no Friday classes". "Nothing too hea
 - **The rest of Tier 2 for U1 to U3** starts only after every unit's Tier 1 work and Build and Test are done. Anything still unbuilt then will be marked deferred here and in `stories.md`. Parts U3 already built (refinement, clarification, topic switching) stay.
 
 ### Scope change of 2026-12-16 (logged in `audit.md`)
+- **Added 2026-12-16, designed before code** (course edits plan): FR-SEL-04, with the changes to NFR-COR-01 and FR-ELG-08 (DEC-50 to DEC-52).
 - **Added and built** (direct edits of 2026-12-15, recorded afterwards): FR-ACC-01 to 04, FR-DL-08, FR-DL-09, FR-UI-05, and the changes to FR-DL-01, 04 and 06 (DEC-40 to DEC-47, DEC-49). FR-TRC-02 is built, for developers only (DEC-46).
 - **Deferred past December 16 (DEC-48):** FR-ING-05, FR-PLN-04, FR-MAT-05, the `TODAY_OVERRIDE` part of FR-DL-03, FR-DL-05, the suites of FR-EVAL-02 other than routing and session memory, and FR-EVAL-04.
 

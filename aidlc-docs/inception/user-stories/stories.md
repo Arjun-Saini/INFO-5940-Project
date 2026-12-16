@@ -3,7 +3,7 @@
 **Source**: `aidlc-docs/inception/requirements/requirements.md` (approved 2026-11-24)
 **Plan**: `aidlc-docs/inception/plans/story-generation-plan.md` (approved 2026-11-24)
 **Personas**: `personas.md` (P1 Jordan, P2 Sam, P3 Riley, P4 Team developer)
-**Updated**: 2026-12-16, direct edits change plan (`construction/plans/direct-edits-2026-12-15-change-plan.md`): US-23 to US-25 added; US-05, US-13, US-14, US-15, US-16, US-19, US-21 and US-22 updated; deferrals of DEC-48 marked
+**Updated**: 2026-12-16, course edits design plan (`construction/plans/course-edits-design-plan.md`): US-26 added, US-09 updated. Earlier the same day, direct edits change plan (`construction/plans/direct-edits-2026-12-15-change-plan.md`): US-23 to US-25 added; US-05, US-13, US-14, US-15, US-16, US-19, US-21 and US-22 updated; deferrals of DEC-48 marked
 
 > **Illustrative data.** Course codes, prerequisite text, meeting times, credits, syllabus passages and dates in these stories are **illustrative**. Check them against the ingested Fall 2026 data and the actual demo syllabus before reusing any criterion as a development example, test case or session-memory script (plan Q4:A).
 
@@ -60,7 +60,7 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 | **E2 Ask about materials** | A student gets fast answers they can check against their syllabi | US-11 – US-13, MS-01, MS-03 |
 | **E3 Review and export deadlines** | A student builds a calendar of deadlines they have checked | US-14 – US-16 |
 | **E4 Developer operations** | The team ingests a term, diagnoses failures and measures quality | US-17 – US-22, MS-02 |
-| **E5 Keep my work** (added 2026-12-16, DEC-42) | A student's work comes back when they return, and the deadlines stay current | US-23 – US-25 |
+| **E5 Keep my work** (added 2026-12-16, DEC-42, DEC-50) | A student's work comes back when they return, and the deadlines and courses stay current | US-23 – US-26 |
 
 ---
 
@@ -251,8 +251,9 @@ Every story's acceptance criteria implicitly include these. A story is not done 
 - **Given** schedules A, B and C, **when** Jordan clicks "Keep this schedule" on A, **then** session state saves A as the **active schedule**, with its course IDs and section IDs.
 - **Given** an active schedule, **when** the materials agent handles any later request, **then** the course list it searches is exactly the active schedule's course IDs.
 - **Given** Jordan keeps A, **when** anything happens afterward, **then** CoursePilot makes no enrollment request and contacts no external system.
-- **Given** a new browser session, **when** it starts, **then** no earlier session's state is loaded (session-scoped).
+- **Given** a new browser session, **when** it starts, **then** no earlier session's state is loaded (session-scoped), unless the student signs in to an account that owns that session (FR-ACC-04, US-23).
 - **Given** a property test generates `SessionState` objects, **when** they are serialized to JSON and back, **then** they are unchanged (NFR-TEST-05(f)).
+- **Given** Jordan edited kept schedule A (US-26), **when** Jordan clicks "Keep this schedule" on B, **then** CoursePilot warns that the changes to the kept schedule will be lost, and keeps B only if Jordan goes on (DEC-52).
 
 **UI checklist**
 - [ ] The active schedule is visibly marked, and its courses appear in the sidebar as "My courses".
@@ -567,6 +568,24 @@ Added 2026-12-16 (DEC-42, DEC-43, DEC-45). Built on 2026-12-15 as direct edits a
 
 ---
 
+### US-26: Add or remove a course in my kept schedule
+**As** Jordan (P1), **I want** to add a course the plan didn't pick, or drop one, **so that** CoursePilot follows the courses I actually take.
+
+| Tier | Personas | Owner | Requirements |
+|---|---|---|---|
+| 2 | P1, P3 | PLAN (secondary DATA, UX) | FR-SEL-04, FR-ELG-08, NFR-COR-01 |
+
+**Acceptance criteria**
+- **Given** kept schedule A (CS 2024, CS 3700, CS 3780, CS 4787), **when** Jordan adds CS 4820 on the Plan page, **then** CoursePilot picks the first CS 4820 enrollment group that clashes with nothing kept, the checker runs, and A is labeled "Edited by you". CS 4820 meets on Fridays, so "No class on Fri" is shown as no longer met.
+- **Given** every enrollment group of a course clashes with a kept class, **when** Jordan adds it, **then** the edit is refused, nothing changes, and the reason names the clashing classes.
+- **Given** Jordan hasn't met CS 4789's prerequisites, **when** Jordan adds it, **then** it is added with the warning "prerequisites not met", and A is not labeled checked while the warning remains.
+- **Given** Jordan added CS 4820, **when** Jordan switches it to another enrollment group, **then** the checker runs again on the new group.
+- **Given** a syllabus and deadlines for CS 4787, **when** Jordan removes CS 4787, **then** they are no longer shown, and adding CS 4787 again shows them again.
+- **Given** one course is left, **when** Jordan tries to remove it, **then** CoursePilot says "Keep at least one course. To start over, plan again."
+- **Given** any edit, **when** it is saved, **then** its trace records the course, the sections and the checker's result. CoursePilot enrolls in nothing (FR-SEL-03).
+
+---
+
 ## Misuse Stories (NFR-SEC-11)
 
 ### MS-01: Prompt injection in a syllabus or course description
@@ -639,7 +658,7 @@ All 86 functional requirements map to at least one story. FR-ING-06 and FR-ELG-0
 | FR-PLN | 01, 03 US-02 · 02 US-02, US-03 · 04 US-05 · 05–06 US-03 · 07 US-01 · 08 US-10 |
 | FR-ELG | 01 US-04 · 02 US-06 · 03–08 US-03 · 09 US-08 · 10 US-03 |
 | FR-REF | 01–03 US-07 |
-| FR-SEL | 01–03 US-09 |
+| FR-SEL | 04 US-26 · 01–03 US-09 |
 | FR-MAT | 01–03 US-11, MS-03 · 04 US-12 · 05 US-13 · 06–09 US-12, MS-01 |
 | FR-DL | 01, 02, 04, 07 US-14 · 03, 05 US-16 · 06 US-15, US-24 · 08 US-24 · 09 US-25 |
 | FR-RTE | 01–02 US-02, US-12 · 03 US-07, US-13 · 04–05 US-13 |
@@ -717,6 +736,7 @@ Nothing is unmapped.
 | US-23 Sign in and keep my work | ● | | ○ | |
 | US-24 Add, remove or restore a deadline | | | ● | |
 | US-25 Heavy-week warning | ○ | | ● | |
+| US-26 Edit my kept schedule | ● | | ○ | |
 | MS-01 Prompt injection | ○ | | ● | ○ |
 | MS-02 Malicious tool arguments | ○ | ○ | ○ | ● |
 | MS-03 Crafted PDF | | | ● | |

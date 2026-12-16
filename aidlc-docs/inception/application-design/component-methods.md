@@ -28,6 +28,9 @@ Every function creates a `Trace`, runs inside `errors.top_level(trace)`, validat
 | `set_completed_courses(session_id, completed: list[str], reported_equivalents: list[str])` | course IDs, free text | `SessionSnapshot` | Sidebar updates (US-01) |
 | `solve_confirmed(session_id, interpretation: Interpretation)` | edited panel | `PlanResponse` | "Find schedules": runs phase 2 through SV-2, then the planner's explanation call (Q1:C) |
 | `apply_changes(session_id, changes: ConstraintChanges)` | pin, exclude, credit-range edit | `PlanResponse` | Button edits re-run phase 2 directly (DEC-22) |
+| `add_course(session_id, course_id, group: int \| None = None)` (course edits plan, 2026-12-16) | `require_catalog_course`; a kept schedule must exist | `ScheduleEdit` (the kept schedule, `refused: str \| None`, `warnings`, `no_longer_met`) | Adds the course with its first enrollment group that clashes with nothing (or the group given), checks it (DEC-50), saves it unless refused. Adding a course already kept with another `group` switches its group |
+| `remove_course(session_id, course_id)` (2026-12-16) | the course must be kept | `ScheduleEdit` | Removes it unless it is the last course; checks the rest (DEC-50, 51) |
+| `course_groups(session_id, course_id)` (2026-12-16) | `require_catalog_course` | `list[SectionGroup]` (group number, sections, `clashes_with`) | The enrollment groups to choose from, for switching (DEC-52) |
 | `keep_schedule(session_id, label: str)` | `"A"`, `"B"` or `"C"` | `SessionSnapshot` | Sets the active schedule (FR-SEL-01) |
 | `upload_document(session_id, course_id: str, filename: str, data: bytes)` | `require_active_course`, ≤ 20 MB | `DocumentMeta` | Runs SV-3 for a course in the active schedule |
 | `list_documents(session_id)` (U4, 2026-12-15) | | `list[DocumentMeta]` | The session's uploaded documents for its active courses, for the upload page and the Deadline review picker |

@@ -58,6 +58,9 @@ Each flow below is listed as numbered steps, which is also the text alternative 
 ### F5: Keep a schedule, demo step 6
 `keep_schedule(session_id, "A")` → set `active_schedule` (course and section IDs) → `save_state`. No model call, and no call to any external system.
 
+### F5a: Add or remove a course in the kept schedule (course edits plan, 2026-12-16)
+`add_course` or `remove_course` → the course is checked against the catalog → the new section list is built (for an add: the first enrollment group, by number, that clashes with nothing kept) → **CK-1 `checker.check`** with the request the schedule was solved for → the violations are sorted by rule (DEC-50): SCH-01, SCH-02 or an unknown course refuse the edit and nothing is saved; SCH-05, 08 and 09 become warnings; SCH-03, 04, 06 and 07 become "no longer met"; SCH-10 to 12 are ignored → `active_schedule` is replaced and marked edited → `save_state` → trace span with the course, sections and result. No model call. Documents and deadlines need no change: they are read by the kept schedule's courses (DEC-51).
+
 ### F6: Upload a syllabus, demo step 7
 `upload_document(session_id, course_id, filename, data)` →
 1. `ownership.require_active_course`: the course must be in the active schedule, otherwise reject.
