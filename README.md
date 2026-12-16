@@ -191,7 +191,7 @@ The order is by when to start each item, which leaves time for it: exams 4 days 
 
 ### 10. Interface and themes
 
-A sidebar on the left, with each item’s name beside its icon, holds the pages (Plan and Deadlines, plus Traces for the team), the student’s completed courses and syllabi, the account, and the theme. The Plan page shows the interpretation panel, the three schedules as tabs with a weekly calendar and the course list, and the assistant conversation beside them. Before any plan, a start screen offers example requests and a four-step guide that marks what is done and what comes next.
+A sidebar on the left, with each item’s name beside its icon, holds the pages (Plan and Deadlines, plus Traces for the team), the student’s completed courses and syllabi, the account, and the theme. In a window narrower than 768 px the sidebar starts closed and opens from the arrow at the top left. The Plan page shows the interpretation panel, the three schedules as tabs with a weekly calendar and the course list, and the assistant conversation beside them. Before any plan, a start screen offers example requests and a four-step guide that marks what is done and what comes next.
 
 There are three themes: **Apple Studio** (light), **Warm Bento** (cream, with rounded cards) and **Academic Dark**. The choice is kept in the page address, so it survives a reload. The app uses fonts that macOS already has, so it makes no request to an outside font service.
 
@@ -270,7 +270,7 @@ uv export --locked --no-dev --format cyclonedx1.5 -o /tmp/sbom.json
 
 An answer usually takes 20 to 40 seconds and can take longer. A guest's work is lost when the tab is reloaded or closed; a signed-in student's work is kept.
 
-**Trying the course documents.** `tests/fixtures/materials/demo/` has six made-up syllabi for CS 3780, CS 4787, CS 4820, CS 4744 and CS 3110, plus a CS 3780 project handout that disagrees with its syllabus. Its README lists the deadlines each should produce and questions to ask. They are not real Cornell documents, and every page says so. `uv run python scripts/make_demo_syllabi.py` makes them again. The smaller `tests/fixtures/materials/cs3780-syllabus.pdf` is made by `scripts/make_sample_syllabus.py`.
+**Trying the course documents.** `tests/fixtures/materials/demo/` has five made-up syllabi, for CS 3780, CS 4787, CS 4820, CS 4744 and CS 3110, plus a CS 3780 project handout that disagrees with its syllabus. Its README lists the deadlines each should produce and questions to ask. They are not real Cornell documents, and every page says so. `uv run python scripts/make_demo_syllabi.py` makes them again. The smaller `tests/fixtures/materials/cs3780-syllabus.pdf` is made by `scripts/make_sample_syllabus.py`.
 
 **Known data limitation.** CoursePilot compares a course with its cross-listed twins only within the subjects it has ingested (`CS` for now). If a course lists no prerequisites and its twin is in another subject, the app cannot see the twin's prerequisites and reports none. In FA26 this affects CS 1710, CS 2850 and CS 7290. Check those twins in the Class Roster.
 
@@ -301,7 +301,7 @@ The app is available at `http://localhost:8501`. For the team’s Traces page, s
 
 We meet online over Zoom one to three times a week. The main weekly meeting covers AI-DLC review gates, design decisions, and integration; during Inception, the teammate driving the coding agent shares their screen so the whole team answers questions and approves each stage together. Between meetings, we communicate in a group text chat to post progress, flag blockers, and schedule extra meetings.
 
-All code and documents live in one GitHub repository, with tasks tracked in GitHub Projects. During Construction, each teammate owns the area in the Team table and contributes its evaluation examples. Each pull request receives one teammate review.
+All code and documents live in one GitHub repository, with tasks tracked in GitHub Projects. During Construction, each teammate owns the area in the Team table and contributes its evaluation examples. Each pull request receives one teammate review. The last changes of December 15 were committed straight to `main` instead, and the team reviewed those commits directly on December 16.
 
 ## Future work
 

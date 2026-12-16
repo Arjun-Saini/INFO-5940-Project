@@ -12,7 +12,7 @@ This document records the technical choices for CoursePilot, an AI agent that he
 | Data validation | Pydantic v2 | Every tool input and output, router decision, and session state object is a Pydantic model. |
 | LLM runtime | Ollama (free, runs locally) | Serves open models on the student's own laptop at `http://localhost:11434`. No API key and no per-token cost. |
 | LLM access | `ollama` Python library | All model calls go through one wrapper module, `app/llm.py`, which uses the library's chat API with native tool calling and JSON-schema structured output. |
-| Models | Agent model: `qwen3:8b`. Router and query-rewriting model: `llama3.2:3b`. | Both support tool calling in Ollama. Model names are set in `.env` (`AGENT_MODEL`, `ROUTER_MODEL`), not hard-coded, so teammates with less memory can switch to a smaller model such as `qwen3:4b`. The team will confirm these choices on development examples and record the final names in the README. |
+| Models | Agent model: `qwen3:8b`. Router and conversation-summary model: `llama3.2:3b` (query rewriting is deferred, DEC-48). | Both support tool calling in Ollama. Model names are set in `.env` (`AGENT_MODEL`, `ROUTER_MODEL`), not hard-coded, so teammates with less memory can switch to a smaller model such as `qwen3:4b`. The team will confirm these choices on development examples and record the final names in the README. |
 | Database | PostgreSQL 16 with `pgvector` | Stores courses, sections, prerequisite rules, requirement categories, sessions, messages, document chunks, embeddings, confirmed events, and traces. Accessed with `psycopg` 3 and plain parameterized SQL. |
 | Constraint solver | Google OR-Tools CP-SAT | Selects compatible sections and enforces hard constraints. |
 | PDF parsing | PyMuPDF (`pymupdf`) | Text-based PDFs only. OCR is out of scope. |
@@ -65,7 +65,7 @@ tests/          # unit and integration tests
   - `db`: PostgreSQL 16 with the `pgvector` extension and a named volume so data persists between runs.
   - `app`: the Streamlit app, the agents, the Python tools, the OR-Tools solver, and the local embedding model, in one container. It is served at `http://localhost:8501`, bound to `localhost` only.
 - The `app` container reaches Ollama on the host at `http://host.docker.internal:11434`. Docker Compose sets this as `OLLAMA_HOST` for the container, overriding `.env`, because that address does not resolve on the host itself. Commands run on the host, such as ingestion, use `OLLAMA_HOST=http://localhost:11434` from `.env`. This works out of the box on macOS and Windows (Docker Desktop). On Linux, the `app` service adds `extra_hosts: ["host.docker.internal:host-gateway"]`, and the Ollama server is started with `OLLAMA_HOST=172.17.0.1` (the Docker bridge address) so containers can reach it without exposing it to the wider network. Alternatively, Linux teammates can run the app natively with `uv run streamlit run app/ui/chat.py` against Ollama on `localhost`.
-- **Ingestion** (`uv run python -m app.ingest --term FA26 --subjects CS`) runs once per term, needs internet, and requires Ollama. It pulls the term from the Class Roster API through the `CourseSource` adapter, saves the raw export in `data/` without instructor names or NetIDs, and derives prerequisite rules, topic tags, workload signals, and requirement categories with the agent model (temperature 0, Pydantic-validated, cached by a hash of the input text and model name). No step needs hand-curated data. Supporting another term or institution means changing `COURSE_TERM` and `SUBJECTS` in `.env`, or adding a `CourseSource` adapter, and re-running ingestion.
+- **Ingestion** (`uv run python -m app.ingest --term FA26 --subjects CS`) runs once per term, needs internet, and requires Ollama. It pulls the term from the Class Roster API through the `CourseSource` adapter, saves the raw export in `data/` without instructor names or NetIDs, and derives prerequisite rules and topic tags with the agent model (workload signals and requirement categories are deferred, DEC-28 and DEC-48) (temperature 0, Pydantic-validated, cached by a hash of the input text and model name). No step needs hand-curated data. Supporting another term or institution means changing `COURSE_TERM` and `SUBJECTS` in `.env`, or adding a `CourseSource` adapter, and re-running ingestion.
 - A seed script runs on first start and loads the cached export and ingestion outputs into Postgres. It is idempotent, so rerunning it never duplicates rows.
 - The app does not call Class Roster at runtime during the demo.
 - **Internet is needed only for setup and ingestion** (installing Ollama, pulling models, building the Docker image, and running ingestion once per term). Once those are done, the demo needs no internet connection and sends no data to any third party.
@@ -99,7 +99,11 @@ TOPIC_TAGS=ml,ai,systems,theory,security,graphics,hci,pl,data
 DERIVE_CONFIDENCE_THRESHOLD=0.8
 DEFAULT_CREDIT_RANGE=12-18     # used when the student gives no credit range
 TERM_START=                 # optional; overrides the week-one anchor derived at ingestion
+ROUTER_CONFIDENCE_THRESHOLD=0.6
+WORKLOAD_PENALTY_WEIGHT=20     # no effect until the workload signal exists (deferred)
+SOLVER_TIME_LIMIT_S=5          # seconds per schedule search
 POSTGRES_PASSWORD=change-me  # placeholder; set your own (letters and digits only) in .env. Compose builds DATABASE_URL from it
+DEVELOPER_MODE=false         # team only: true adds the Traces page (DEC-46)
 ```
 
 ## 3. Test Framework
@@ -165,7 +169,7 @@ uv run ruff check . && uv run mypy app
 
 **Data**
 - All SQL is parameterized. No string-built queries.
-- Student data is session-scoped and limited to what the product needs (completed courses, preferences, uploaded syllabi). We do not collect NetIDs, names, or grades. Long-term profiles are out of scope.
+- Student data is session-scoped and limited to what the product needs (completed courses, preferences, uploaded syllabi). We do not collect NetIDs, names, or grades. Since 2026-12-16 (DEC-42), a student can create a local account (username and password) that keeps their session between visits; guests keep the session-only behavior. Accounts live only in the local database.
 - Traces and logs record tool names, arguments, and metrics. Uploaded document text is stored in the database, not in logs.
 - Test and demo syllabi should be public or team-owned documents.
 
@@ -175,7 +179,7 @@ uv run ruff check . && uv run mypy app
 - Prerequisite uncertainty is surfaced as `needs_confirmation`, never silently treated as met.
 
 **Environment**
-- The app binds to `localhost` only and has no user accounts.
+- The app binds to `localhost` only. Its accounts (DEC-42) are local: salted scrypt password hashes, no email, no outside identity provider.
 - Containers run as a non-root user. Dependencies are pinned through `uv.lock`, and `uv lock --upgrade` changes are reviewed in pull requests.
 - At runtime the app makes no outbound internet calls. The only network traffic is between the app container, the database container, and Ollama on the same laptop.
 

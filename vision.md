@@ -115,3 +115,11 @@ Reports include raw counts alongside percentages because the test sets are small
 6. **Completed-course entry:** without long-term profiles, how do students quickly enter completed courses each session?
 7. **Model selection:** are `qwen3:8b` (agent) and `llama3.2:3b` (router and rewriting) accurate enough on our development examples, and fast enough on every teammate's laptop? Does the planned 0.6 router confidence threshold improve routing with a small local model?
 8. **Demo scope:** what is the one end-to-end demo conversation (plan, refine, keep, upload, ask, export) we commit to having working first?
+
+## As Built (December 16, 2026)
+
+The vision above is kept as written. What the submitted version differs from it, with the decisions in `aidlc-docs/inception/requirements/requirements.md`:
+
+- **Deferred** (listed in the README as future work): requirement categories and requirement progress (DEC-28); the workload signal and "nothing too heavy," query rewriting, "What's due this week?" in the chat, and the evaluation suites other than routing and session memory (DEC-48). So MVP features 1, 3 and 7 are built in part, and only the routing and session-memory success metrics are measured.
+- **Added:** local accounts with a guest option (DEC-42), although long-term profiles and accounts were out of scope above; deadline adding, removing and editing (DEC-45); week-ahead workload alerts (DEC-43); three themes (DEC-41); editing the kept schedule (DEC-50 to DEC-52); and latency, token and error statistics in the team's trace viewer (DEC-46), which the out-of-scope list called a metrics dashboard.
+- **Open questions:** 1 is answered as FA26 and CS only; 2 is deferred with requirement categories; 3 is answered yes; 4 is deferred; 5 is the most common start date of the term's lectures (DEC-06), with `TERM_START` and a per-course student override; 6 is the sidebar's Completed menu, kept between visits by accounts; 7 is answered in the README and the evaluation report; 8 is the demo script in `aidlc-docs/inception/user-stories/stories.md`.
