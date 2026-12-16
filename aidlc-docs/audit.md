@@ -1146,3 +1146,11 @@ Before continuing, commit and push the design to a branch named u4/materials-des
 **Context**: CONSTRUCTION - course edits, code review gate still open. New defect against DEC-40 and DEC-49, waiting for a decision
 
 ---
+
+## Screenshot of the Running App
+**Timestamp**: 2026-12-16T04:56:00Z
+**User Input**: "this is what I got" (screenshot of localhost:8501: the wide sidebar with CoursePilot beside the logo, the start screen of a new guest session, no plan yet)
+**AI Response**: "The screenshot shows the new version. The session has no kept schedule yet, so there is nothing to edit. Explained the steps to reach the course controls."
+**Context**: CONSTRUCTION - course edits, code review gate still open
+
+---
