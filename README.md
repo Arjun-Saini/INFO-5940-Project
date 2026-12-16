@@ -4,6 +4,53 @@
 
 A student can ask for “two ML electives and no Friday classes,” compare schedules, and say “swap out the 8am.” Once they choose a schedule, they can upload a syllabus for one of its courses and ask “When is Homework 3 due?” CoursePilot will show the supporting passage and let the student add the confirmed deadline to their calendar.
 
+## Run CoursePilot on your Mac
+
+CoursePilot runs entirely on your laptop. The models run in Ollama, and the app and database run in Docker. You need a Mac with 16 GB of memory, about 15 GB of free disk space, and an internet connection for the first setup only.
+
+**1. Install Docker Desktop and Ollama** (skip what you already have). Download them from [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/) and [ollama.com/download](https://ollama.com/download), then open both:
+
+```bash
+open -a Docker                          # wait until Docker says it is running
+open -a Ollama                          # serves the models at localhost:11434
+```
+
+**2. Get the code and the models:**
+
+```bash
+git clone https://github.com/Arjun-Saini/INFO-5940-Project.git   # or, in a copy you already have: git pull origin main
+cd INFO-5940-Project
+ollama pull qwen3:8b                    # about 5 GB
+ollama pull llama3.2:3b                 # about 2 GB
+```
+
+**3. Create your settings file with a random database password:**
+
+```bash
+cp .env.example .env
+sed -i '' "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 16)/" .env
+```
+
+**4. Start the app:**
+
+```bash
+docker compose up --build -d            # the first build takes several minutes
+docker compose logs -f app              # wait for "course data loaded", then press Ctrl+C
+open http://localhost:8501
+```
+
+The FA26 course catalog is already in `data/`, so there is nothing to ingest. To try a syllabus, keep a schedule that contains CS 3780 and upload `tests/fixtures/materials/cs3780-syllabus.pdf`. An answer usually takes 20 to 40 seconds.
+
+**Stopping and starting again.** `docker compose down` stops the app and keeps your data. Next time, open Docker and Ollama, then run `docker compose up -d` from the project folder. After pulling new code, add `--build`.
+
+**If something goes wrong.**
+- *"Set your own POSTGRES_PASSWORD"*: step 3 was skipped. Run it, then start again.
+- *"password authentication failed"*: the database was created earlier with a different password. Put the old password back in `.env`, or run `docker compose down -v` to delete the local database and start fresh. This erases saved sessions.
+- *The app cannot reach the models*: check that Ollama is open and that `ollama list` shows both models.
+- *Very slow answers*: close other large apps. The 8B model needs about 8 GB of free memory.
+
+[Local hosting](#12-local-hosting) below has the details, and the commands for development and tests.
+
 ## Team
 
 | Full name | NetID | Main area |
